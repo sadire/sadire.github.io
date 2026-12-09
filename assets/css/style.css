@@ -114,6 +114,30 @@ nav {
 /* Cabecera de Levels: una sola línea de texto, sin el saludo en negrita */
 .levels-intro p:first-child { font-weight: 400; color: #444; }
 
+.levels-process {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+}
+.levels-process > * { max-width: 640px; }
+.levels-process h2 {
+  border-top: 1px solid var(--border);
+  padding-top: 2.5rem;
+  max-width: none;
+}
+.levels-process h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.levels-process ol { padding-left: 1.4rem; }
+.levels-process li {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #444;
+  margin-bottom: 0.5rem;
+}
 .grid-note {
   grid-column: 1 / -1;
   color: var(--text-muted);
@@ -737,6 +761,7 @@ footer {
   .nav-links { gap: 1.2rem; }
   .page-header { padding: 2rem 1rem 1.5rem; }
   .projects-grid { padding: 0.5rem 1rem 3rem; }
+  .levels-process { padding: 0 1rem 3rem; }
   .project-hero, .project-main, .more-projects,
   .about-layout, .resume-page { padding-left: 1rem; padding-right: 1rem; }
 }

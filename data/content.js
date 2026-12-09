@@ -41,7 +41,29 @@ window.PORTFOLIO_CONTENT = {
       "en": ["Levels I've designed, grouped by game, with a bit of the thinking behind each one."],
       "es": ["Niveles que he diseñado, agrupados por juego, con un poco del razonamiento detrás de cada uno."]
     },
-    "empty": { "en": "Levels coming soon.", "es": "Niveles próximamente." }
+    "empty": { "en": "Levels coming soon.", "es": "Niveles próximamente." },
+    // Bloque "cómo trabajo" bajo la lista de juegos. Un paso por elemento.
+    // show: false = el bloque no se muestra (poner true para activarlo)
+    "process": {
+      "show": false,
+      "title": { "en": "How I work", "es": "Cómo trabajo" },
+      "steps": {
+        "en": [
+          "I start with simplified areas.",
+          "I test the layout and iterate in graybox. First I play it myself to understand what fails.",
+          "Then I pass it to other designers and watch how they play.",
+          "I adjust and repeat as many times as needed.",
+          "Once it works, I close the level until the art phase."
+        ],
+        "es": [
+          "Empiezo con áreas simplificadas.",
+          "Pruebo el layout e itero en graybox. Primero lo juego yo para entender qué falla.",
+          "Después se lo paso a otros diseñadores y observo cómo juegan.",
+          "Ajusto y repito tantas veces como haga falta.",
+          "Cuando funciona, doy el nivel por cerrado hasta la fase de arte."
+        ]
+      }
+    }
   },
 
   "categories": {

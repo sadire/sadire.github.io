@@ -159,6 +159,19 @@ function renderLevelsPage() {
   grid.innerHTML = levels.length
     ? levels.map(renderCard).join('')
     : `<p class="grid-note">${t(l.empty)}</p>`;
+
+  /* Bloque "cómo trabajo", bajo la lista de juegos */
+  const pr = l.process;
+  if (pr && pr.show && levels.length) {
+    let box = document.getElementById('levels-process');
+    if (!box) {
+      box = document.createElement('section');
+      box.id = 'levels-process';
+      box.className = 'levels-process';
+      grid.insertAdjacentElement('afterend', box);
+    }
+    box.innerHTML = `<h2>${t(pr.title)}</h2><ol>${t(pr.steps).map(s => `<li>${s}</li>`).join('')}</ol>`;
+  }
 }
 
 /* ── Project page ────────────────────────────────────── */
