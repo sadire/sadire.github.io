@@ -30,6 +30,7 @@ assets/js/main.js     → idioma (SITE.lang, t(), toggleLang()), loadData() que 
 assets/js/projects.js → renderiza todas las páginas leyendo SITE.content y SITE.projects
 
 project.html          → página dinámica: lee ?id=slug de la URL
+levels.html           → grid de juegos con niveles (proyectos con category: levels)
 preview.bat           → doble clic = servidor local (python) + abre el navegador
 ```
 
@@ -40,7 +41,7 @@ Flujo de arranque:
 
 **Importante — file:// ya no funciona**: los `info.txt` se cargan con `fetch()`, que falla en `file://`. Para previsualizar en local: `preview.bat` (requiere Python) o pedirle a Claude que arranque el server. El grid muestra un aviso si se abre por `file://`.
 
-**Cache busting**: los `<script>` y el CSS llevan `?v=N`; al modificar cualquier `.js` o el CSS, incrementar N en los 4 HTML. Versión actual: `?v=18`. El favicon lleva su propio `?v=N` (ahora `?v=2`): súbelo si se cambia el .ico. Los `info.txt` NO lo necesitan: se piden con `cache: no-store`, editar y recargar basta.
+**Cache busting**: los `<script>` y el CSS llevan `?v=N`; al modificar cualquier `.js` o el CSS, incrementar N en los 5 HTML. Versión actual: `?v=25`. El favicon lleva su propio `?v=N` (ahora `?v=2`): súbelo si se cambia el .ico. Los `info.txt` NO lo necesitan: se piden con `cache: no-store`, editar y recargar basta.
 
 ---
 
@@ -113,6 +114,12 @@ Orden actual del grid (definido en `data/projects.js`):
 
 ---
 
+## Niveles (página Levels)
+
+Cada entrada de Levels es un JUEGO (un proyecto con `category: levels`): carpeta `projects/<id>/` + id en `PROJECT_LIST` (plantilla: `projects/_plantilla-juego-niveles.txt`). Se muestra en `levels.html`, NO en la home (`isLevel()` en projects.js filtra). Su página es `project.html`: hero + datos + resumen (`[intro]`) y debajo los niveles. Cada nivel se declara con `level-N: Título EN / Título ES | img1, img2` y su texto en `[level-N en]` / `[level-N es]`; `parseProjectTxt()` los devuelve en `levelList` y `renderProjectPage()` los pinta en `#project-levels`. **Las líneas `level-N:` van antes del primer bloque `[..]`**, porque el parser trata todo lo que sigue a un bloque como texto de ese bloque. El enlace de vuelta y "More games" se adaptan a la categoría. El enlace "Levels" de la nav solo se muestra si `content.js → levels.showInNav` es `true` (por defecto `false`: la página se comparte por URL directa, `levels.html`). Textos de la página en `content.js → levels`. Dentro del texto de un nivel, un párrafo puede ser `### Subtítulo` (h3) o `img: a.jpg, b.jpg` (fila de imágenes con su ratio natural), útil para agrupar varias mecánicas en un mismo bloque (`_levelTextHtml()` en projects.js). La galería admite hasta 6 imágenes.
+
+---
+
 ## Categorías
 
 Definidas en `data/content.js → categories`. El orden de secciones en el grid sigue el orden de primera aparición en `PROJECT_LIST`.
@@ -136,7 +143,7 @@ Categorías activas:
 
 - **No romper el patrón en/es** — `t()` lo espera en todos los textos; en los txt, sufijo `.es` y bloques `[... es]`
 - **El `id` es el slug de la URL y el nombre de la carpeta** — cambiarlo rompe links existentes
-- **Si se modifica un `.js` o el CSS**, incrementar `?v=N` en los 4 HTML (los txt no lo necesitan)
+- **Si se modifica un `.js` o el CSS**, incrementar `?v=N` en los 5 HTML (los txt no lo necesitan)
 - **Textos**: estilo orgánico y natural, primera persona, frases cortas. Nada de frases de IA ("from the ground up", "meaningful experiences", "I leveraged X"). **Sin em dashes (—)**: reestructurar la frase en su lugar
 - **`grinch-2` ya es público** (el usuario lo desveló en ago 2026) con texto real
 - **Formato de página unificado** (el que el usuario aprobó): vídeo a la izquierda + ficha a dos columnas con la intro debajo a la derecha, luego texto de detalle sin imagen (`detail-image: none`) y galería. No romperlo sin que lo pida
@@ -150,6 +157,10 @@ Categorías activas:
 - Valorar reemplazar `resume.pdf` (actual: export de LinkedIn) por un PDF con mejor diseño
 - Las fechas del CV (`date` en content.js) son strings sin localizar — se muestran en inglés también en ES
 - `data/content.js → resume` y `about` siguen sin reflejar el rol de Lead Designer que ya aparece en la home
+
+## Hecho (dic 2026)
+
+- Sección Levels (levels.html + `category: levels`) para enseñar niveles propios. Falta que el usuario aporte los niveles reales (capturas, vídeo, texto)
 
 ## Hecho (ago 2026)
 

@@ -12,6 +12,7 @@ window.PORTFOLIO_CONTENT = {
 
   "nav": {
     "projects": { "en": "Projects", "es": "Proyectos" },
+    "levels":   { "en": "Levels",   "es": "Niveles"   },
     "about":    { "en": "About",    "es": "Sobre mí"  },
     "resume":   { "en": "Resume",   "es": "CV"        }
   },
@@ -30,6 +31,17 @@ window.PORTFOLIO_CONTENT = {
         "Estos son proyectos que me gustan bastante. Y que puedo enseñar. <3"
       ]
     }
+  },
+
+  "levels": {
+    // false = la página existe en /levels.html pero no hay enlace en la barra (solo por URL directa)
+    "showInNav": false,
+    "title": { "en": "Levels", "es": "Niveles" },
+    "intro": {
+      "en": ["Levels I've designed, grouped by game, with a bit of the thinking behind each one."],
+      "es": ["Niveles que he diseñado, agrupados por juego, con un poco del razonamiento detrás de cada uno."]
+    },
+    "empty": { "en": "Levels coming soon.", "es": "Niveles próximamente." }
   },
 
   "categories": {

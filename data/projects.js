@@ -16,6 +16,7 @@ window.PROJECT_LIST = [
   "grinch-2",
   "on-fire",
   "itch-gamejams",
-  "unannounced"
+  "unannounced",
+  "marupoyo"
 
 ];

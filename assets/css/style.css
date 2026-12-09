@@ -111,7 +111,10 @@ nav {
   gap: 1.25rem;
 }
 
-.file-protocol-note {
+/* Cabecera de Levels: una sola línea de texto, sin el saludo en negrita */
+.levels-intro p:first-child { font-weight: 400; color: #444; }
+
+.grid-note {
   grid-column: 1 / -1;
   color: var(--text-muted);
   padding: 2rem 0;
@@ -424,7 +427,79 @@ nav {
   border-radius: 8px;
 }
 
-/* === Project gallery (up to 3 images) ================= */
+/* === Levels dentro de un juego ======================== */
+.project-levels { margin-bottom: 2rem; }
+.project-levels:empty { display: none; }
+.level-block {
+  border-top: 1px solid var(--border);
+  padding: 2.25rem 0 2.5rem;
+}
+.level-block h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.level-text { margin-bottom: 1.5rem; }
+.level-text p {
+  font-size: 1rem;
+  line-height: 1.85;
+  max-width: 66ch;
+  color: #333;
+  margin-bottom: 1rem;
+}
+.level-text p:last-child { margin-bottom: 0; }
+.level-text h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 2rem 0 0.75rem;
+}
+.level-text > h3:first-child { margin-top: 0; }
+/* Imágenes dentro del texto: ratio natural, sin recortar */
+.level-inline-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin: 1.5rem 0 0.5rem;
+}
+.level-inline-images img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+@media (max-width: 700px) {
+  .level-inline-images { grid-template-columns: 1fr; }
+}
+.level-images {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+/* 2 o 4 imágenes: dos columnas, sin dejar una huérfana en la segunda fila */
+.level-images.n2,
+.level-images.n4 { grid-template-columns: repeat(2, 1fr); }
+.level-images img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.level-images img.is-portrait {
+  aspect-ratio: auto;
+  object-fit: contain;
+  width: auto;
+  max-height: 460px;
+  margin: 0 auto;
+}
+@media (max-width: 700px) {
+  .level-images { grid-template-columns: 1fr; }
+}
+
+/* === Project gallery (up to 6 images) ================= */
 .project-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

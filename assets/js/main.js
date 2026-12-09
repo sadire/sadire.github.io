@@ -62,7 +62,7 @@ function parseProjectTxt(id, raw) {
   let block = null;
 
   raw.split(/\r?\n/).forEach(line => {
-    const bm = line.match(/^\[([a-z-]+)[ .]+(en|es)\]\s*$/i);
+    const bm = line.match(/^\[([a-z0-9-]+)[ .]+(en|es)\]\s*$/i);
     if (bm) { block = bm[1].toLowerCase() + '.' + bm[2].toLowerCase(); blocks[block] = []; return; }
     if (block) { blocks[block].push(line); return; }
     if (!line.trim() || /^\s*#/.test(line)) return;
@@ -106,8 +106,25 @@ function parseProjectTxt(id, raw) {
   const title = { en: meta['title'] || id, es: meta['title.es'] || meta['title'] || id };
   const detailText = text('detail');
 
+  /* Niveles dentro de un juego: "level-N: Title EN / Título ES | a.jpg, b.jpg"
+     más sus bloques [level-N en] / [level-N es]. Orden por N. */
+  const levelList = Object.keys(meta)
+    .filter(k => /^level-\d+$/.test(k))
+    .sort((a, b) => parseInt(a.slice(6), 10) - parseInt(b.slice(6), 10))
+    .map(k => {
+      const parts = meta[k].split('|');
+      const labels = parts[0].split('/');
+      const en = labels[0].trim();
+      return {
+        title: { en: en, es: (labels[1] || en).trim() },
+        text: text(k),
+        images: (parts[1] || '').split(',').map(s => s.trim()).filter(Boolean).map(s => dir + s)
+      };
+    });
+
   return {
     id: id,
+    dir: dir,
     category: meta['category'] || 'professional',
     hidden: /^(yes|true|si|sí)$/i.test(meta['hidden'] || ''),
     external: meta['external'] || undefined,
@@ -127,6 +144,7 @@ function parseProjectTxt(id, raw) {
       image: meta['detail-image'] === 'none' ? '' : dir + (meta['detail-image'] || 'detail.jpg'),
       imageAlt: title.en
     } : null,
+    levelList: levelList,
     gallery: meta['gallery']
       ? (meta['gallery'] === 'none' ? [] : meta['gallery'].split(',').map(s => dir + s.trim()))
       : [1, 2, 3].map(i => dir + 'gallery-' + i + '.jpg')
@@ -140,12 +158,17 @@ function renderNav(activePage) {
   if (logo) logo.textContent = c.site.name;
 
   const links = document.querySelectorAll('.nav-links a');
-  if (links.length >= 3) {
+  if (links.length >= 4) {
     links[0].textContent = t(c.nav.projects);
-    links[1].textContent = t(c.nav.about);
-    links[2].textContent = t(c.nav.resume);
+    links[1].textContent = t(c.nav.levels);
+    links[2].textContent = t(c.nav.about);
+    links[3].textContent = t(c.nav.resume);
+    /* "Levels" solo se ve en la barra si content.js → levels.showInNav es true
+       (y hay al menos un juego visible). Si no, la página se comparte por URL. */
+    const hasLevels = (SITE.projects || []).some(p => p.category === 'levels' && !p.hidden);
+    links[1].style.display = (c.levels && c.levels.showInNav && hasLevels) ? '' : 'none';
     links.forEach(l => l.classList.remove('active'));
-    const idx = { projects: 0, about: 1, resume: 2 }[activePage];
+    const idx = { projects: 0, levels: 1, about: 2, resume: 3 }[activePage];
     if (idx !== undefined) links[idx].classList.add('active');
   }
 }

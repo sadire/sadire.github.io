@@ -27,6 +27,28 @@ function imgOrPlaceholder(src, alt, className) {
                onerror="_imgErr(this,'${safeAlt}','${cls}')">`;
 }
 
+/* Los niveles son proyectos con "category: levels": salen en levels.html, no en la home */
+function isLevel(p) { return p.category === 'levels'; }
+
+/* Pinta el texto de cabecera (array de párrafos) con textContent */
+function _fillIntro(el, intro) {
+  if (!el) return;
+  const paras = (Array.isArray(intro) ? intro : [intro])
+    .map(s => String(s || '').trim()).filter(Boolean);
+  el.innerHTML = '';
+  paras.forEach(s => {
+    const p = document.createElement('p');
+    p.textContent = s; /* textContent: escapa solo cosas como "<3" */
+    el.appendChild(p);
+  });
+}
+
+function _fileProtocolNote() {
+  return `<p class="grid-note">${SITE.lang === 'es'
+    ? 'Los proyectos no pueden cargarse abriendo el HTML directamente. Arranca preview.bat (o cualquier servidor local) o mira la web publicada.'
+    : 'Projects cannot load when opening the HTML file directly. Run preview.bat (or any local server) or check the published site.'}</p>`;
+}
+
 /* ── Index page — projects grid ──────────────────────── */
 
 function renderCard(p) {
@@ -52,26 +74,13 @@ function renderProjectsGrid() {
   const titleEl = document.querySelector('.page-header h1');
   if (titleEl) titleEl.textContent = t(SITE.content.home.title);
 
-  const introEl = document.querySelector('.page-header .home-intro');
-  if (introEl) {
-    const intro = t(SITE.content.home.intro);
-    const paras = (Array.isArray(intro) ? intro : [intro])
-      .map(s => String(s).trim()).filter(Boolean);
-    introEl.innerHTML = '';
-    paras.forEach(s => {
-      const el = document.createElement('p');
-      el.textContent = s; /* textContent: escapa solo cosas como "<3" */
-      introEl.appendChild(el);
-    });
-  }
+  _fillIntro(document.querySelector('.page-header .home-intro'), t(SITE.content.home.intro));
 
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
 
   if (SITE.fileProtocol) {
-    grid.innerHTML = `<p class="file-protocol-note">${SITE.lang === 'es'
-      ? 'Los proyectos no pueden cargarse abriendo el HTML directamente. Arranca preview.bat (o cualquier servidor local) o mira la web publicada.'
-      : 'Projects cannot load when opening the HTML file directly. Run preview.bat (or any local server) or check the published site.'}</p>`;
+    grid.innerHTML = _fileProtocolNote();
     return;
   }
 
@@ -79,7 +88,7 @@ function renderProjectsGrid() {
   const groups = {};
   const order  = [];
 
-  SITE.projects.filter(p => !p.hidden).forEach(p => {
+  SITE.projects.filter(p => !p.hidden && !isLevel(p)).forEach(p => {
     const cat = p.category || 'professional';
     if (!groups[cat]) { groups[cat] = []; order.push(cat); }
     groups[cat].push(p);
@@ -100,6 +109,48 @@ function renderProjectsGrid() {
   grid.innerHTML = html;
 }
 
+/* Texto de un nivel: párrafos separados por línea en blanco. Un párrafo puede ser
+   "### Subtítulo" (h3) o "img: a.jpg, b.jpg" (fila de imágenes de la carpeta del juego). */
+function _levelTextHtml(raw, dir) {
+  return raw.split('\n\n').map(p => {
+    p = p.trim();
+    let m = p.match(/^###\s+(.*)$/);
+    if (m) return `<h3>${m[1]}</h3>`;
+    m = p.match(/^img:\s*(.*)$/i);
+    if (m) {
+      const files = m[1].split(',').map(s => s.trim()).filter(Boolean);
+      return `<div class="level-inline-images">${files.map(f =>
+        `<img src="${dir}${f}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
+    }
+    return `<p>${p}</p>`;
+  }).join('');
+}
+
+/* ── Levels page — grid of projects with category "levels" ── */
+
+function renderLevelsPage() {
+  renderNav('levels');
+  renderFooter();
+
+  const l = SITE.content.levels;
+  const titleEl = document.querySelector('.page-header h1');
+  if (titleEl) titleEl.textContent = t(l.title);
+  _fillIntro(document.querySelector('.page-header .home-intro'), t(l.intro));
+
+  const grid = document.getElementById('projects-grid');
+  if (!grid) return;
+
+  if (SITE.fileProtocol) {
+    grid.innerHTML = _fileProtocolNote();
+    return;
+  }
+
+  const levels = SITE.projects.filter(p => !p.hidden && isLevel(p));
+  grid.innerHTML = levels.length
+    ? levels.map(renderCard).join('')
+    : `<p class="grid-note">${t(l.empty)}</p>`;
+}
+
 /* ── Project page ────────────────────────────────────── */
 
 function getProjectId() {
@@ -116,9 +167,19 @@ function renderProjectPage() {
     return;
   }
 
-  renderNav('projects');
+  /* Un nivel vuelve a Levels; un proyecto, a Projects */
+  const level   = isLevel(project);
+  const section = level ? 'levels' : 'projects';
+  renderNav(section);
   renderFooter();
   document.title = `${t(project.title)} — ${SITE.content.site.name}`;
+
+  const back = document.querySelector('.back-link');
+  if (back) {
+    back.href = level ? 'levels.html' : 'index.html';
+    const label = back.querySelector('span');
+    if (label) label.textContent = t(SITE.content.nav[section]);
+  }
 
   /* Hero */
   document.getElementById('project-title').textContent = t(project.title);
@@ -158,23 +219,42 @@ function renderProjectPage() {
       : textHtml;
   }
 
-  /* 4. Gallery (up to 3 images) */
+  /* 3b. Niveles del juego: título + texto + imágenes, uno tras otro */
+  const levelsEl = document.getElementById('project-levels');
+  if (levelsEl) {
+    levelsEl.innerHTML = (project.levelList || []).map(lv => `
+      <section class="level-block">
+        <h2>${t(lv.title)}</h2>
+        ${lv.text ? `<div class="level-text">${_levelTextHtml(t(lv.text), project.dir)}</div>` : ''}
+        ${lv.images.length ? `<div class="level-images n${lv.images.length}">${lv.images.map((src, i) =>
+          `<img src="${src}" alt="${t(lv.title).replace(/"/g, '&quot;')} ${i + 1}" loading="lazy" onerror="this.remove()"
+                onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('is-portrait')">`
+        ).join('')}</div>` : ''}
+      </section>
+    `).join('');
+  }
+
+  /* 4. Gallery (up to 6 images, 3 per row) */
   const galleryEl = document.getElementById('project-gallery');
   if (galleryEl && project.gallery && project.gallery.length) {
-    /* Missing gallery files just disappear (folders rarely have all 3).
+    /* Missing gallery files just disappear (folders rarely have all of them).
        Portrait shots (mobile games) keep their aspect ratio instead of the 4:3 crop. */
-    galleryEl.innerHTML = project.gallery.slice(0, 3).map((src, i) =>
+    galleryEl.innerHTML = project.gallery.slice(0, 6).map((src, i) =>
       `<img src="${src}" alt="Gallery image ${i + 1}" onerror="this.remove()"
             onload="if(this.naturalHeight>this.naturalWidth)this.classList.add('is-portrait')">`
     ).join('');
   }
 
   /* More projects */
-  const others = SITE.projects.filter(p => p.id !== id && !p.hidden).slice(0, 3);
+  const others = SITE.projects.filter(p => p.id !== id && !p.hidden && isLevel(p) === level).slice(0, 3);
   const moreLabel = document.getElementById('more-label');
   if (moreLabel) {
-    moreLabel.textContent = SITE.lang === 'es' ? 'Más proyectos' : 'More projects';
+    moreLabel.textContent = level
+      ? (SITE.lang === 'es' ? 'Más juegos' : 'More games')
+      : (SITE.lang === 'es' ? 'Más proyectos' : 'More projects');
   }
+  const moreSection = document.querySelector('.more-projects');
+  if (moreSection) moreSection.style.display = others.length ? '' : 'none';
   const moreGrid = document.getElementById('more-grid');
   if (moreGrid) {
     moreGrid.innerHTML = others.map(p => `
@@ -193,6 +273,7 @@ function renderProjectPage() {
 function renderPage() {
   const body = document.body.dataset.page;
   if      (body === 'index')   renderProjectsGrid();
+  else if (body === 'levels')  renderLevelsPage();
   else if (body === 'project') renderProjectPage();
   else if (body === 'about')   renderAboutPage();
   else if (body === 'resume')  renderResumePage();

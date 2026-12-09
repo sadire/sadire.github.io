@@ -10,6 +10,7 @@ Sitio web de portafolio estático. Sin frameworks, sin build step. Se despliega 
 sadire.github.io/
 │
 ├── index.html          → Página principal (grid de proyectos)
+├── levels.html         → Página Levels (juegos con los niveles que has diseñado)
 ├── about.html          → Página About
 ├── resume.html         → Página CV con descarga PDF
 ├── project.html        → Plantilla dinámica de proyecto (?id=slug)
@@ -85,6 +86,24 @@ Las líneas que empiezan por `#` son comentarios.
 2. Copia `projects/_plantilla.txt` dentro como `info.txt` y rellénalo
 3. Añade `"mi-proyecto"` a la lista de `data/projects.js` (el orden de la lista es el orden del grid)
 4. Ve soltando las imágenes en la carpeta cuando las tengas (si faltan salen placeholders)
+
+---
+
+## Cómo añadir un juego con niveles
+
+En la página **Levels** cada entrada es un juego. Copia `projects/_plantilla-juego-niveles.txt` como `projects/<id>/info.txt`, rellénalo y añade el id a `data/projects.js`. El juego abre con su hero, datos y resumen, y debajo van los niveles, cada uno con título, texto e imágenes:
+
+```
+level-1: Level 1 / Nivel 1 | a.jpg, b.jpg
+level-2: Level 2 / Nivel 2 | c.jpg
+
+[level-1 en]
+Texto del nivel 1...
+[level-1 es]
+...
+```
+
+Las líneas `level-N:` van arriba, antes del primer `[bloque]`. Dentro del texto de un nivel puedes usar `### Subtítulo` y `img: a.jpg, b.jpg` (cada uno en su párrafo, separado por línea en blanco) para meter varias mecánicas con sus imágenes en el mismo bloque. La página es `levels.html`. El enlace "Levels" de la barra está oculto por defecto; para mostrarlo pon `"showInNav": true` en `data/content.js → levels`.
 
 ---
 
