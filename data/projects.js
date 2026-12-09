@@ -17,6 +17,8 @@ window.PROJECT_LIST = [
   "on-fire",
   "itch-gamejams",
   "unannounced",
-  "marupoyo"
+  "marupoyo",
+  "grinch-2-levels",
+  "fall-flat-2-levels"
 
 ];

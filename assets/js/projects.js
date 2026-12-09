@@ -110,17 +110,27 @@ function renderProjectsGrid() {
 }
 
 /* Texto de un nivel: párrafos separados por línea en blanco. Un párrafo puede ser
-   "### Subtítulo" (h3) o "img: a.jpg, b.jpg" (fila de imágenes de la carpeta del juego). */
+   "### Subtítulo" (h3) o una o varias líneas seguidas "img: archivo | Etiqueta | Descripción"
+   (rejilla de figuras 16:9 con pie; etiqueta y descripción son opcionales). */
 function _levelTextHtml(raw, dir) {
+  const esc = s => String(s || '').replace(/"/g, '&quot;');
   return raw.split('\n\n').map(p => {
     p = p.trim();
     let m = p.match(/^###\s+(.*)$/);
     if (m) return `<h3>${m[1]}</h3>`;
-    m = p.match(/^img:\s*(.*)$/i);
-    if (m) {
-      const files = m[1].split(',').map(s => s.trim()).filter(Boolean);
-      return `<div class="level-inline-images">${files.map(f =>
-        `<img src="${dir}${f}" alt="" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
+    const lines = p.split('\n').map(l => l.trim());
+    if (lines.every(l => /^(img|ratio):/i.test(l)) && lines.some(l => /^img:/i.test(l))) {
+      /* "ratio: 5/4" (opcional, antes de los img:) cambia la proporción de las tarjetas de esa rejilla */
+      const rm = lines.map(l => l.match(/^ratio:\s*(\d+(?:\.\d+)?)\s*[\/:]\s*(\d+(?:\.\d+)?)\s*$/i)).find(Boolean);
+      const style = rm ? ` style="--fig-ratio:${rm[1]} / ${rm[2]}"` : '';
+      const figs = lines.filter(l => /^img:/i.test(l)).map(l => {
+        const [file, label, desc] = l.replace(/^img:\s*/i, '').split('|').map(s => s.trim());
+        const cap = (label || desc)
+          ? `<figcaption>${label ? `<strong>${label}</strong>` : ''}${desc ? `<span>${desc}</span>` : ''}</figcaption>`
+          : '';
+        return `<figure><img src="${dir}${file}" alt="${esc(label)}" loading="lazy" onerror="this.remove()">${cap}</figure>`;
+      });
+      return `<div class="level-figs n${figs.length}"${style}>${figs.join('')}</div>`;
     }
     return `<p>${p}</p>`;
   }).join('');

@@ -1,0 +1,116 @@
+title: The Grinch 2: Saving Christmas
+tagline: Level & Technical Design
+tagline.es: Diseño de niveles y técnico
+category: levels
+tags: Level Design, Technical Design
+hero: https://www.youtube.com/watch?v=a3DI5VfL3TA
+thumb: thumb.avif
+gallery: none
+detail-image: none
+
+data: Developer / Desarrollador | Casual Brothers
+data: Publisher / Editor | Outright Games
+data: Platform / Plataforma | Multiplatform
+data: Genre / Género | 3D platformer
+data: Role / Rol | Level & Technical Designer
+data: Year / Año | 2026
+
+# Los niveles van aquí arriba, ANTES de los bloques [..]. Formato:
+# level-1: Título EN / Título ES
+# y su texto en [level-1 en] / [level-1 es], al final del archivo.
+# Una figura sola en su párrafo sale a ancho completo y sin recorte:
+#   img: archivo.jpg | Etiqueta | Descripción
+level-1: Shorter levels / Niveles más cortos
+level-2: Guiding the player / Guiar al jugador
+level-3: Toys / Juguetes
+level-4: Hidden areas / Zonas ocultas
+
+[intro en]
+You play as the Grinch, collecting ornaments to decorate a Christmas tree across snowy 3D worlds, alone or in local co-op with Max. Rocket Skates, a Jetpack and a Snowball Maker help you get past the mischievous adversaries on the way.
+
+My main focus on this project was making sure players always feel guided and know what to do and where to go.
+
+[intro es]
+Juegas como el Grinch y recoges adornos para decorar un árbol de Navidad por mundos nevados en 3D, solo o en cooperativo local con Max. Unos patines cohete, un jetpack y una máquina de bolas de nieve te ayudan a superar a los traviesos adversarios del camino.
+
+Mi foco principal en este proyecto fue asegurarme de que el jugador se sintiera siempre guiado y supiera qué hacer y adónde ir.
+
+[level-1 en]
+When I joined the project I took over the level design of the first two big areas of the game.
+
+On the pre-existing levels I also reduced the size and scope significantly. Usually you don't want players to just walk. As I learned on Human: Fall Flat, walking is not that fun, and going back and forth needs to not be a pain.
+
+[level-1 es]
+Cuando entré en el proyecto me hice cargo del diseño de niveles de las dos primeras grandes áreas del juego.
+
+En los niveles que ya existían también reduje bastante su tamaño y alcance. Normalmente no quieres que el jugador solo camine. Como aprendí en Human: Fall Flat, caminar no es tan divertido, e ir y volver no puede ser un suplicio.
+
+[level-2 en]
+Initially we tried using signs to guide the players, but players love ignoring them, as we soon discovered. So we used level and environment elements to focus the movement.
+
+img: guide-1.jpg | Level 6, initial area | I used tree placement to indicate the intended route.
+
+### Framing the path
+
+Similarly, other techniques are used to create distinct areas, like occluding the following ones so players only focus on the current challenge.
+
+img: framing-1.jpg
+img: framing-2.jpg
+
+[level-2 es]
+Al principio probamos a guiar a los jugadores con carteles, pero a los jugadores les encanta ignorarlos, como descubrimos enseguida. Así que usamos elementos del nivel y del entorno para encauzar el movimiento.
+
+img: guide-1.jpg | Nivel 6, zona inicial | Usé la colocación de los árboles para indicar la ruta prevista.
+
+### Enmarcar el camino
+
+De forma parecida, se usan otras técnicas para crear áreas diferenciadas, como ocultar las siguientes para que los jugadores se centren solo en el reto actual.
+
+img: framing-1.jpg
+img: framing-2.jpg
+
+[level-3 en]
+We also added toys that change the player's relationship with the world. The same area that is annoying when it's covered in ice suddenly feels amazing with the ice skates.
+
+However, players might ignore the toy. To avoid that, and to avoid players crossing long sections of ice without the right toy, we mechanically "forced" the travel. In the second image there is a big gap that can only be crossed using the toy's special power (propulsion).
+
+This was especially relevant here, as it was the first area where players received a toy.
+
+img: toys-1.jpg
+img: toys-2.jpg
+
+[level-3 es]
+También añadimos juguetes que cambian la relación del jugador con el mundo. La misma zona que resulta molesta cuando está cubierta de hielo pasa a sentirse genial con los patines de hielo.
+
+Sin embargo, los jugadores pueden ignorar el juguete. Para evitarlo, y para que no crucen largos tramos de hielo sin el juguete adecuado, "forzamos" el recorrido de forma mecánica. En la segunda imagen hay un gran hueco que solo se puede cruzar usando el poder especial del juguete (la propulsión).
+
+Esto era especialmente importante aquí, porque era la primera zona en la que los jugadores recibían un juguete.
+
+img: toys-1.jpg
+img: toys-2.jpg
+
+[level-4 en]
+I also added hidden sections and prizes in the bigger areas, to encourage players to explore the game.
+
+Certain areas have hidden levers and mechanisms. In the second image, there are a lot of coins behind the rocks. I used stalactites so the player could see them, which guides them to look for a solution. When looking around the area, players will realize there are coins on top of the mountain, hopefully making them search for a way up to where the lever is.
+
+img: hidden-1.jpg
+
+ratio: 5/4
+img: hidden-3.jpg
+img: hidden-2.jpg
+
+Constant iteration was the key to the project: playing the game from the player's point of view, trying things and changing them.
+
+[level-4 es]
+También añadí secciones ocultas y premios en las zonas más grandes, para animar a los jugadores a explorar el juego.
+
+Algunas zonas tienen palancas y mecanismos ocultos. En la segunda imagen hay muchas monedas detrás de las rocas. Usé estalactitas para que el jugador pudiera verlas, y así guiarlo a buscar una solución. Al mirar alrededor de la zona, los jugadores se darán cuenta de que hay monedas en lo alto de la montaña, lo que con suerte les hará buscar un camino hasta arriba, donde está la palanca.
+
+img: hidden-1.jpg
+
+ratio: 5/4
+img: hidden-3.jpg
+img: hidden-2.jpg
+
+La iteración constante fue la clave del proyecto: jugar desde el punto de vista del jugador, probar cosas y cambiarlas.

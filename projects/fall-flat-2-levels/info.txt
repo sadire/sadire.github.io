@@ -1,0 +1,40 @@
+title: Human: Fall Flat 2
+tagline: Level Design, Mechanics & Game Testing
+tagline.es: Diseño de niveles, mecánicas y game testing
+category: levels
+tags: Level Design, Technical Design, QA, Physics
+hero: https://www.youtube.com/watch?v=Iw118oOrKzQ
+thumb: thumb.jpg
+gallery: none
+detail-image: none
+
+data: Developer / Desarrollador | No Brakes Games
+data: Publisher / Editor | Devolver Digital
+data: Platform / Plataforma | PC, PS5, Xbox, Switch 2
+data: Status / Estado | Under NDA, not yet released
+data: Role / Rol | Technical & Level Designer, QA
+data: Year / Año | 2025
+
+# Los niveles van aquí arriba, ANTES de los bloques [..].
+# Más secciones, cuando se pueda enseñar algo: level-2: Título EN / Título ES, y su texto en [level-2 en] / [level-2 es].
+level-1: Screenshots / Capturas
+
+[intro en]
+Human: Fall Flat 2 is the sequel to the physics-based puzzle platformer Human: Fall Flat. The game is under NDA and not yet released, so I can't show levels or details yet.
+
+My role was creating new areas, implementing mechanics and supervising game testing.
+
+[intro es]
+Human: Fall Flat 2 es la secuela del plataformas de puzles y físicas Human: Fall Flat. El juego está bajo NDA y todavía no ha salido, así que aún no puedo enseñar niveles ni detalles.
+
+Mi rol fue crear nuevas áreas, implementar mecánicas y supervisar el game testing.
+
+[level-1 en]
+img: gallery-1.jpg
+img: gallery-2.jpg
+img: gallery-3.jpg
+
+[level-1 es]
+img: gallery-1.jpg
+img: gallery-2.jpg
+img: gallery-3.jpg

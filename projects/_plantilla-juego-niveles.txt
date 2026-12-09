@@ -55,7 +55,9 @@ Qué es el juego y qué hiciste en él.
 # Texto de cada nivel: qué querías enseñar o probar, qué cambió tras
 # los playtests. Párrafos separados por línea en blanco. Un párrafo puede ser
 #   ### Subtítulo            (para varias mecánicas en el mismo bloque)
-#   img: a.jpg, b.jpg        (fila de imágenes con su ratio natural)
+#   img: a.jpg | Level 1 | Descripción corta   (una línea por figura; seguidas forman rejilla 16:9 con pie;
+#                                                una sola figura sale a ancho completo)
+#   ratio: 5/4               (opcional, justo antes de los img:, para capturas casi cuadradas)
 [level-1 en]
 What this level is about and how I designed it.
 
