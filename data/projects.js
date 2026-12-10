@@ -14,10 +14,11 @@ window.PROJECT_LIST = [
   "fall-flat-2",
   "bluey-videogame",
   "grinch-2",
+  "marupoyo",
   "on-fire",
   "itch-gamejams",
   "unannounced",
-  "marupoyo",
+  "marupoyo-levels",
   "grinch-2-levels",
   "fall-flat-2-levels"
 

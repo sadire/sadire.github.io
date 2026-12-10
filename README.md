@@ -103,7 +103,7 @@ Texto del nivel 1...
 ...
 ```
 
-Las líneas `level-N:` van arriba, antes del primer `[bloque]`. Dentro del texto de un nivel puedes usar `### Subtítulo` y figuras `img: archivo.jpg | Etiqueta | Descripción` (una línea por figura, las líneas seguidas forman una rejilla; etiqueta y descripción son opcionales; una figura sola sale a ancho completo; con `ratio: 5/4` justo antes de los `img:` cambias la proporción de la rejilla, útil para capturas casi cuadradas) para meter varias mecánicas con sus imágenes en el mismo bloque. La página es `levels.html`. El enlace "Levels" de la barra está oculto por defecto; para mostrarlo pon `"showInNav": true` en `data/content.js → levels`.
+Las líneas `level-N:` van arriba, antes del primer `[bloque]`. Dentro del texto de un nivel puedes usar `### Subtítulo` y figuras `img: archivo.jpg | Etiqueta | Descripción` (una línea por figura, las líneas seguidas forman una rejilla; etiqueta y descripción son opcionales; una figura sola sale a ancho completo; con `ratio: 5/4` justo antes de los `img:` cambias la proporción de la rejilla, útil para capturas casi cuadradas) para meter varias mecánicas con sus imágenes en el mismo bloque. La página es `levels.html`. El enlace "Levels" de la barra se controla con `"showInNav"` en `data/content.js → levels` (`true` = visible, `false` = solo por URL directa).
 
 ---
 

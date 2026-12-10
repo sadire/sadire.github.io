@@ -1,0 +1,102 @@
+title: Marupoyo
+title.es: Marupoyo
+tagline: Level Design for a tilt platformer
+tagline.es: Diseño de niveles de un plataformas de inclinación
+category: levels
+tags: Level Design, Tutorial Design, Playtesting
+gallery: none
+detail-image: none
+
+data: Developer / Desarrollador | Casual Brothers
+data: Platform / Plataforma | Xbox Series X|S, PC, Switch 2
+data: Genre / Género | Tilt platformer
+data: Levels / Niveles | 120
+data: Role / Rol | Designer & Lead Level Designer
+data: Year / Año | 2026
+
+# Los niveles van aquí arriba, ANTES de los bloques [..].
+# En el texto de un nivel:
+#   ### Subtítulo
+#   img: archivo.jpg | Etiqueta | Descripción      (una línea por figura; las líneas seguidas forman una rejilla)
+level-1: A tutorial for children / Un tutorial para niños
+level-2: Different mechanics in different levels / Distintas mecánicas en distintos niveles
+
+[intro en]
+Marupoyo is a little chick who was born so round that he can't walk, only roll. You don't control him directly. You tilt the world and use gravity and momentum to roll him through mazes full of obstacles.
+
+My role was both designer and lead level designer for the initial worlds.
+
+[intro es]
+Marupoyo es un pollito que nació tan redondo que no puede caminar, solo rodar. No lo controlas a él directamente: inclinas el mundo y usas la gravedad y la inercia para hacerlo rodar por laberintos llenos de obstáculos.
+
+Mi rol fue el de diseñador y lead level designer de los mundos iniciales.
+
+[level-1 en]
+After nailing down the concept and the controls, we playtested and found that children really struggled to understand how to play.
+
+So I designed a few levels that work as a tutorial. Each one asks the player to learn and use a different movement, one at a time.
+
+img: tutorial-1.jpg | Level 1 | Tilt on one axis.
+img: tutorial-2.jpg | Level 2 | Tilt on both X and Y, with different pathways around the island.
+img: tutorial-3.jpg | Level 3 | The same level with a dangerous hole in the middle. Falling ends the run, but it's trivial to avoid. It pushes the player to try both paths and face the risk and reward.
+img: tutorial-4.jpg | Level 4 | Slow down. The player learns not just to tilt all the way, but to control the tilt. It's quite easy if you use the walls in the center as support, and impossible without control of the device.
+
+Using two versions of the same level like this, players understood the mechanics and learned how to move forward in the little chick's adventure.
+
+[level-1 es]
+Tras cerrar el concepto y los controles, probamos el juego con niños y vimos que les costaba mucho entender cómo se jugaba.
+
+Así que diseñé unos cuantos niveles que funcionan como tutorial. Cada uno pide al jugador aprender y usar un movimiento distinto, uno a uno.
+
+img: tutorial-1.jpg | Nivel 1 | Inclinar en un solo eje.
+img: tutorial-2.jpg | Nivel 2 | Inclinar en X e Y, con caminos distintos alrededor de la isla.
+img: tutorial-3.jpg | Nivel 3 | El mismo nivel con un agujero peligroso en medio. Caer acaba la partida, pero es trivial de evitar. Empuja al jugador a probar los dos caminos y afrontar el riesgo y la recompensa.
+img: tutorial-4.jpg | Nivel 4 | Ir más despacio. El jugador aprende no solo a inclinar del todo, sino a controlar la inclinación. Es bastante fácil si te apoyas en las paredes del centro, e imposible sin control del dispositivo.
+
+Con dos versiones del mismo nivel de esta forma, los jugadores entendieron las mecánicas y aprendieron a avanzar en la aventura del pollito.
+
+[level-2 en]
+### Bouncy shrooms
+
+Bouncy mushrooms sounded like a fun idea, so I implemented them. They have two main uses: as an obstacle, and to build levels that feel like a pinball.
+
+We also put them on moving objects. Here they are ladybugs, to keep the fantasy of the world consistent.
+
+img: shroom-1.jpg
+img: shroom-2.jpg
+img: shroom-3.jpg
+
+### Tilting boxes
+
+These boxes move with the gyro, so the player has to solve the puzzle by thinking about where the boxes will go next.
+
+The next logical step was to use them as a platform that carries the player.
+
+img: boxes-1.jpg
+img: boxes-2.jpg
+img: boxes-3.jpg
+
+The good thing about a physics-based game is that all the mechanics work with each other out of the box. That allows for a fun, iterative process and forces you to think outside the box.
+
+[level-2 es]
+### Setas rebotadoras
+
+Unas setas que rebotan sonaban a buena idea, así que las implementé. Tienen dos usos principales: como obstáculo y para crear niveles que se sienten como un pinball.
+
+También las pusimos sobre objetos en movimiento. En este caso son mariquitas, para mantener la coherencia de la fantasía del mundo.
+
+img: shroom-1.jpg
+img: shroom-2.jpg
+img: shroom-3.jpg
+
+### Cajas inclinables
+
+Estas cajas se mueven con el giroscopio, así que el jugador tiene que resolver el puzle pensando hacia dónde se moverán después.
+
+El siguiente paso lógico fue usarlas como plataforma para llevar al jugador.
+
+img: boxes-1.jpg
+img: boxes-2.jpg
+img: boxes-3.jpg
+
+Lo bueno de un juego basado en físicas es que todas las mecánicas funcionan entre sí desde el primer momento. Eso permite un proceso divertido e iterativo y te obliga a pensar de forma creativa.

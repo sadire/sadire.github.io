@@ -34,8 +34,8 @@ window.PORTFOLIO_CONTENT = {
   },
 
   "levels": {
-    // false = la página existe en /levels.html pero no hay enlace en la barra (solo por URL directa)
-    "showInNav": false,
+    // true = enlace "Levels" en la barra; false = la página solo se abre por URL directa (/levels.html)
+    "showInNav": true,
     "title": { "en": "Levels", "es": "Niveles" },
     "intro": {
       "en": ["Levels I've designed, grouped by game, with a bit of the thinking behind each one."],
