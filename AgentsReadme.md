@@ -41,7 +41,7 @@ Flujo de arranque:
 
 **Importante — file:// ya no funciona**: los `info.txt` se cargan con `fetch()`, que falla en `file://`. Para previsualizar en local: `preview.bat` (requiere Python) o pedirle a Claude que arranque el server. El grid muestra un aviso si se abre por `file://`.
 
-**Cache busting**: los `<script>` y el CSS llevan `?v=N`; al modificar cualquier `.js` o el CSS, incrementar N en los 5 HTML. Versión actual: `?v=33`. El favicon lleva su propio `?v=N` (ahora `?v=2`): súbelo si se cambia el .ico. Los `info.txt` NO lo necesitan: se piden con `cache: no-store`, editar y recargar basta.
+**Cache busting**: los `<script>` y el CSS llevan `?v=N`; al modificar cualquier `.js` o el CSS, incrementar N en los 5 HTML. Versión actual: `?v=34`. El favicon lleva su propio `?v=N` (ahora `?v=2`): súbelo si se cambia el .ico. Los `info.txt` NO lo necesitan: se piden con `cache: no-store`, editar y recargar basta.
 
 ---
 
