@@ -11,10 +11,10 @@
 // =============================================================
 
 window.PROJECT_LIST = [
-  "fall-flat-2",
-  "bluey-videogame",
   "grinch-2",
   "marupoyo",
+  "fall-flat-2",
+  "bluey-videogame",
   "on-fire",
   "itch-gamejams",
   "unannounced",
