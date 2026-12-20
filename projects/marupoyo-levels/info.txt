@@ -3,100 +3,167 @@ title.es: Marupoyo
 tagline: Level Design for a tilt platformer
 tagline.es: Diseño de niveles de un plataformas de inclinación
 category: levels
+project: marupoyo
 tags: Level Design, Tutorial Design, Playtesting
 gallery: none
 detail-image: none
 
 data: Developer / Desarrollador | Casual Brothers
-data: Platform / Plataforma | Xbox Series X|S, PC, Switch 2
+data: Platform / Plataforma | Nintendo Switch, Nintendo Switch 2, Xbox One, Xbox Series X|S, PlayStation 5, PC
 data: Genre / Género | Tilt platformer
 data: Levels / Niveles | 120
 data: Role / Rol | Designer & Lead Level Designer
 data: Year / Año | 2026
 
-# Los niveles van aquí arriba, ANTES de los bloques [..].
-# En el texto de un nivel:
-#   ### Subtítulo
-#   img: archivo.jpg | Etiqueta | Descripción      (una línea por figura; las líneas seguidas forman una rejilla)
-level-1: A tutorial for children / Un tutorial para niños
-level-2: Different mechanics in different levels / Distintas mecánicas en distintos niveles
+layout: article
+byline: Designer & Lead Level Designer (opening worlds) · Casual Brothers · 2026
+byline.es: Diseñador y responsable de diseño de niveles (primeros mundos) · Casual Brothers · 2026
+
+# Cada grupo de imágenes acompaña a los párrafos anteriores.
+# img: archivo | etiqueta | pie | texto alternativo | ancho x alto
+level-1: Teaching tilt controls / Enseñar los controles
+level-2: Working with physics / Diseñar con físicas
 
 [intro en]
-Marupoyo is a little chick who was born so round that he can't walk, only roll. You don't control him directly. You tilt the world and use gravity and momentum to roll him through mazes full of obstacles.
-
-My role was both designer and lead level designer for the initial worlds.
+Marupoyo is a physics-based platformer where you tilt the level to guide a rolling chick to the star. It’s designed for kids aged 4 to 12.
 
 [intro es]
-Marupoyo es un pollito que nació tan redondo que no puede caminar, solo rodar. No lo controlas a él directamente: inclinas el mundo y usas la gravedad y la inercia para hacerlo rodar por laberintos llenos de obstáculos.
-
-Mi rol fue el de diseñador y lead level designer de los mundos iniciales.
+Marupoyo es un juego de plataformas basado en físicas en el que inclinas el escenario para que un pollito llegue rodando hasta la estrella. Está pensado para niños de 4 a 12 años.
 
 [level-1 en]
-After nailing down the concept and the controls, we playtested and found that children really struggled to understand how to play.
+Once we’d settled on the controls and tested the core gameplay loop, we ran several playtests. Children who’d rarely or never played video games struggled with tilt controls.
 
-So I designed a few levels that work as a tutorial. Each one asks the player to learn and use a different movement, one at a time.
+I used the layout of the first four levels to teach one skill at a time without relying on text or UI prompts.
 
-img: tutorial-1.jpg | Level 1 | Tilt on one axis.
-img: tutorial-2.jpg | Level 2 | Tilt on both X and Y, with different pathways around the island.
-img: tutorial-3.jpg | Level 3 | The same level with a dangerous hole in the middle. Falling ends the run, but it's trivial to avoid. It pushes the player to try both paths and face the risk and reward.
-img: tutorial-4.jpg | Level 4 | Slow down. The player learns not just to tilt all the way, but to control the tilt. It's quite easy if you use the walls in the center as support, and impossible without control of the device.
+So I started from the most basic movement. One axis on a straight path. Tilting the controller east makes Marupoyo roll towards the star, with no risk of losing.
 
-Using two versions of the same level like this, players understood the mechanics and learned how to move forward in the little chick's adventure.
+img: tutorial-1.mp4 |  | Level 1 · One axis and a win condition | A straight path from the starting point to the star. | 960x450 | tutorial-1.jpg
+
+In the second level you can tilt on both axes. There are two ways around the island, and either one will get you to the star. This also introduces backtracking and different paths.
+
+The third level reuses the same island, adding a dangerous hole in the middle. Falling in restarts the level, but the danger is trivial to avoid. It pushes the player to try both paths and face the risk and reward.
+
+img: tutorial-2.jpg |  | Level 2 · Two routes, optional rewards | Two paths around the island. | 1457x843
+img: tutorial-3.jpg |  | Level 3 · First lose condition | The same island with a hole in the middle. | 1360x836
+
+One thing kept coming up in playtests. Kids would tilt the level as far as it would go and hold it there, or shake it violently. By doing this, Marupoyo builds up so much momentum that they could barely steer him around a corner.
+
+You can get away with that for the first three levels, but it makes the rest of the game impossible or overly frustrating to play. To fix this, on Level 4 I left the outside of the bends open. Take a corner too fast and you’ll roll straight off the edge. Ease up on the tilt and you can use the inside walls to guide you around.
+
+We playtested this approach at gamescom in Cologne. We were happy with how it went and kept using that progression to introduce new mechanics.
+
+img: tutorial-4.jpg |  | Level 4 · Slowing down before a turn | A winding path with walls along the inside of the bends. | 1266x824
 
 [level-1 es]
-Tras cerrar el concepto y los controles, probamos el juego con niños y vimos que les costaba mucho entender cómo se jugaba.
+Tras definir los controles y probar el bucle principal de juego, hicimos varios playtests. A los niños con poca o ninguna experiencia en videojuegos les costaba controlar a Marupoyo.
 
-Así que diseñé unos cuantos niveles que funcionan como tutorial. Cada uno pide al jugador aprender y usar un movimiento distinto, uno a uno.
+Usé el trazado para enseñar una habilidad por nivel sin depender de textos ni de avisos en pantalla.
 
-img: tutorial-1.jpg | Nivel 1 | Inclinar en un solo eje.
-img: tutorial-2.jpg | Nivel 2 | Inclinar en X e Y, con caminos distintos alrededor de la isla.
-img: tutorial-3.jpg | Nivel 3 | El mismo nivel con un agujero peligroso en medio. Caer acaba la partida, pero es trivial de evitar. Empuja al jugador a probar los dos caminos y afrontar el riesgo y la recompensa.
-img: tutorial-4.jpg | Nivel 4 | Ir más despacio. El jugador aprende no solo a inclinar del todo, sino a controlar la inclinación. Es bastante fácil si te apoyas en las paredes del centro, e imposible sin control del dispositivo.
+Así que empecé por el movimiento más básico. Un solo eje y una recta. Si inclinas el mando hacia el este, Marupoyo rueda hacia la estrella sin riesgo de perder.
 
-Con dos versiones del mismo nivel de esta forma, los jugadores entendieron las mecánicas y aprendieron a avanzar en la aventura del pollito.
+img: tutorial-1.mp4 |  | Nivel 1 · Un eje y una condición de victoria | Un camino recto desde la salida hasta la estrella. | 960x450 | tutorial-1.jpg
+
+En el segundo nivel ya puedes inclinar el escenario en los dos ejes. Hay dos caminos para rodear la isla y los dos te llevan a la estrella. Así también se introducen el backtracking y las rutas alternativas.
+
+El tercer nivel reutiliza la misma isla, esta vez con un agujero peligroso en medio. Si te caes, vuelves a empezar el nivel, pero es muy fácil de esquivar. Esto te anima a probar los dos caminos y a sopesar el riesgo y la recompensa.
+
+img: tutorial-2.jpg |  | Nivel 2 · Dos rutas y recompensas opcionales | Dos caminos alrededor de la isla. | 1457x843
+img: tutorial-3.jpg |  | Nivel 3 · Primera condición de derrota | La misma isla con un agujero en medio. | 1360x836
+
+Hay algo que se repetía en los playtests. Los niños inclinaban el escenario a tope y lo mantenían así, o sacudían el mando con fuerza. Al hacer eso, Marupoyo coge tanta inercia que apenas podían tomar una curva.
+
+En los tres primeros niveles te puedes salir con la tuya, pero jugar así el resto del juego se vuelve imposible o demasiado frustrante. Para solucionarlo, en el nivel 4 dejé abierto el exterior de las curvas. Si entras demasiado rápido, sales rodando por el borde. Si aflojas un poco, puedes apoyarte en las paredes interiores para tomar la curva.
+
+Probamos este enfoque en la gamescom de Colonia. Nos gustó el resultado y mantuvimos esa progresión al introducir nuevas mecánicas.
+
+img: tutorial-4.jpg |  | Nivel 4 · Reducir la velocidad antes de girar | Un camino con curvas y paredes en el interior. | 1266x824
 
 [level-2 en]
-### Bouncy shrooms
+I led level design on Marupoyo’s opening worlds. I also built several tools to make it easier to implement different mechanics and level elements.
 
-Bouncy mushrooms sounded like a fun idea, so I implemented them. They have two main uses: as an obstacle, and to build levels that feel like a pinball.
+Early on, we tried scripting how each object moved. But that was a dead end. In our case, moving a kinematic object by script could quickly lead to some weird interactions and break the simulation. I ended up writing small components that configured the physics instead. This gave us a cleaner structure, and the objects could interact with each other out of the box.
 
-We also put them on moving objects. Here they are ladybugs, to keep the fantasy of the world consistent.
+Moving objects shared a Marupoyo Entity component that handled things like respawning. From there, we used composition to add new behaviours to any entity without cluttering up Marupoyo Entity. For example, we could add a Bouncer to make Marupoyo bounce on contact, a Linear Mover to make the object slide between two points, or both.
 
-img: shroom-1.jpg
-img: shroom-2.jpg
-img: shroom-3.jpg
+img: linear-mover.png |  | Linear Mover · The two endpoints define how far the box can slide. Linear Mover sets up the Configurable Joint at runtime. | A box in the Unity Scene view with a line connecting the two ends of its track. | 1106x843
 
-### Tilting boxes
+### Bouncy shrooms {#mushrooms}
 
-These boxes move with the gyro, so the player has to solve the puzzle by thinking about where the boxes will go next.
+There’s only so much fun you can have tilting a level and dodging holes. The first mechanic we added was a bouncing mushroom. I implemented the bounce, and we played around with where to put the mushrooms.
 
-The next logical step was to use them as a platform that carries the player.
+I quickly discovered that it was really fun just bouncing around. So we ended up using them both as obstacles and as toys.
 
-img: boxes-1.jpg
-img: boxes-2.jpg
-img: boxes-3.jpg
+That’s how we ended up with what we called reward levels. With little or no risk of falling off, you get a short break to just bounce around.
 
-The good thing about a physics-based game is that all the mechanics work with each other out of the box. That allows for a fun, iterative process and forces you to think outside the box.
+img: shroom-1.mp4 |  | Bouncing mushrooms · Fixed obstacles | Mushrooms along the bends in a forest level. | 960x540 | shroom-1-poster.jpg
+
+To keep the bounce from getting repetitive, we tried a few variations. One was to turn the mushrooms into moving obstacles. In the snow levels we used ladybugs, which could wander across the ice without looking out of place. The bounce stayed the same, but now you had to time your crossing.
+
+img: shroom-3.mp4 |  | Moving obstacles on ice | Three ladybugs move back and forth across the icy path. | 960x540 | shroom-3-poster.jpg
+img: shroom-2.mp4 |  | Fixed mushrooms on sliding ice | A square of corn surrounds the central mushroom. | 960x540 | shroom-2-poster.jpg
+
+### Tilting boxes {#boxes}
+
+The tricky part of this puzzle is that the same tilt moves Marupoyo and both boxes. To get past the box on the right, you have to think about where that tilt will leave the one on the left.
+
+I built Linear Mover around Unity’s Configurable Joint. We could place two endpoints, set the box’s starting position anywhere between them and tune the spring and damping at the limits.
+
+Moving the endpoints of the track let us try different paths for the boxes. Each box’s starting position determined which routes were blocked at the start.
+
+img: boxes-1.mp4 |  | One input controls the chick and the boxes | Sliding boxes in the desert maze. | 960x540 | boxes-1-poster.jpg
+
+### When physics gets in the way {#damping}
+
+We reused Linear Mover for the platforms. The platforms moved just as we expected. So did Marupoyo. And somehow that was a problem. How do you tilt the level to move a platform while keeping a perfectly round chick on it?
+
+I added a zone that increased Marupoyo’s linear and angular damping while he was on the platform. He still rolled in response to the tilt, but a little more slowly, giving players room to correct their position as they crossed.
+
+A similar approach was taken with the sliding blocks. They’re slightly damped, so they lag just behind the player’s input, giving Marupoyo a moment to slip past.
+
+img: boxes-2.mp4 |  | A sliding box blocks the path. | A box at the end of a horizontal track in a desert level. | 960x540 | boxes-2-poster.jpg
+img: boxes-3.mp4 |  | The same component moves a platform across the water. | Two platforms between sections of the path over water. | 960x540 | boxes-3-poster.jpg
 
 [level-2 es]
-### Setas rebotadoras
+Llevé el diseño de niveles de los primeros mundos de Marupoyo. También desarrollé varias herramientas para facilitar la implementación de distintas mecánicas y elementos de los niveles.
 
-Unas setas que rebotan sonaban a buena idea, así que las implementé. Tienen dos usos principales: como obstáculo y para crear niveles que se sienten como un pinball.
+Al principio intentamos controlar por código cómo se movía cada objeto. Pero por ahí no íbamos a ningún lado. En nuestro caso, mover un objeto cinemático por código podía dar lugar enseguida a interacciones bastante raras y romper la simulación. Así que acabé escribiendo pequeños componentes que configuraban las físicas. Con eso, la estructura quedaba más limpia y los objetos podían interactuar entre sí de serie.
 
-También las pusimos sobre objetos en movimiento. En este caso son mariquitas, para mantener la coherencia de la fantasía del mundo.
+Los objetos que se movían compartían un componente, Marupoyo Entity, que se encargaba de cosas como el respawn. A partir de ahí, por composición, podíamos añadir comportamientos a cualquier entidad sin tener que meterlo todo en Marupoyo Entity. Por ejemplo, podíamos añadir un Bouncer para que Marupoyo rebotara al tocar el objeto, un Linear Mover para que el objeto se deslizara entre dos puntos, o los dos.
 
-img: shroom-1.jpg
-img: shroom-2.jpg
-img: shroom-3.jpg
+img: linear-mover.png |  | Linear Mover · Los dos extremos delimitan el recorrido de la caja. Linear Mover configura el Configurable Joint en tiempo de ejecución. | Una caja en la vista de escena de Unity con una línea que une los dos extremos del carril. | 1106x843
 
-### Cajas inclinables
+### Setas rebotadoras {#mushrooms}
 
-Estas cajas se mueven con el giroscopio, así que el jugador tiene que resolver el puzle pensando hacia dónde se moverán después.
+Inclinar el escenario y esquivar agujeros tiene su gracia, pero solo hasta cierto punto. La primera mecánica que añadimos fue una seta rebotadora. Yo implementé el rebote y entre todos fuimos probando dónde colocar las setas.
 
-El siguiente paso lógico fue usarlas como plataforma para llevar al jugador.
+Enseguida me di cuenta de que el simple hecho de ir rebotando de un lado a otro ya tenía su gracia. Así que acabamos usándolas como obstáculos y como juguetes.
 
-img: boxes-1.jpg
-img: boxes-2.jpg
-img: boxes-3.jpg
+Así nacieron los que llamábamos niveles de recompensa. Apenas hay riesgo de caerse, así que puedes tomarte un respiro y dedicarte a rebotar de un lado a otro.
 
-Lo bueno de un juego basado en físicas es que todas las mecánicas funcionan entre sí desde el primer momento. Eso permite un proceso divertido e iterativo y te obliga a pensar de forma creativa.
+img: shroom-1.mp4 |  | Setas rebotadoras · Obstáculos fijos | Setas en las curvas de un nivel del bosque. | 960x540 | shroom-1-poster.jpg
+
+Para que el rebote no se volviera repetitivo, probamos varias formas de reutilizarlo. Una fue convertir las setas en obstáculos móviles. En la nieve usamos mariquitas, que podían pasearse por el hielo sin desentonar. El rebote seguía siendo el mismo, pero ahora había que calcular cuándo cruzar.
+
+img: shroom-3.mp4 |  | Obstáculos móviles en el hielo | Tres mariquitas cruzan el camino de hielo de un lado a otro. | 960x540 | shroom-3-poster.jpg
+img: shroom-2.mp4 |  | Setas fijas sobre hielo resbaladizo | Un cuadrado de granos de maíz rodea la seta central. | 960x540 | shroom-2-poster.jpg
+
+### Cajas inclinables {#boxes}
+
+La gracia de este puzle es que la misma inclinación mueve a Marupoyo y a las dos cajas. Para pasar junto a la caja de la derecha tienes que anticipar dónde quedará la de la izquierda al inclinar el escenario.
+
+Desarrollé Linear Mover con el Configurable Joint de Unity. Podíamos colocar los dos extremos del carril, elegir la posición inicial de la caja en cualquier punto del recorrido y ajustar el muelle y la amortiguación en los límites.
+
+Moviendo los extremos del carril podíamos probar distintas trayectorias. La posición inicial de cada caja determinaba qué caminos quedaban bloqueados al empezar.
+
+img: boxes-1.mp4 |  | Un mismo control para Marupoyo y las cajas | Cajas deslizantes en el laberinto del desierto. | 960x540 | boxes-1-poster.jpg
+
+### Cuando las físicas se complican {#damping}
+
+Reutilizamos el Linear Mover para las plataformas. Las plataformas se movían como esperábamos. Y Marupoyo también. Lo cual resultó ser un problema. ¿Cómo inclinas el escenario para mover una plataforma sin que un pollito perfectamente redondo salga rodando de ella?
+
+Añadí una zona que aumentaba el linear damping y el angular damping de Marupoyo mientras estaba sobre la plataforma. Seguía rodando al inclinar el escenario, pero algo más despacio. Así el jugador tenía margen para corregir su posición durante el cruce.
+
+Hicimos algo parecido con los bloques deslizantes. Les añadimos un poco de damping para que respondieran con un ligero retraso al inclinar el nivel. Eso le daba a Marupoyo un instante para colarse.
+
+img: boxes-2.mp4 |  | Una caja deslizante bloquea el paso. | Una caja al final de un carril horizontal en un nivel del desierto. | 960x540 | boxes-2-poster.jpg
+img: boxes-3.mp4 |  | El mismo componente mueve una plataforma sobre el agua. | Dos plataformas entre tramos del camino sobre el agua. | 960x540 | boxes-3-poster.jpg

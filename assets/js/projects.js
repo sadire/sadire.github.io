@@ -112,23 +112,41 @@ function renderProjectsGrid() {
 /* Texto de un nivel: párrafos separados por línea en blanco. Un párrafo puede ser
    "### Subtítulo" (h3) o una o varias líneas seguidas "img: archivo | Etiqueta | Descripción"
    (rejilla de figuras 16:9 con pie; etiqueta y descripción son opcionales). */
-function _levelTextHtml(raw, dir) {
+function _levelTextHtml(raw, dir, article = false) {
   const esc = s => String(s || '').replace(/"/g, '&quot;');
   return raw.split('\n\n').map(p => {
     p = p.trim();
     let m = p.match(/^###\s+(.*)$/);
-    if (m) return `<h3>${m[1]}</h3>`;
+    if (m) {
+      // Optional stable link for a subsection, e.g. ### Tilting boxes {#boxes}
+      const anchor = m[1].match(/\s+\{#([a-z0-9-]+)\}$/);
+      return anchor ? `<h3 id="${anchor[1]}">${m[1].slice(0, anchor.index)}</h3>` : `<h3>${m[1]}</h3>`;
+    }
     const lines = p.split('\n').map(l => l.trim());
     if (lines.every(l => /^(img|ratio):/i.test(l)) && lines.some(l => /^img:/i.test(l))) {
       /* "ratio: 5/4" (opcional, antes de los img:) cambia la proporción de las tarjetas de esa rejilla */
       const rm = lines.map(l => l.match(/^ratio:\s*(\d+(?:\.\d+)?)\s*[\/:]\s*(\d+(?:\.\d+)?)\s*$/i)).find(Boolean);
       const style = rm ? ` style="--fig-ratio:${rm[1]} / ${rm[2]}"` : '';
-      const figs = lines.filter(l => /^img:/i.test(l)).map(l => {
-        const [file, label, desc] = l.replace(/^img:\s*/i, '').split('|').map(s => s.trim());
+      const images = lines.filter(l => /^img:/i.test(l));
+      const figs = images.map(l => {
+        const [file, label, desc, alt, size, poster] = l.replace(/^img:\s*/i, '').split('|').map(s => s.trim());
         const cap = (label || desc)
           ? `<figcaption>${label ? `<strong>${label}</strong>` : ''}${desc ? `<span>${desc}</span>` : ''}</figcaption>`
           : '';
-        return `<figure><img src="${dir}${file}" alt="${esc(label)}" loading="lazy" onerror="this.remove()">${cap}</figure>`;
+        const dims = size && size.match(/^(\d+)\s*x\s*(\d+)$/i);
+        const dimensions = dims ? ` width="${dims[1]}" height="${dims[2]}"` : '';
+        // Los artículos admiten MP4 en las mismas filas que las imágenes.
+        const video = article && /\.mp4$/i.test(file);
+        const preview = poster ? ` poster="${esc(dir + poster)}"` : '';
+        const img = video
+          ? `<video src="${esc(dir + file)}" aria-label="${esc(alt || desc || label)}"${dimensions}${preview} autoplay muted loop playsinline></video>`
+          : `<img src="${dir}${file}" alt="${esc(alt || label)}"${dimensions} loading="lazy"
+          onerror="this.closest('figure').remove()">`;
+        const media = article ? `<button type="button" class="figure-zoom" aria-haspopup="dialog">${img}</button>` : img;
+        // Dos capturas a la misma altura, sin recortar ni estirar ninguna.
+        const share = article && images.length === 2 && dims && +dims[1] && +dims[2]
+          ? ` style="--fig-share:${dims[1] / dims[2]}"` : '';
+        return `<figure${share}>${media}${cap}</figure>`;
       });
       return `<div class="level-figs n${figs.length}"${style}>${figs.join('')}</div>`;
     }
@@ -207,6 +225,16 @@ function renderProjectPage() {
   /* Hero */
   document.getElementById('project-title').textContent = t(project.title);
 
+  if (project.article) {
+    document.querySelector('.project-hero').classList.add('article-header');
+    renderLevelArticle(project);
+  } else {
+    renderProjectBody(project);
+  }
+  renderMoreProjects(id, level);
+}
+
+function renderProjectBody(project) {
   /* Media: el vídeo o imagen del proyecto, único protagonista de la cabecera */
   const mediaEl = document.getElementById('project-media');
   mediaEl.innerHTML = _mediaHtml(project.hero, project.heroType, t(project.title));
@@ -268,7 +296,92 @@ function renderProjectPage() {
     ).join('');
   }
 
-  /* More projects */
+}
+
+/* Cada grupo de figuras cierra una fila de lectura. Los párrafos finales
+   sin imágenes se conservan como texto de cierre a todo el ancho. */
+function articleSection(section, project) {
+  const block = document.createElement('section');
+  block.className = 'level-block';
+  block.id = section.id;
+  const title = t(section.title);
+  block.innerHTML = (title ? `<h2>${title}</h2>` : '') +
+    _levelTextHtml(t(section.text), project.dir, true);
+
+  if (section.images.length) {
+    const images = section.images.map((src, i) =>
+      `img: ${src.slice(project.dir.length)} | | | ${title} ${i + 1}`
+    ).join('\n');
+    block.insertAdjacentHTML('beforeend', _levelTextHtml(images, project.dir, true));
+  }
+
+  let copy = document.createElement('div');
+  copy.className = 'article-copy';
+  for (const child of Array.from(block.children)) {
+    if (!child.classList.contains('level-figs')) {
+      copy.append(child);
+      continue;
+    }
+    const row = document.createElement('div');
+    row.className = 'article-row';
+    const heading = copy.querySelector('h3[id]');
+    if (heading) {
+      row.id = heading.id;
+      heading.removeAttribute('id');
+    }
+    row.append(copy, child);
+    block.append(row);
+    copy = copy.cloneNode(false);
+  }
+  if (copy.childElementCount) block.append(copy);
+  return block;
+}
+
+function renderLevelArticle(project) {
+  const article = document.createElement('article');
+  article.className = 'level-article';
+  article.setAttribute('aria-labelledby', 'project-title');
+  const credit = document.createElement('p');
+  credit.className = 'article-credit';
+  credit.textContent = t(project.byline);
+  article.append(credit);
+  if (project.intro) {
+    const lead = document.createElement('div');
+    lead.className = 'article-copy';
+    lead.innerHTML = _levelTextHtml(t(project.intro), project.dir, true);
+    article.append(lead);
+  }
+  for (const section of project.levelList) article.append(articleSection(section, project));
+
+  const viewer = document.getElementById('figure-viewer');
+  viewer.onclose = () => {
+    if (!viewer.open) viewer.querySelector('img, video')?.remove();
+  };
+  viewer.querySelector('button').textContent = t({en:'Close', es:'Cerrar'});
+  article.onclick = event => {
+    const button = event.target.closest('.figure-zoom');
+    if (!button) return;
+    const source = button.querySelector('img, video');
+    const large = source.cloneNode(false);
+    large.removeAttribute('onerror');
+    large.removeAttribute('loading');
+    large.removeAttribute('width');
+    large.removeAttribute('height');
+    viewer.querySelector('img, video')?.remove();
+    viewer.append(large);
+    viewer.setAttribute('aria-label', source.alt || source.getAttribute('aria-label') || '');
+    viewer.showModal();
+    if (large.tagName === 'VIDEO') {
+      large.muted = true;
+      large.controls = true;
+      large.currentTime = source.currentTime;
+      large.play().catch(() => {}); // Los controles permiten iniciar el vídeo si se bloquea el autoplay.
+    }
+  };
+  document.querySelector('.project-main').replaceChildren(article);
+}
+
+function renderMoreProjects(id, level) {
   const others = SITE.projects.filter(p => p.id !== id && !p.hidden && isLevel(p) === level).slice(0, 3);
   const moreLabel = document.getElementById('more-label');
   if (moreLabel) {

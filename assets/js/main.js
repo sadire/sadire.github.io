@@ -116,6 +116,7 @@ function parseProjectTxt(id, raw) {
       const labels = parts[0].split('/');
       const en = labels[0].trim();
       return {
+        id: k,
         title: { en: en, es: (labels[1] || en).trim() },
         text: text(k),
         images: (parts[1] || '').split(',').map(s => s.trim()).filter(Boolean).map(s => dir + s)
@@ -124,6 +125,8 @@ function parseProjectTxt(id, raw) {
 
   return {
     id: id,
+    article: meta.category === 'levels' && meta.layout === 'article',
+    byline: { en: meta.byline || '', es: meta['byline.es'] || meta.byline || '' },
     dir: dir,
     category: meta['category'] || 'professional',
     hidden: /^(yes|true|si|sí)$/i.test(meta['hidden'] || ''),

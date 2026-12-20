@@ -495,9 +495,10 @@ nav {
 .level-figs.n1 { grid-template-columns: 1fr; }
 .level-figs.n1 img { aspect-ratio: auto; height: auto; }
 .level-figs figure { margin: 0; }
-.level-figs img {
+.level-figs img,
+.level-figs video {
   width: 100%;
-  aspect-ratio: var(--fig-ratio, 16 / 9);
+  height: auto;
   object-fit: cover;
   border-radius: 8px;
   display: block;
@@ -764,4 +765,127 @@ footer {
   .levels-process { padding: 0 1rem 3rem; }
   .project-hero, .project-main, .more-projects,
   .about-layout, .resume-page { padding-left: 1rem; padding-right: 1rem; }
+}
+
+/* Long-form level breakdowns. Only entries with layout: article opt in. */
+.project-hero.article-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 1.15rem 0;
+  gap: 1.25rem 0.75rem;
+}
+.article-header .back-link { min-height: 44px; margin: 0; }
+.article-header .action-links { margin: 0; }
+.article-header h1 {
+  flex-basis: 100%;
+  font-size: clamp(2.35rem, 5vw, 4.12rem);
+  line-height: 1.04;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+.article-header + .project-main { padding-block: 0.9rem 4rem; }
+.article-credit { text-wrap: balance; margin-bottom: 1.5rem; font-size: 0.9rem; color: #555; }
+.level-article { --article-gap: clamp(1.5rem, 3vw, 1.75rem); }
+.level-article .level-block { display: flow-root; padding: 0; border: 0; }
+.article-copy {
+  max-width: 78ch;
+  font-size: 1.06rem;
+  color: #333;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.article-copy p + p { margin-top: 0.75rem; }
+.article-row {
+  display: grid;
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  align-items: start;
+  column-gap: clamp(1.5rem, 3vw, 2.25rem);
+  margin-top: var(--article-gap);
+}
+.article-row:has(h2, h3) {
+  margin-top: var(--article-gap);
+  padding-top: var(--article-gap);
+  border-top: 1px solid var(--border);
+}
+.article-row .article-copy { font-size: 1rem; }
+.article-row + .article-copy { margin-top: var(--article-gap); }
+.level-article :is(h2,h3) {
+  font-size: clamp(1.7rem, 2.7vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+.article-row .level-figs { margin: 0; gap: 0.75rem; }
+.article-row .level-figs figcaption { margin-top: 0.55rem; }
+.article-row .level-figs figcaption strong { font-weight: 600; }
+.figure-zoom {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  position: relative;
+  cursor: zoom-in;
+}
+.figure-zoom::after {
+  content: '↗' / '';
+  position: absolute;
+  bottom: 0.625rem;
+  right: 0.625rem;
+  background: #fffe;
+  color: var(--text);
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 1.8rem;
+  line-height: 1.8;
+}
+.figure-zoom:hover::after { background: var(--text); color: var(--bg); }
+#figure-viewer {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 96dvh;
+}
+#figure-viewer::backdrop { background: #000e; }
+.figure-zoom video { pointer-events: none; object-fit: contain; }
+#figure-viewer video { display: block; width: min(96vw, 1440px); height: auto; }
+#figure-viewer :is(img, video) { max-width: 96vw; max-height: calc(96dvh - 56px); object-fit: contain; }
+#figure-viewer button {
+  display: block;
+  margin: 0 0 0.5rem auto;
+  background: white;
+  border: 0;
+  color: var(--text);
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+#figure-viewer button:focus-visible { outline: 2px solid white; outline-offset: -4px; box-shadow: inset 0 0 0 2px #555; }
+html:has(#figure-viewer[open]) { overflow: hidden; }
+
+@media (max-width: 1000px) {
+  .article-row { grid-template-columns: 1fr 1.45fr; }
+  .article-row:has(.level-figs:not(.n1)) { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 780px) {
+  .project-hero.article-header { padding-top: 0.65rem; row-gap: 0.875rem; }
+  .article-header .action-links { font-size: 0.83rem; column-gap: 0.85rem; }
+  .article-header + .project-main { padding-top: 0.75rem; }
+  .article-credit { font-size: 0.83rem; margin-bottom: 1.15rem; }
+  .article-row { grid-template-columns: 1fr; row-gap: 1rem; }
+  .article-copy { max-width: 67ch; font-size: 1rem; }
+  .level-article :is(h2,h3) { margin-bottom: 0.7rem; }
+}
+@media (min-width: 551px) {
+  .article-row .level-figs.n2 { display: flex; }
+  .article-row .level-figs.n2 figure { flex: var(--fig-share, 1) 1 0; min-width: 0; }
 }
