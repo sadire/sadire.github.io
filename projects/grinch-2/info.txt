@@ -1,0 +1,24 @@
+title: The Grinch 2: Saving Christmas
+tagline: Level & Technical Design
+tagline.es: Diseño técnico y de niveles
+hero: https://www.youtube.com/watch?v=a3DI5VfL3TA
+contribution: I designed levels from scratch and reworked routes in the first two areas.
+contribution.es: Diseñé niveles desde cero y rediseñé recorridos en las dos primeras zonas.
+category: professional
+tags: Level Design, Technical Design
+thumb: thumb.avif
+
+data: Role / Rol | Level & Technical Designer
+data: Studio / Estudio | Casual Brothers LTD
+data: Year / Año | 2026
+data: Platform / Plataforma | Multiplatform
+
+[intro en]
+I took over level design for the first two areas of The Grinch 2. I designed several levels from scratch and reworked existing ones to make it easier to find the way through them.
+
+When players ignored the signs, I used trees to frame the route ahead. I also shortened the return trips through familiar areas and optimised the levels for Nintendo Switch.
+
+[intro es]
+Me encargué del diseño de niveles de las dos primeras zonas de The Grinch 2. Diseñé varios niveles desde cero y replanteé los recorridos de los que ya existían para que fuera más fácil orientarse.
+
+Al ver que los jugadores pasaban de largo ante las señales, utilicé los árboles para enmarcar el camino. También acorté los trayectos de vuelta por zonas ya conocidas y optimicé los niveles para Nintendo Switch.

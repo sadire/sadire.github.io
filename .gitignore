@@ -1,0 +1,12 @@
+/.claude/
+/work/
+/projects/*-levels/
+/projects/unannounced/
+/levels.html
+/technical.html
+*.mp4
+*.pdf
+!resume.pdf
+*.md
+*.py
+*.xlsx
