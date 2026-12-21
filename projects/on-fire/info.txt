@@ -11,7 +11,7 @@ detail-image: none
 gallery: gallery-1.png, gallery-2.png, gallery-3.png
 
 data: Role / Rol | Designer & Programmer
-data: Year / Año | 2024
+data: Year / Año | 2018-2019
 
 [intro en]
 On Fire! is an infinite runner I designed and programmed with a university colleague. I started by figuring out what the game should feel like to play, then built everything around that.
