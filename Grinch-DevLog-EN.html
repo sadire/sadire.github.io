@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>The Grinch 2 · DevLog · Aimadak</title><style>*{box-sizing:border-box}
+:root{--ink:#1d2125;--paper:#f6f5ef;--accent:#ffcf34;--measure:1120px;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 'Segoe UI',sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:transparent;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid #0968aa;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+main,.inner{width:min(var(--measure),92vw);margin-inline:auto}
+main{padding-bottom:72px}
+.tools{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid transparent;font-size:14px;font-weight:650}
+.inner,.controls{display:flex;align-items:center;gap:4px}
+.inner{justify-content:flex-end;min-height:56px}
+.inner :is(button,a){padding:7px 12px;border-radius:0;min-width:36px;text-align:center;min-height:36px}
+.inner :is(button,a):hover{background:#e8e6db}
+.inner button[aria-pressed=true]{background:var(--accent)}
+#language{font-weight:750}
+#breakdown{margin-top:32px}
+.credit,.intro{max-width:calc(67 * .55 * 17px);margin-inline:auto}
+.credit{font-size:14px;color:#565754;margin-bottom:12px}
+.intro{font-size:17px;line-height:1.55}
+.row{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:start;gap:0 clamp(24px,3vw,36px);margin-top:clamp(26px,3vw,36px)}
+.chapter{border-top:1px solid transparent;padding-top:32px}
+.row :is(h2,h3){grid-column:1;grid-row:1;letter-spacing:-.034em;font-size:clamp(26px,2.7vw,34px);line-height:1.12;text-wrap:balance;padding-bottom:16px}
+.copy{grid-column:1;grid-row:1;line-height:1.55;color:#34383a;text-wrap:pretty}
+.chapter .copy{grid-row:2}
+.chapter{grid-template-rows:auto 1fr}
+.copy p+p{margin-top:12px}
+.figs{grid-column:2;grid-row:1;display:flex;gap:14px;align-items:flex-start}
+.chapter .figs{grid-row:1/3}
+figure{min-width:0;flex:var(--share) 1 0%}
+.zoom{display:block;position:relative;width:100%;cursor:zoom-in}
+.zoom img,.inline-clip video{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+.zoom:after{content:'↗' / '';position:absolute;right:9px;bottom:9px;background:#fffe;border-radius:0;width:29px;line-height:29px;opacity:0}
+.zoom:hover:after,.zoom:focus-visible:after{opacity:1}
+figcaption{font-size:14.4px;color:#494944;line-height:1.48;margin-top:8px;text-wrap:pretty}
+#viewer{margin:auto;padding:0;border:none;background:transparent;max-width:96vw;max-height:96dvh}
+#viewer::backdrop{background:#08090bef}
+#viewer video{width:min(96vw,1440px)}
+#viewer :is(img,video){display:block;max-width:96vw;max-height:calc(96dvh - 60px);height:auto;object-fit:contain;margin:auto}
+#viewer button{display:block;margin:0 0 8px auto;background:#fff;border-radius:0;min-height:44px;padding:0 18px;font-size:15px}
+html:has(#viewer[open]){overflow:hidden}
+@media (max-width:1000px){
+ .pair{display:block}
+ .pair .figs{margin-top:16px}
+ .pair .copy{max-width:78ch}
+}
+@media(max-width:780px){
+ main,.inner{width:91vw}
+ .row{display:block}
+ .row .figs{margin-top:16px}
+ .chapter{padding-top:22px}
+ .case-head .project-title h1{font-size:clamp(25px,7.3cqw,33px)}
+ .inner,.controls{gap:2px}
+ .inner :is(button,a){padding:7px 8px}
+ .tools{font-size:13px}
+ .project-article,.intro{font-size:16px}
+ .controls a[href^="#"]{display:none}
+}
+@media(max-width:550px){
+ .pair .figs{display:grid;gap:19px}
+ .pair figure+figure{margin-top:2px}
+ figcaption{font-size:14px}
+ .tools .inner{min-height:50px}
+}
+@media print{.tools{display:none}.row,figure{break-inside:avoid}body{background:white}}.inner{justify-content:space-between}.inner .back{padding-inline:0 10px;display:inline-flex;align-items:center;gap:7px}.back svg{width:24px;height:15px}h1{max-width:627px;margin:36px auto 0;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.04em}h1 span{display:inline-block;background:linear-gradient(transparent 65%,var(--accent) 65% 94%,transparent 94%)}#breakdown{margin-top:16px}.chapter::before,.tools .inner::after{
+ content:'';position:absolute;pointer-events:none;left:6%;right:6%;top:-.5px;transform:translateY(-50%);height:clamp(5.25px,.615vw,9px);
+ background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1380 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 14 7 87 7 85 9 151 10Q345 11 487 9L595 7 680 7 721 4 844 5 1020 5 1175 3 1299 3 1308 1 1345 2 1357 0 1380 7 1372 9 1283 11 1306 12 1035 13 998 14 707 14 605 15 529 17 490 19 246 20 101 19 82 17 10 16 11 14Z'/%3E%3C/svg%3E")
+}
+.chapter,.tools .inner{position:relative}
+.chapter:nth-child(even of .chapter)::before{transform:translateY(-50%) scaleX(-1)}
+.tools .inner::after{top:100%;height:5px;opacity:.58;transform:translateY(-50%) scaleY(-1)}
+.inline-clip video:not(.started){opacity:0}
+/* Full-width comparisons with the original captions. */
+#reward{display:block}
+#reward .copy{max-width:815px}
+#reward .skate-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+#reward .skate-pair+.skate-pair{position:relative;margin-top:25px;padding-top:26px}
+#reward .skate-pair+.skate-pair::before{
+ content:"";position:absolute;top:-2px;left:34%;width:32%;height:5px;pointer-events:none;background:var(--ink);opacity:.75;
+ clip-path:polygon(0 51%,1% 31%,8% 34%,9% 40%,31% 42%,45% 36%,48% 26%,70% 27%,87% 20%,98% 27%,100% 43%,98% 59%,81% 55%,83% 61%,54% 66%,38% 79%,16% 73%,3% 70%)
+}
+@media(max-width:780px){
+ #reward .skate-pair{gap:16px 14px;margin-top:18px}
+ #reward .skate-pair+.skate-pair{margin-top:20px;padding-top:20px}
+}
+@media(max-width:550px){
+ #reward .skate-pair{grid-template-columns:minmax(0,1fr)}
+ #reward .skate-pair figure+figure{margin-top:0}
+}
+#detour{display:block}
+.detour-layout{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:clamp(18px,3vw,40px);align-items:start}
+.detour-layout .detour-steps{grid-area:auto}
+.detour-step{position:relative;padding:16px 8px 16px 0}
+.detour-step:first-child{padding-top:0}
+.detour-step:last-child{padding-bottom:0}
+@media(min-width:901px){
+ .detour-step+.detour-step::before{
+  content:"";position:absolute;inset:-2px 40% auto 0;height:5px;pointer-events:none;background:var(--ink);opacity:.75;
+  clip-path:polygon(0 51%,1% 31%,8% 34%,9% 40%,31% 42%,45% 36%,48% 26%,70% 27%,87% 20%,98% 27%,100% 43%,98% 59%,81% 55%,83% 61%,54% 66%,38% 79%,16% 73%,3% 70%)
+ }
+ .detour-step:last-child::before{transform:scale(-1)}
+}
+#candy-cane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
+#candy-cane .ice-run{grid-area:1/2;min-width:0}
+#candy-cane .figs{grid-area:1/1;margin:0}
+#candy-cane .zoom{aspect-ratio:736/480;overflow:hidden}
+#candy-cane .zoom img{height:100%;object-fit:cover;transform:scale(1.045);transform-origin:center top}
+.detour-step button{display:block;color:var(--ink);font-weight:750;font-size:19px;line-height:1.3;letter-spacing:-.02em;margin-bottom:5px;text-align:left}
+.detour-step button::after{content:'';position:absolute;inset:0}
+.detour-step button[aria-pressed=true]{background:linear-gradient(transparent 62%,var(--accent) 62% 95%,transparent 95%)}
+.detour-plans figure[hidden]{display:none}
+@media(max-width:900px){
+ .detour-layout{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+ .detour-steps,.detour-step{display:contents}
+ .detour-plans{grid-area:2/1/3/-1}
+ .detour-step button{grid-row:1;color:white;background:var(--ink);margin:0;min-height:48px;padding:8px 3px;text-align:center;font-size:clamp(13px,3.55vw,17px);line-height:1.2}
+ .detour-step button[aria-pressed=true]{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+ .detour-step button::after{content:none}
+ .detour-step button:focus-visible{z-index:1}
+ .detour-step p{grid-area:3/1/4/-1;margin-top:14px}
+ .detour-step p+p{grid-row:4/5}
+ .detour-step button[aria-pressed=false]~p{display:none}
+ #candy-cane{gap:14px;margin-top:18px}
+}
+@media(max-width:640px){
+ #candy-cane{display:flex;flex-direction:column;align-items:stretch}
+ #candy-cane figure{display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;gap:12px}
+ #candy-cane figcaption{margin:0}
+ #candy-cane .zoom:after{opacity:1;bottom:4px;right:4px;width:22px;line-height:22px;font-size:13px}
+}
+/* End of detour */
+</style><link rel="icon" href="favicon.ico"></head><body><nav class="tools"><div class="inner"><a class="back" href="index.html#project/grinch-2"><svg viewBox="0 0 32 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><path d="M29.5 7.1C26.8 5.9 21.3 6.5 16.9 6.8S7.5 7.9 2.7 9.5M8.2 3.2Q4.7 5.7 2.7 9.5Q5.3 11.6 9.3 12.7"/></svg>The Grinch 2</a><div class="controls"><a href="#skates">Skates</a><a href="#sightlines">Sightlines</a><a href="#crumpit">Crumpit</a><button type="button" id="pause" aria-label="Pause" aria-pressed="false">Ⅱ</button><a id="language" href="Grinch-DevLog-ES.html" lang="es">ES</a></div></div></nav><main><h1>The Grinch 2 · <span>DevLog</span></h1>
+<article id="breakdown"><p class="credit">Level &amp; Technical Designer · Casual Brothers LTD · 2026</p><p class="intro">Walking is boring. Backtracking is boring. Ice levels are evil incarnate.
+We wanted getting around these areas to be a little less awful. That’s where the toys came from. They gave players new ways to move around and express themselves. The same stretch of ice that’s a pain to cross on foot becomes the highlight of the level on skates.</p>
+<section class="row single chapter" id="skates"><h2>On thin Ice</h2><div class="copy"><p>The skates posed a couple of problems. They’re the first toy in the game. You could pick them up and keep walking. Or worse, leave them in the machine, head down the rocks and curse the level designer for making the place such a pain to cross. By the time you realised you needed the skates, you had to climb all the way back up.</p><p>To fix this, I removed the first stretch of rocks and left a gap you needed the skate boost to cross.</p></div><div class="figs"><figure style="--share:1.974025974025974"><div class="inline-clip"><video preload="none" data-clip="grinch/gap-b.mp4" aria-label="Picking up the skates, boosting over the gap and landing on the other side." width="864" height="440" data-still="grinch/gap-b-poster.webp" muted loop playsinline></video></div><figcaption>After · I took out the rocks and put a jump right next to the machine. To reach the other side you had to use the skate boost.</figcaption></figure></div></section>
+<section class="row single chapter" id="turn"><h2>help i can’t skate</h2><div class="copy"><p>I was asking too much too soon. As soon as players put on the skates, they had to dodge a ball in a narrow passage. On the very next rink, the ice broke under their feet.</p><p>No matter how much we polished the skates, they felt bad to use.</p></div><div class="figs"><figure style="--share:1.974025974025974"><div class="inline-clip"><video preload="none" data-clip="grinch/turn-a.mp4" aria-label="A ball rolls through a narrow passage just as you start skating." width="864" height="440" data-still="grinch/turn-a-poster.webp" muted loop playsinline></video></div><figcaption>Before · The first turn in a narrow passage</figcaption></figure></div></section>
+<section class="row single" id="first-rink"><div class="copy"><p>To fix that, I reworked the area just before it. The first rink is now clear of obstacles, and I placed the coins in a circle. By the time you picked up the last coin, you’d practised a full turn. I repeated the circle with a ball rolling through the middle. You already knew how to turn. Now you had to decide when to go. I saved the breakable ice for later.</p></div><div class="figs"><figure style="--share:1.974025974025974"><div class="inline-clip"><video preload="none" data-clip="grinch/turn-b.mp4" aria-label="A circle of coins lets you practise turning on ice." width="864" height="440" data-still="grinch/turn-b-poster.webp" muted loop playsinline></video></div><figcaption>After · A circle of coins to practise turning</figcaption></figure></div></section>
+<section class="row pair chapter" id="reward"><h2>Skating as a reward</h2><div class="copy"><p>Originally, you came out of the crystals and straight into a wall of snowballs. I spaced the obstacles further apart and marked the easiest route with coins. You still have to dodge a snowball or two, but you can do it without losing speed. Once you’ve learned to skate, you finally have room to enjoy it.</p></div><div class="figs skate-pair"><figure style="--share:1.974025974025974"><div class="inline-clip"><video preload="none" data-clip="grinch/challenge-a.mp4" aria-label="The next stretch already had breakable ice." width="608" height="308" data-still="grinch/challenge-a-poster.webp" muted loop playsinline></video></div><figcaption>Before · Breakable ice</figcaption></figure><figure style="--share:1.974025974025974"><div class="inline-clip"><video preload="none" data-clip="grinch/challenge-b.mp4" aria-label="Repeating the turn and dodging the ball crossing the centre." width="608" height="308" data-still="grinch/challenge-b-poster.webp" muted loop playsinline></video></div><figcaption>After · A ball crosses the centre</figcaption></figure></div><div class="figs skate-pair"><figure style="--share:1.974025974025974"><div class="inline-clip"><video preload="none" data-clip="grinch/reward-a.mp4" aria-label="A series of snowballs blocks the skating line." width="608" height="308" data-still="grinch/reward-a-poster.webp" muted loop playsinline></video></div><figcaption>Before · A wall of snowballs</figcaption></figure><figure style="--share:1.974025974025974"><div class="inline-clip"><video preload="none" data-clip="grinch/reward-b.mp4" aria-label="A trail of coins marks a path through the snowballs." width="608" height="308" data-still="grinch/reward-b-poster.webp" muted loop playsinline></video></div><figcaption>After · Coins mark the route</figcaption></figure></div></section>
+<section class="row pair chapter" id="sightlines"><h2>What to show and what to hide</h2><div class="copy"><p>In the larger areas I hid a few rewards for people who like to go exploring. The tricky bit was deciding how much of a secret to give away.</p><p>I wanted the player to wonder how to get into the cave and find the reward. I ended up leaving gaps between the stalactites so you could just make out the coins inside.</p><p>There’s an unspoken promise in games that if you can see something, you can get to it.</p><p>My hope was that, while looking for a way in, you’d spot the coins all the way up on the mountain and start looking for a way up there too. That’s where the lever was.</p></div><div class="figs"><figure style="--share:1.2581227436823104"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="media/grinch-2-hidden-3.jpg" alt="Coins are just visible through the gaps between the rocks." width="1394" height="1108"></button><figcaption>The view through the rocks.</figcaption></figure><figure style="--share:1.2504288164665522"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="media/grinch-2-hidden-2.jpg" alt="Coins on a high ledge seen from the foot of the mountain." width="1458" height="1166"></button><figcaption>The lever is up on the ledge.</figcaption></figure></div></section>
+<section class="row pair chapter" id="crumpit"><h2>Less is more</h2><div class="copy"><p>There used to be two ways up the ice wall in Crumpit. The one on the right led to a candy cane, but there was barely anything to do on the detour. I cut back that side of the mountain and regrouped the platforms in front of the player.</p></div><div class="figs"><figure style="--share:1.951219512195122"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="grinch/wall-a.webp" alt="Reconstruction of two climbs at opposite ends of the wall." width="1200" height="615"></button><figcaption>Before · Two climbs</figcaption></figure><figure style="--share:1.951219512195122"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="grinch/wall-b.webp" alt="The mountain frames a single climb directly ahead." width="1200" height="615"></button><figcaption>After · One climb straight ahead</figcaption></figure></div></section>
+<section class="row single" id="ice-wall"><div class="copy"><p>That also gave players a clear challenge. You could see the steps ahead and still get that sense of discovery. You see a mountain and you climb it. And that feels damn good.</p></div><div class="figs"><figure style="--share:1.6574585635359116"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="grinch/climb.webp" alt="The ice wall and platforms seen on approach." width="1200" height="724"></button><figcaption>The ice wall and platforms seen on approach.</figcaption></figure></div></section>
+<section class="row chapter" id="detour"><h2 id="detour-title">The ice detour</h2>
+<div class="detour-layout"><div class="copy detour-steps" role="group" aria-labelledby="detour-title">
+<div class="detour-step"><button type="button" aria-controls="plan-explanade" aria-describedby="reason-explanade" aria-pressed="false">Open space</button><p id="reason-explanade">After the climb there was a huge open space.</p></div>
+<div class="detour-step"><button type="button" aria-controls="plan-adjustment" aria-describedby="reason-adjustment" aria-pressed="false">First pass</button><p id="reason-adjustment">I tried making the area smaller. I felt there was too much empty space and too little to do. It still wasn’t working.</p></div>
+<div class="detour-step"><button type="button" aria-controls="plan-redesign" aria-describedby="reason-redesign detour-result" aria-pressed="true">Redesign</button><p id="reason-redesign">So I rebuilt the crossing. I kept the snowy path as the main route and put the candy cane at the end of a detour across four ice platforms.</p><p id="detour-result">That turned a pretty dull corridor into a small challenge.</p></div>
+</div><div class="detour-plans" aria-live="polite" aria-atomic="true">
+<figure id="plan-explanade" hidden><button type="button" class="zoom" aria-haspopup="dialog"><img loading="eager" decoding="async" src="grinch/crossing-a.webp" alt="The original open space." width="960" height="600"></button></figure>
+<figure id="plan-adjustment" hidden><button type="button" class="zoom" aria-haspopup="dialog"><img loading="eager" decoding="async" src="grinch/crossing-b.webp" alt="The first cut to the side of the open space." width="960" height="600"></button></figure>
+<figure id="plan-redesign"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="eager" decoding="async" src="grinch/crossing-c.webp" alt="The main path and the four platforms on the detour, seen from above." width="960" height="600"></button></figure>
+</div></div></section>
+<section class="row single" id="candy-cane"><div class="ice-run"><div class="inline-clip"><video preload="none" data-clip="grinch/ice-run.mp4" data-still="grinch/ice-run.webp" width="736" height="480" aria-label="The ice platforms curve towards the candy cane." muted loop playsinline></video></div></div><div class="figs"><figure style="--share:1.5544041450777202"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="grinch/ice.webp" alt="The ice platforms curve towards the candy cane." width="1200" height="772"></button><figcaption>The ice platforms curve towards the candy cane.</figcaption></figure></div></section>
+</article>
+</main><dialog id="viewer"><button type="button">Close</button></dialog>
+<script>'use strict'
+const root=document.documentElement
+const es=root.lang==='es'
+const q=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const viewer=q('#viewer'),pause=q('#pause')
+
+// A play promise can resolve before the first frame reaches the compositor.
+// Keep the independent still underneath, including after a page restoration.
+function showStill(v){
+ v.classList.remove('started');
+ if(v.nextFrame!=null){v.cancelVideoFrameCallback(v.nextFrame);v.nextFrame=null}
+}
+function suspendClip(v){
+ showStill(v);
+ v.still=0;v.lastCheck=null;
+ if(!v.paused)v.pause()
+}
+function confirmFrame(v){
+ if(v.paused||v.nextFrame!=null||v.classList.contains('started'))return;
+ const show=()=>{
+  v.nextFrame=null;
+  if(v.isConnected&&!document.hidden&&!v.paused&&!v.seeking&&v.readyState>=2)v.classList.add('started')
+ };
+ if(v.requestVideoFrameCallback)v.nextFrame=v.requestVideoFrameCallback(show);
+ else if(v.currentTime!==v.resumePoint)show()
+}
+function prepareClip(v){
+ if(v.hasAttribute('poster'))return;
+ v.poster=v.dataset.still;
+ if(!v.closest('.media'))v.parentElement.style.background='center / contain no-repeat url("'+v.poster+'")';
+ v.onplaying=()=>confirmFrame(v);
+ v.ontimeupdate=()=>confirmFrame(v);
+ v.onpause=()=>{if(v.paused&&playing)showStill(v)};
+ v.onwaiting=v.onemptied=v.onabort=v.onerror=()=>showStill(v);
+ v.onstalled=()=>{if(v.readyState<3)showStill(v)}
+}
+function playClip(v,visible,check=false){
+ if(!visible){suspendClip(v);return}
+ prepareClip(v);
+ if(!playing){if(!v.paused)v.pause();return}
+ if(!v.hasAttribute('src')){v.preload='auto';v.src=v.dataset.clip}
+ if(v.error)return;
+ if(check&&v.readyState>=2&&!v.paused){
+  v.still=v.currentTime===v.lastCheck?(v.still||0)+1:0;v.lastCheck=v.currentTime;
+  if(v.still>=2)showStill(v);
+  if(v.still>=5&&v.readyState>=3){
+   v.still=0;v.load()
+  }
+ }
+ if(v.seeking)return;
+ if(v.ended||(v.still&&v.duration-v.currentTime<.15)){v.currentTime=0;v.still=0}
+ if(v.paused){
+  if(v.blocked&&check)return;
+  v.blocked=false;v.resumePoint=v.currentTime;
+  v.play().catch(err=>{if(v.paused){showStill(v);v.blocked=err.name==='NotAllowedError'}})
+ }else if(v.readyState>=2)confirmFrame(v)
+}
+function watchClips(selector,refresh){
+ const clips=()=>document.querySelectorAll(selector);
+ const suspend=()=>{for(const v of clips())suspendClip(v)};
+ const restore=()=>{
+  for(const v of clips()){
+   v.blocked=false;
+   if(!v.paused){showStill(v);v.resumePoint=v.currentTime;confirmFrame(v)}
+  }
+  refresh()
+ };
+ window.addEventListener('pagehide',suspend);
+ document.addEventListener('freeze',suspend);
+ window.addEventListener('pageshow',restore);
+ window.addEventListener('focus',restore);
+ document.addEventListener('resume',restore);
+ window.addEventListener('blur',()=>{for(const v of clips())showStill(v)});
+ setInterval(()=>{if(playing&&!document.hidden)refresh(true)},350)
+}
+
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function play(v){
+ v.muted=true
+ if(playing&&!document.hidden&&v.paused)v.play().catch(()=>{})
+}
+function sync(check=false){
+ all('main video').forEach(v=>{
+  const r=v.getBoundingClientRect()
+  const visible=!viewer.open&&!document.hidden&&r.height>0&&r.bottom>0&&r.top<innerHeight
+  playClip(v,visible,check===true)
+ })
+}
+if(!playing){
+ pause.textContent='▶'
+ pause.setAttribute('aria-label',es?'Reproducir':'Play')
+ pause.setAttribute('aria-pressed','true')
+}
+window.addEventListener('scroll',sync,{passive:true})
+window.addEventListener('resize',sync)
+watchClips('main video',sync)
+
+pause.addEventListener('click',()=>{
+ playing=!playing
+ pause.textContent=playing?'Ⅱ':'▶'
+ pause.setAttribute('aria-label',playing?(es?'Pausar':'Pause'):(es?'Reproducir':'Play'))
+ pause.setAttribute('aria-pressed',String(!playing))
+ sync()
+})
+document.addEventListener('visibilitychange',sync)
+function watchPosition(){
+ const mid=innerHeight*.38
+ return all('main [id]').filter(e=>e.matches('header,article,section')).filter(e=>e.getBoundingClientRect().top<=mid).at(-1)
+}
+const lang=q('#language'),other=lang.getAttribute('href')
+lang.addEventListener('click',()=>{
+ const target=scrollY>120?watchPosition():null
+ lang.setAttribute('href',other+(target?'#'+target.id:''))
+})
+// The last selected plan stays in place when the pointer leaves for the zoom button.
+const detourSteps=all('#detour .detour-step button')
+function showDetour(active){
+ for(const step of detourSteps){
+  const selected=step===active
+  step.setAttribute('aria-pressed',String(selected))
+  document.getElementById(step.getAttribute('aria-controls')).hidden=!selected
+ }
+}
+for(const step of detourSteps){
+ const select=()=>showDetour(step)
+ step.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')select()})
+ step.addEventListener('focus',select)
+ step.addEventListener('click',select)
+}
+all('.zoom').forEach(b=>b.onclick=()=>{
+ const src=b.firstElementChild,large=src.cloneNode()
+ for(const key of ['loading','width','height'])large.removeAttribute(key)
+ viewer.setAttribute('aria-label',src.alt||src.getAttribute('aria-label')||'')
+ viewer.append(large)
+ viewer.showModal();sync()
+
+})
+viewer.querySelector('button').onclick=()=>viewer.close()
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
+viewer.onclose=()=>{viewer.querySelector('img')?.remove();sync()}
+sync()
+</script></body></html>

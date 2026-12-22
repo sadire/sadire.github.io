@@ -1,49 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About | Samuel Díaz Reyes | Technical Level Designer</title>
-  <meta name="description" content="Meet Samuel Díaz Reyes, Technical Level Designer from the Canary Islands, and see how I approach level design and playtesting.">
-  <link rel="stylesheet" href="assets/css/style.css?v=51">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-</head>
-<body data-page="about">
-
-  <nav>
-    <a class="nav-logo" href="index.html"><span>Samuel Díaz Reyes</span><small>Technical Level Designer</small></a>
-    <div class="nav-links">
-      <a data-nav="projects" href="index.html">Projects</a>
-      <a data-nav="about" href="about.html">About</a>
-      <a data-nav="resume" href="resume.html">Resume</a>
-    </div>
-    <button class="lang-toggle" onclick="toggleLang()">ES</button>
-  </nav>
-
-  <main>
-    <div class="about-layout">
-      <div class="about-content">
-        <h1 id="about-title">About</h1>
-        <div id="about-bio"></div>
-
-        <div class="skills-section">
-          <h2 class="skills-label" id="skills-title">Skills</h2>
-          <div class="skills-list" id="about-skills"></div>
-        </div>
-
-        <div class="contact-section">
-          <h2 class="skills-label" id="contact-title">Contact</h2>
-          <div class="contact-links" id="about-contact"></div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer><p></p></footer>
-
-  <script src="data/content.js?v=51"></script>
-  <script src="data/projects.js?v=51"></script>
-  <script src="assets/js/main.js?v=51"></script>
-  <script src="assets/js/projects.js?v=51"></script>
-</body>
-</html>
+<!doctype html>
+<meta charset="utf-8">
+<title>Aimadak</title>
+<script>
+const params = new URLSearchParams(location.search);
+const target = location.hash === '#contact-title' || location.hash === '#contact' ? '#contact' : '#about';
+location.replace('./' + (params.get('lang') === 'es' ? '?lang=es' : '') + target);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=./"></noscript>

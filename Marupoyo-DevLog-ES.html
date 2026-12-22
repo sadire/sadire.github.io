@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marupoyo · DevLog · Aimadak</title><style>*{box-sizing:border-box}
+:root{--ink:#1d2125;--paper:#f6f5ef;--accent:#ffcf34;--measure:1120px;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 'Segoe UI',sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:transparent;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid #0968aa;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+main,.inner{width:min(var(--measure),92vw);margin-inline:auto}
+main{padding-bottom:72px}
+.tools{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid transparent;font-size:14px;font-weight:650}
+.inner,.controls{display:flex;align-items:center;gap:4px}
+.inner{justify-content:flex-end;min-height:56px}
+.inner :is(button,a){padding:7px 12px;border-radius:0;min-width:36px;text-align:center;min-height:36px}
+.inner :is(button,a):hover{background:#e8e6db}
+.inner button[aria-pressed=true]{background:var(--accent)}
+#language{font-weight:750}
+#breakdown{margin-top:32px}
+.credit,.intro{max-width:calc(67 * .55 * 17px);margin-inline:auto}
+.credit{font-size:14px;color:#565754;margin-bottom:12px}
+.intro{font-size:17px;line-height:1.55}
+.row{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);align-items:start;gap:0 clamp(24px,3vw,36px);margin-top:clamp(26px,3vw,36px)}
+.chapter{border-top:1px solid transparent;padding-top:32px}
+.row :is(h2,h3){grid-column:1;grid-row:1;letter-spacing:-.034em;font-size:clamp(26px,2.7vw,34px);line-height:1.12;text-wrap:balance;padding-bottom:16px}
+.copy{grid-column:1;grid-row:1;line-height:1.55;color:#34383a;text-wrap:pretty}
+.chapter .copy{grid-row:2}
+.chapter{grid-template-rows:auto 1fr}
+.copy p+p{margin-top:12px}
+.figs{grid-column:2;grid-row:1;display:flex;gap:14px;align-items:flex-start}
+.chapter .figs{grid-row:1/3}
+figure{min-width:0;flex:var(--share) 1 0%}
+.zoom{display:block;position:relative;width:100%;cursor:zoom-in}
+.zoom :is(video,img){display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+.zoom:after{content:'↗' / '';position:absolute;right:9px;bottom:9px;background:#fffe;border-radius:0;width:29px;line-height:29px;opacity:0}
+.zoom:hover:after,.zoom:focus-visible:after{opacity:1}
+figcaption{font-size:14.4px;color:#494944;line-height:1.48;margin-top:8px;text-wrap:pretty}
+#viewer{margin:auto;padding:0;border:none;background:transparent;max-width:96vw;max-height:96dvh}
+#viewer::backdrop{background:#08090bef}
+#viewer video{width:min(96vw,1440px)}
+#viewer :is(img,video){display:block;max-width:96vw;max-height:calc(96dvh - 60px);height:auto;object-fit:contain;margin:auto}
+#viewer button{display:block;margin:0 0 8px auto;background:#fff;border-radius:0;min-height:44px;padding:0 18px;font-size:15px}
+html:has(#viewer[open]){overflow:hidden}
+@media (max-width:1000px){
+ .pair{display:block}
+ .pair .figs{margin-top:16px}
+ .pair .copy{max-width:78ch}
+}
+@media(max-width:780px){
+ main,.inner{width:91vw}
+ .row{display:block}
+ .row .figs{margin-top:16px}
+ .chapter{padding-top:22px}
+ .case-head .project-title h1{font-size:clamp(25px,7.3cqw,33px)}
+ .inner,.controls{gap:2px}
+ .inner :is(button,a){padding:7px 8px}
+ .tools{font-size:13px}
+ .project-article,.intro{font-size:16px}
+ .controls a[href^="#"]{display:none}
+}
+@media(max-width:550px){
+ .pair .figs{display:grid;gap:19px}
+ .pair figure+figure{margin-top:2px}
+ figcaption{font-size:14px}
+ .tools .inner{min-height:50px}
+}
+@media print{.tools{display:none}.row,figure{break-inside:avoid}body{background:white}}.inner{justify-content:space-between}.inner .back{padding-inline:0 10px;display:inline-flex;align-items:center;gap:7px}.back svg{width:24px;height:15px}h1{max-width:627px;margin:36px auto 0;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.04em}h1 span{display:inline-block;background:linear-gradient(transparent 65%,var(--accent) 65% 94%,transparent 94%)}#breakdown{margin-top:16px}.chapter::before,.tools .inner::after{
+ content:'';position:absolute;pointer-events:none;left:6%;right:6%;top:-.5px;transform:translateY(-50%);height:clamp(5.25px,.615vw,9px);
+ background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1380 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 14 7 87 7 85 9 151 10Q345 11 487 9L595 7 680 7 721 4 844 5 1020 5 1175 3 1299 3 1308 1 1345 2 1357 0 1380 7 1372 9 1283 11 1306 12 1035 13 998 14 707 14 605 15 529 17 490 19 246 20 101 19 82 17 10 16 11 14Z'/%3E%3C/svg%3E")
+}
+.chapter,.tools .inner{position:relative}
+.chapter:nth-child(even of .chapter)::before{transform:translateY(-50%) scaleX(-1)}
+.tools .inner::after{top:100%;height:5px;opacity:.58;transform:translateY(-50%) scaleY(-1)}
+.zoom video:not(.started){opacity:0}</style><link rel="icon" href="favicon.ico"></head><body><nav class="tools"><div class="inner"><a class="back" href="index.html?lang=es#project/marupoyo"><svg viewBox="0 0 32 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><path d="M29.5 7.1C26.8 5.9 21.3 6.5 16.9 6.8S7.5 7.9 2.7 9.5M8.2 3.2Q4.7 5.7 2.7 9.5Q5.3 11.6 9.3 12.7"/></svg>Marupoyo</a><div class="controls"><a href="#level-1">Tutorial</a><a href="#level-2">Físicas</a><button type="button" id="pause" aria-label="Pausar" aria-pressed="false">Ⅱ</button><a id="language" href="Marupoyo-DevLog-EN.html" lang="en">EN</a></div></div></nav><main><h1>Marupoyo · <span>DevLog</span></h1>
+<article id="breakdown"><p class="credit">Diseñador y responsable de diseño de niveles (primeros mundos) · Casual Brothers · 2026</p><p class="intro">Marupoyo es un juego de plataformas basado en físicas en el que inclinas el escenario para que un pollito llegue rodando hasta la estrella. Está pensado para niños de 4 a 12 años.</p>
+<section class="row single chapter" id="level-1"><h2>Enseñar los controles</h2><div class="copy"><p>Tras definir los controles y probar el bucle principal de juego, hicimos varios playtests. A los niños con poca o ninguna experiencia en videojuegos les costaba controlar a Marupoyo.</p><p>Diseñé los cuatro primeros niveles para que aprendieran una cosa en cada uno, sin textos ni avisos en pantalla.</p><p>Así que empecé por el movimiento más básico. Un solo eje y una recta. Si inclinas el mando a la derecha, Marupoyo rueda hacia la estrella sin riesgo de perder.</p></div><div class="figs"><figure style="--share:2.1333333333333333"><button type="button" class="zoom" aria-haspopup="dialog"><video preload="none" data-clip="media/marupoyo-tutorial.mp4" aria-label="Un camino recto desde la salida hasta la estrella." width="960" height="450" data-still="media/marupoyo-tutorial-poster.jpg" muted loop playsinline></video></button><figcaption>Nivel 1 · Un eje y una condición de victoria</figcaption></figure></div></section><section class="row pair" id="row-2"><div class="copy"><p>En el segundo nivel ya puedes inclinar el escenario en los dos ejes. Hay dos caminos para rodear la isla y los dos te llevan a la estrella. Así también se introducen el backtracking y las rutas alternativas.</p><p>El tercer nivel reutiliza la misma isla, esta vez con un agujero peligroso en medio. Si te caes, vuelves a empezar el nivel, pero es muy fácil de esquivar. Esto te anima a probar los dos caminos y a sopesar el riesgo y la recompensa.</p></div><div class="figs"><figure style="--share:1.7283511269276395"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="media/marupoyo-frames-0.jpg" alt="Dos caminos alrededor de la isla." width="1457" height="843"></button><figcaption>Nivel 2 · Dos rutas y recompensas opcionales</figcaption></figure><figure style="--share:1.6267942583732058"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="media/marupoyo-island.jpg" alt="La misma isla con un agujero en medio." width="1360" height="836"></button><figcaption>Nivel 3 · Primera condición de derrota</figcaption></figure></div></section><section class="row single" id="row-3"><div class="copy"><p>En los playtests se repetía una cosa. Los niños inclinaban el escenario a tope y lo dejaban así, o sacudían el mando con fuerza. Como resultado, Marupoyo cogía tanta inercia que apenas podían tomar una curva.</p><p>En los tres primeros niveles te puedes salir con la tuya, pero jugar así el resto del juego se vuelve imposible o demasiado frustrante. Para solucionarlo, en el nivel 4 dejé abierto el exterior de las curvas. Si entras demasiado rápido, sales rodando por el borde. Si aflojas un poco, puedes apoyarte en las paredes interiores para tomar la curva.</p><p>Probamos este enfoque en la gamescom de Colonia. Nos gustó el resultado y mantuvimos esa progresión al introducir nuevas mecánicas.</p></div><div class="figs"><figure style="--share:1.5364077669902914"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="media/photos-tutorial-4.jpg" alt="Un camino con curvas y paredes en el interior." width="1266" height="824"></button><figcaption>Nivel 4 · Reducir la velocidad antes de girar</figcaption></figure></div></section><section class="row single chapter" id="level-2"><h2>Diseñar con físicas</h2><div class="copy"><p>Llevé el diseño de niveles de los primeros mundos de Marupoyo. También desarrollé varias herramientas para facilitar la implementación de distintas mecánicas y elementos de los niveles.</p><p>Al principio intentamos controlar por código cómo se movía cada objeto. Pero por ahí no íbamos a ningún lado. En nuestro caso, mover un objeto cinemático por código podía dar lugar enseguida a interacciones bastante raras y romper la simulación. Así que acabé escribiendo pequeños componentes que configuraban las físicas. Con eso, la estructura quedaba más limpia y los objetos podían interactuar entre sí de serie.</p><p>Los objetos que se movían compartían un componente, Marupoyo Entity, que se encargaba de cosas como el respawn. A partir de ahí, por composición, podíamos añadir comportamientos a cualquier entidad sin tener que meterlo todo en Marupoyo Entity. Por ejemplo, podíamos añadir un Bouncer para que Marupoyo rebotara al tocar el objeto, un Linear Mover para que el objeto se deslizara entre dos puntos, o los dos.</p></div><div class="figs"><figure style="--share:1.3119810201660735"><button type="button" class="zoom" aria-haspopup="dialog"><img loading="lazy" decoding="async" src="media/photos-linear-mover.png" alt="Una caja en la vista de escena de Unity con una línea que une los dos extremos del carril." width="1106" height="843"></button><figcaption>Linear Mover · Los dos extremos delimitan el recorrido de la caja. Linear Mover configura el Configurable Joint en tiempo de ejecución.</figcaption></figure></div></section><section class="row single chapter" id="mushrooms"><h3>Setas rebotadoras</h3><div class="copy"><p>Inclinar el escenario y esquivar agujeros tiene su gracia, pero solo hasta cierto punto. La primera mecánica que añadimos fue una seta rebotadora. Yo implementé el rebote y entre todos fuimos probando dónde colocar las setas.</p><p>Enseguida me di cuenta de que el simple hecho de ir rebotando de un lado a otro ya tenía su gracia. Así que acabamos usándolas como obstáculos y como juguetes.</p><p>Así nacieron los que llamábamos niveles de recompensa. Apenas hay riesgo de caerse, así que puedes tomarte un respiro y dedicarte a rebotar de un lado a otro.</p></div><div class="figs"><figure style="--share:1.7777777777777777"><button type="button" class="zoom" aria-haspopup="dialog"><video preload="none" data-clip="media/marupoyo-mushrooms.mp4" aria-label="Setas en las curvas de un nivel del bosque." width="960" height="540" data-still="media/marupoyo-mushrooms-poster.jpg" muted loop playsinline></video></button><figcaption>Setas rebotadoras · Obstáculos fijos</figcaption></figure></div></section><section class="row pair" id="row-6"><div class="copy"><p>Para que el rebote no se volviera repetitivo, probamos varias formas de reutilizarlo. Una fue convertir las setas en obstáculos móviles. En la nieve usamos mariquitas, que podían pasearse por el hielo sin desentonar. El rebote seguía siendo el mismo, pero ahora había que calcular cuándo cruzar.</p></div><div class="figs"><figure style="--share:1.7777777777777777"><button type="button" class="zoom" aria-haspopup="dialog"><video preload="none" data-clip="media/marupoyo-ice.mp4" aria-label="Tres mariquitas cruzan el camino de hielo de un lado a otro." width="960" height="540" data-still="media/marupoyo-ice-poster.jpg" muted loop playsinline></video></button><figcaption>Obstáculos móviles en el hielo</figcaption></figure><figure style="--share:1.7777777777777777"><button type="button" class="zoom" aria-haspopup="dialog"><video preload="none" data-clip="media/marupoyo-ice-mushrooms.mp4" aria-label="Un cuadrado de granos de maíz rodea la seta central." width="960" height="540" data-still="media/marupoyo-ice-mushrooms-poster.jpg" muted loop playsinline></video></button><figcaption>Setas fijas sobre hielo resbaladizo</figcaption></figure></div></section><section class="row single chapter" id="boxes"><h3>Cajas inclinables</h3><div class="copy"><p>La gracia de este puzle es que la misma inclinación mueve a Marupoyo y a las dos cajas. Para pasar junto a la caja de la derecha tienes que anticipar dónde quedará la de la izquierda al inclinar el escenario.</p><p>Desarrollé Linear Mover con el Configurable Joint de Unity. Podíamos colocar los dos extremos del carril, elegir la posición inicial de la caja en cualquier punto del recorrido y ajustar el muelle y la amortiguación en los límites.</p><p>Moviendo los extremos del carril podíamos probar distintas trayectorias. La posición inicial de cada caja determinaba qué caminos quedaban bloqueados al empezar.</p></div><div class="figs"><figure style="--share:1.7777777777777777"><button type="button" class="zoom" aria-haspopup="dialog"><video preload="none" data-clip="media/marupoyo-boxes.mp4" aria-label="Cajas deslizantes en el laberinto del desierto." width="960" height="540" data-still="media/marupoyo-boxes-poster.jpg" muted loop playsinline></video></button><figcaption>Un mismo control para Marupoyo y las cajas</figcaption></figure></div></section><section class="row pair chapter" id="damping"><h3>Cuando las físicas se complican</h3><div class="copy"><p>Reutilizamos el Linear Mover para las plataformas. Las plataformas se movían como esperábamos. Y Marupoyo también. Lo cual resultó ser un problema. ¿Cómo inclinas el escenario para mover una plataforma sin que un pollito perfectamente redondo salga rodando de ella?</p><p>Añadí una zona que aumentaba el damping lineal y angular de Marupoyo mientras estaba sobre la plataforma. Seguía rodando al inclinar el escenario, pero algo más despacio. Así el jugador tenía margen para corregir su posición durante el cruce.</p><p>Hicimos algo parecido con los bloques deslizantes. Les añadimos un poco de damping para que respondieran con un ligero retraso al inclinar el nivel. Eso le daba a Marupoyo un instante para colarse.</p></div><div class="figs"><figure style="--share:1.7777777777777777"><button type="button" class="zoom" aria-haspopup="dialog"><video preload="none" data-clip="media/marupoyo-block.mp4" aria-label="Una caja al final de un carril horizontal en un nivel del desierto." width="960" height="540" data-still="media/marupoyo-block-poster.jpg" muted loop playsinline></video></button><figcaption>Una caja deslizante bloquea el paso.</figcaption></figure><figure style="--share:1.7777777777777777"><button type="button" class="zoom" aria-haspopup="dialog"><video preload="none" data-clip="media/marupoyo-platform.mp4" aria-label="Dos plataformas entre tramos del camino sobre el agua." width="960" height="540" data-still="media/marupoyo-platform-poster.jpg" muted loop playsinline></video></button><figcaption>El mismo componente mueve una plataforma sobre el agua.</figcaption></figure></div></section>
+</article>
+</main><dialog id="viewer"><button type="button">Cerrar</button></dialog>
+<script>'use strict'
+const root=document.documentElement
+const es=root.lang==='es'
+const q=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const viewer=q('#viewer'),pause=q('#pause')
+
+// A play promise can resolve before the first frame reaches the compositor.
+// Keep the independent still underneath, including after a page restoration.
+function showStill(v){
+ v.classList.remove('started');
+ if(v.nextFrame!=null){v.cancelVideoFrameCallback(v.nextFrame);v.nextFrame=null}
+}
+function suspendClip(v){
+ showStill(v);
+ v.still=0;v.lastCheck=null;
+ if(!v.paused)v.pause()
+}
+function confirmFrame(v){
+ if(v.paused||v.nextFrame!=null||v.classList.contains('started'))return;
+ const show=()=>{
+  v.nextFrame=null;
+  if(v.isConnected&&!document.hidden&&!v.paused&&!v.seeking&&v.readyState>=2)v.classList.add('started')
+ };
+ if(v.requestVideoFrameCallback)v.nextFrame=v.requestVideoFrameCallback(show);
+ else if(v.currentTime!==v.resumePoint)show()
+}
+function prepareClip(v){
+ if(v.hasAttribute('poster'))return;
+ v.poster=v.dataset.still;
+ if(!v.closest('.media'))v.parentElement.style.background='center / contain no-repeat url("'+v.poster+'")';
+ v.onplaying=()=>confirmFrame(v);
+ v.ontimeupdate=()=>confirmFrame(v);
+ v.onpause=()=>{if(v.paused&&playing)showStill(v)};
+ v.onwaiting=v.onemptied=v.onabort=v.onerror=()=>showStill(v);
+ v.onstalled=()=>{if(v.readyState<3)showStill(v)}
+}
+function playClip(v,visible,check=false){
+ if(!visible){suspendClip(v);return}
+ prepareClip(v);
+ if(!playing){if(!v.paused)v.pause();return}
+ if(!v.hasAttribute('src')){v.preload='auto';v.src=v.dataset.clip}
+ if(v.error)return;
+ if(check&&v.readyState>=2&&!v.paused){
+  v.still=v.currentTime===v.lastCheck?(v.still||0)+1:0;v.lastCheck=v.currentTime;
+  if(v.still>=2)showStill(v);
+  if(v.still>=5&&v.readyState>=3){
+   v.still=0;v.load()
+  }
+ }
+ if(v.seeking)return;
+ if(v.ended||(v.still&&v.duration-v.currentTime<.15)){v.currentTime=0;v.still=0}
+ if(v.paused){
+  if(v.blocked&&check)return;
+  v.blocked=false;v.resumePoint=v.currentTime;
+  v.play().catch(err=>{if(v.paused){showStill(v);v.blocked=err.name==='NotAllowedError'}})
+ }else if(v.readyState>=2)confirmFrame(v)
+}
+function watchClips(selector,refresh){
+ const clips=()=>document.querySelectorAll(selector);
+ const suspend=()=>{for(const v of clips())suspendClip(v)};
+ const restore=()=>{
+  for(const v of clips()){
+   v.blocked=false;
+   if(!v.paused){showStill(v);v.resumePoint=v.currentTime;confirmFrame(v)}
+  }
+  refresh()
+ };
+ window.addEventListener('pagehide',suspend);
+ document.addEventListener('freeze',suspend);
+ window.addEventListener('pageshow',restore);
+ window.addEventListener('focus',restore);
+ document.addEventListener('resume',restore);
+ window.addEventListener('blur',()=>{for(const v of clips())showStill(v)});
+ setInterval(()=>{if(playing&&!document.hidden)refresh(true)},350)
+}
+
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function play(v){
+ v.muted=true
+ if(playing&&!document.hidden&&v.paused)v.play().catch(()=>{})
+}
+function sync(check=false){
+ all('main video').forEach(v=>{
+  const r=v.getBoundingClientRect()
+  const visible=!viewer.open&&!document.hidden&&r.height>0&&r.bottom>0&&r.top<innerHeight
+  playClip(v,visible,check===true)
+ })
+}
+if(!playing){
+ pause.textContent='▶'
+ pause.setAttribute('aria-label',es?'Reproducir':'Play')
+ pause.setAttribute('aria-pressed','true')
+}
+window.addEventListener('scroll',sync,{passive:true})
+window.addEventListener('resize',sync)
+watchClips('main video',sync)
+
+pause.addEventListener('click',()=>{
+ playing=!playing
+ pause.textContent=playing?'Ⅱ':'▶'
+ pause.setAttribute('aria-label',playing?(es?'Pausar':'Pause'):(es?'Reproducir':'Play'))
+ pause.setAttribute('aria-pressed',String(!playing))
+ sync()
+})
+document.addEventListener('visibilitychange',sync)
+function watchPosition(){
+ const mid=innerHeight*.38
+ return all('main [id]').filter(e=>e.matches('header,article,section')).filter(e=>e.getBoundingClientRect().top<=mid).at(-1)
+}
+const lang=q('#language'),other=lang.getAttribute('href')
+lang.addEventListener('click',()=>{
+ const target=scrollY>120?watchPosition():null
+ lang.setAttribute('href',other+(target?'#'+target.id:''))
+})
+all('.zoom').forEach(b=>b.onclick=()=>{
+ const src=b.firstElementChild,large=src.cloneNode()
+ for(const key of ['loading','width','height'])large.removeAttribute(key)
+ viewer.setAttribute('aria-label',src.alt||src.getAttribute('aria-label')||'')
+ viewer.append(large)
+ viewer.showModal();sync()
+ if(large.tagName==='VIDEO'){
+  large.src=src.dataset.clip;large.autoplay=playing;large.controls=true;large.currentTime=src.currentTime
+  play(large)
+ }
+})
+viewer.querySelector('button').onclick=()=>viewer.close()
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
+viewer.onclose=()=>{viewer.querySelector('img,video')?.remove();sync()}
+sync()
+</script></body></html>

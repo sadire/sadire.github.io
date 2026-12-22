@@ -1,46 +1,1318 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samuel Díaz Reyes | Technical Level Designer</title>
-  <meta name="description" content="Samuel Díaz Reyes, Technical Level Designer. Explore my levels, puzzles and gameplay systems in Unity and Unreal Engine.">
-  <link rel="stylesheet" href="assets/css/style.css?v=51">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
-</head>
-<body data-page="index">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aimadak · Samuel Díaz Reyes</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2125;--paper:#f6f5ef;--accent:#ffcf34;--stroke:#28292a;scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 'Segoe UI',sans-serif}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:transparent;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid #0968aa;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+.shell{max-width:1450px;margin:auto;padding:30px clamp(18px,3.8vw,60px) 48px;display:grid;grid-template-columns:clamp(236px,22vw,299px) minmax(0,1fr);gap:clamp(28px,4vw,70px)}
+aside{align-self:start;position:sticky;top:24px;max-height:calc(100dvh - 40px);overflow:auto;scrollbar-width:thin;padding:8px 8px 12px 4px}
+h1{font:1000 clamp(30px,3vw,42px)/.98 'Arial Black','Segoe UI',sans-serif;letter-spacing:-.06em;transform:rotate(-3deg);transform-origin:left center;margin-top:12px}
+h1 span{display:inline-block;position:relative;isolation:isolate}h1 span:after{content:'';position:absolute;left:-.02em;right:-.06em;height:.39em;bottom:-.05em;z-index:-1;background:var(--accent);clip-path:polygon(0 11%,100% 0,97% 47%,100% 90%,2% 100%)}
+.job{font-weight:650;font-size:15px;margin-top:14px}
+nav{display:grid;margin:25px 0;gap:3px}
+nav a,.all{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:650;padding:7px 11px;border-radius:0;transition:background .16s,transform .16s}
+nav a:hover,.all:hover{background:#e8e6db;transform:translateX(3px)}
+nav a.active{background:var(--ink);color:white}
+nav .page-link{justify-content:flex-start;text-transform:lowercase}
+nav .page-link.active::after{margin-left:auto}
+.all:after{content:'↗'}
+nav a.active:after{content:'';flex:none;width:9px;height:9px;border-radius:0;background:var(--accent)}
+@media(min-width:881px){
+ nav .page-link{margin-inline-start:18px;padding-block:2px}
+ nav a:not(.page-link)+.page-link{margin-top:7px}
+ nav a:not(.active){margin-right:18px}
+ nav a.active:hover{transform:none}
+}
+@media(max-width:880px){
+ #menu::before{content:'';flex-basis:100%;order:1}
+ nav .page-link{order:2;padding-inline:6px}
+ nav a:not(.page-link)+.page-link{margin-inline-start:18px}
+}
+.bio-note{position:relative;isolation:isolate}
+.bio-note::before,.bio-note::after{position:absolute;pointer-events:none}
+/* Open sides. The two ink strokes are deliberately different. */
+.bio-note[data-look="3"]{padding:19px 4px 18px}
+body .bio-note[data-look="3"]::before,body .bio-note[data-look="3"]::after{content:'';background:var(--ink);width:100%;height:6px;inset:-1px 0 auto;transform:none;opacity:1;clip-path:polygon(0 47%,2% 29%,10% 27%,15% 34%,40% 24%,61% 32%,88% 21%,92% 14%,99% 29%,100% 40%,97% 61%,81% 62%,55% 78%,22% 73%,13% 64%,2% 76%)}
+body .bio-note[data-look="3"]::after{top:auto;bottom:0;transform:scaleX(-1) rotate(-.45deg)}
+.bio-note[data-look="3"] .bio:before{content:'';position:absolute;right:9px;top:-5px;width:40px;height:15px;background:repeating-linear-gradient(90deg,#ffcc25 0 6px,transparent 6px 11px);transform:skew(-27deg) rotate(-5deg);clip-path:polygon(0 9%,21% 0,66% 16%,100% 6%,100% 88%,42% 100%,0 90%)}
+.bio-note[data-look="3"] .location{border:0;padding:0 0 0 12px;margin:17px 0 0;font-weight:600}
+body .bio-note[data-look="3"] .location::before{height:100%;width:4px;inset:0 auto 0 -1px;opacity:1;background:var(--accent);clip-path:polygon(16% 0,96% 5%,87% 99%,0 100%)}
+.bio-note .location{margin-top:15px;padding-top:13px}
+@media(min-width:881px) and (max-height:820px){
+ aside nav{margin:17px 0 21px}
+ aside nav a{padding-block:5px}
+ .bio-note{padding:17px 15px 16px 13px}
+ .bio-note .bio p+p{margin-top:7px}
+}
+@media(max-width:880px){
+ .bio-note{margin-top:25px;padding:17px 17px 18px 14px}
+ .bio-note .location{margin-top:10px;padding-top:9px}
+}
+.bio{font-size:15.5px;line-height:1.45}
+.bio p+p{margin-top:10px}
+.bio p:last-child{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:14px;line-height:1.44}
+.bio p:last-child::before{content:"*\00a0"}
+.location{font-size:13px;font-weight:500;line-height:1.5;color:#535453;padding-top:16px;border-top:1px solid transparent;margin-top:19px}
+.location,footer{position:relative}
+.location::before,footer::before{content:'';position:absolute;inset:-3px 0 auto;height:5px;background:var(--ink);opacity:.73;pointer-events:none}
+.location::before{clip-path:polygon(0 42%,2% 28%,18% 25%,17% 32%,36% 41%,64% 38%,83% 24%,91% 21%,98% 30%,100% 42%,99% 56%,82% 61%,81% 55%,56% 78%,35% 77%,11% 60%,2% 66%)}
+footer::before{height:6px;opacity:.72;clip-path:polygon(0 58%,.8% 37%,4% 32%,5% 38%,21% 30%,33% 24%,38% 30%,47% 25%,57% 36%,72% 33%,81% 39%,95% 32%,99% 40%,100% 55%,97% 63%,88% 62%,63% 74%,47% 66%,23% 60%,14% 70%,13% 64%,2% 73%)}
+.tools,.head,.titleline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools button{font-weight:700;font-size:13px;padding:5px 10px;border:1.5px solid var(--ink);border-radius:0;min-height:34px}
+.tools button:hover{background:var(--accent)}
+.tools{gap:7px}
+.head{margin-bottom:20px}
+h2{font-weight:850;font-size:clamp(29px,3vw,44px);line-height:1.1;letter-spacing:-.05em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+:root{--ink-frame:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400"><g fill="%2328292a"><path d="M.6 3.2L6 2.3 52 2.7 76 2.1 132 2.8 206 3.2 225 2.6 336 2.4 342 2.8 457 2 495 2.6 499 3.8 487 5.3 436 5.2 356 5.8 288 5.3 221 5.5 193 6 92 5.5 38 5.2 5 5.9Z"/><path d="M3.3 .4L5.5 3.7 5.3 47 6 84 5.2 137 5.5 206 5.2 248 5.9 308 5.3 338 5.8 396 3.2 399.5 2.5 390 2.9 321 2 282 2.9 223 2.4 153 3 114 2.5 28Z"/><path d="M496.7 1L497.5 15 497 72 497.9 122 497.1 176 497.7 245 497.1 271 497.4 336 496.9 397 494.9 399 494.4 368 494.7 309 494 220 494.7 203 494.3 152 494.9 94 494.2 37 494.7 5Z"/><path d="M.8 394L5 391.3 67 391.7 97 391 196 391.8 230 391.3 294 391.7 378 391 403 391.5 476 391.3 496.8 391.8 499 395.6 492 396.9 448 396.8 408 397.8 352 397.1 322 397.5 221 396.7 168 397.8 92 397.3 57 396.6 4 397.1Z"/></g></svg>')}
+.card{min-width:0;display:block;position:relative;border:2px solid transparent;background:white padding-box;isolation:isolate}
+.card::after{
+ content:"";position:absolute;inset:-5px -5px -8px;pointer-events:none;z-index:2;
+ border:12px solid transparent;
+ border-image-source:var(--ink-frame);
+ border-image-slice:12;
+ transition:bottom .19s ease,border-bottom-width .19s ease
+}
+.card:nth-child(even)::after{transform:scaleX(-1)}
+.card:is(:hover,:focus-visible)::after{bottom:-10px;border-bottom-width:16px}
+.card:focus-visible{outline-offset:7px}
+.card .media::after{
+ content:"";position:absolute;inset:auto 0 0;height:4px;pointer-events:none;background:var(--stroke);
+ clip-path:polygon(0 76%,12% 65%,17% 83%,42% 71%,49% 86%,67% 72%,85% 60%,100% 82%,100% 100%,0 100%)
+}
+@media(min-width:626px){
+ #other .card .media::after{inset:0 0 0 auto;width:4px;height:auto;clip-path:polygon(75% 0,85% 18%,60% 49%,80% 56%,68% 88%,75% 100%,100% 100%,100% 0)}
+}
+@media(prefers-reduced-motion:reduce){.card::after{transition:none}}
+.media{position:relative;overflow:hidden;aspect-ratio:2/1;border-radius:0;background:#292d32;border-bottom:2px solid var(--stroke);isolation:isolate}
+.frame{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .32s ease}
+.frame.on{opacity:1}
+.media .cover-still{pointer-events:none;opacity:1}
+.media video.frame,.screen>video,.story-zoom video{opacity:0;transition:none}
+.media video.frame.started,.screen>video.started,.story-zoom video.started{opacity:1;transition:opacity .1s}
+#other .media .cover-still{object-fit:cover}
+.ticks{position:absolute;top:11px;right:11px;display:flex;gap:3px;padding:5px;border-radius:0;background:#1119}
+.ticks i{display:block;width:11px;height:3px;background:#ffffff75;border-radius:0}
+.ticks i.on{background:var(--accent)}
+.meta{padding:13px 16px 16px}
+.meta p{font-size:14.5px;margin-top:10px;line-height:1.38;color:#44474b}
+.info{flex:1;min-width:0}
+h3{font-size:clamp(17px,1.58vw,23px);line-height:1.14;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.role{font-size:13.5px;margin-top:4px;line-height:1.3}
+@supports(grid-template-rows:subgrid){
+ @media(min-width:626px){
+  #cards .card,#cards .meta{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0}
+  #cards .card{grid-row:span 3}
+  #cards .media{width:100%;align-self:start}
+  #cards .meta{grid-row:span 2}
+  #cards .info{display:flex;flex-direction:column;align-self:stretch}
+  #cards .role{margin-top:auto;padding-top:4px}
+ }
+}
+.go{flex:none;position:relative;display:grid;place-items:center;width:34px;height:34px;pointer-events:none}
+.ink-ring{position:absolute;inset:0;width:100%;height:100%;fill:var(--paper);transition:fill .2s}
+.ink-arrow svg{display:block;width:22px;height:11px}
+.ink-arrow.right svg{transform:scaleX(-1)}
+.go .ink-arrow{position:relative;top:1px}
+.go .ink-arrow svg{width:19px;height:9.5px}
+:is(.go,.back) .ink-arrow path{transform-origin:50% 50%;transform:rotate(5.1173deg)}
+.go.external .ink-arrow{transform:rotate(-42deg)}
+:is(.card,.credit):is(:hover,:focus-visible) .ink-ring{fill:var(--accent)}
+.icon{width:46px;height:46px;object-fit:cover;border-radius:0;margin-right:3px}
+section+section{margin-top:48px}
+.all{gap:12px;font-size:14px}
+#lab .media{aspect-ratio:1.9}
+#lab .card .media:before{content:attr(data-title);position:absolute;color:#fff;inset:0;display:grid;place-items:center;font-weight:700;z-index:-1}
+#other .media{aspect-ratio:2.6;display:flex;gap:3px;justify-content:center;background:#26272b}
+#other .media img{min-width:0;object-fit:contain}
+#other .card{display:grid;grid-template-columns:1fr 1.15fr;align-items:center}
+#other .media{aspect-ratio:auto;height:100%;max-height:228px;border-radius:0;border-bottom:0;border-right:2px solid var(--stroke)}
+footer{margin-top:46px;border-top:1px solid transparent;padding-top:16px;font-size:13px;color:#58595a}
+@media(min-width:881px) and (max-width:1130px){.shell{gap:25px;padding-inline:24px}.icon{display:none}.meta{padding:12px}.grid{gap:20px 16px}}
+@media(max-width:880px){.shell{display:block;padding:14px 20px 35px}aside{position:static;max-height:none;overflow:visible;padding:0 0 20px}.brand{display:flex;align-items:center;gap:18px}h1{font-size:24px;margin-top:0;line-height:1.08;flex-shrink:0}.job{margin:0;line-height:1.18;font-size:14px}.bio{font-size:14.5px}.bio p+p{margin-top:5px}.bio p:last-child{font-size:13.5px}.location{margin-top:10px;padding-top:9px;font-size:12px}.location br{display:none}.location br:after{content:' '}.icon{display:none}nav{display:flex;gap:3px;flex-wrap:wrap;margin:15px 0}nav a{font-size:14px;padding:6px 9px}nav a:after{display:none}nav a.active:after{display:none}.head{margin-bottom:14px}.grid{gap:18px 14px}.meta{padding:12px}}
+@media(max-width:625px){.grid{grid-template-columns:1fr}.icon{display:block;width:40px;height:40px}.shell{padding-inline:15px}.head h2{font-size:26px}.tools button{font-size:12px;padding:4px 9px}#other .card{display:block}#other .media{aspect-ratio:2;height:auto;border-radius:0;border-right:none;border-bottom:2px solid var(--stroke)}.all{max-width:45%;font-size:12px;padding:3px;line-height:1.25}h3{font-size:20px}section+section{margin-top:34px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+.playtag{position:absolute;bottom:12px;left:12px;background:var(--accent);border:1.5px solid var(--ink);font-weight:700;font-size:13px;border-radius:0;padding:6px 13px;color:var(--ink)}
+.level-story{container-type:inline-size;margin:38px 0 0;padding-top:30px;border-top:1px solid #c5c5bd;scroll-margin-top:64px;color:#1d2125}
+.level-story [hidden]{display:none}
+.level-story .story-intro,.level-story .story-section{scroll-margin-top:70px}
+.level-story .story-intro,.level-story .story-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.1cqw,26px)}
+.level-story .story-intro>p,.level-story .story-body,.level-story figcaption{padding-inline:clamp(12px,2.15cqw,24px)}
+.level-story .story-section{margin:clamp(30px,4cqw,46px) 0 0}
+.level-story .story-heading{margin:0 auto 17px;text-align:center;text-transform:uppercase;font:700 clamp(20px,2.45cqw,26px)/1.32 'Segoe Print','Bradley Hand','Chalkboard SE',cursive;letter-spacing:-.045em;text-wrap:balance}
+.level-story .story-heading::after{content:'';display:block;height:2px;width:min(47%,460px);background:currentColor;margin:7px auto 0}
+.level-story .story-paragraph{font:400 clamp(16px,1.66cqw,17px)/1.6 'Segoe UI',sans-serif;color:#414347;text-wrap:pretty;white-space:pre-line;margin:0}
+.level-story .story-body p+p{margin-top:9px}
+.level-story .story-example,.level-story .story-media{min-width:0;position:relative}
+.level-story .story-figure{margin:0}
+.level-story .story-zoom{display:block;width:100%;padding:0;border:0;background:#191c1f;cursor:zoom-in}
+.level-story .story-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.level-story .story-shot[data-photo="hidden-3"]{object-position:center 80%}
+.level-story .story-shot[data-photo="hidden-2"]{object-position:center 18%}
+.level-story figcaption{font:500 clamp(19px,2.08cqw,22px)/1.27 'Segoe UI',sans-serif;letter-spacing:-.025em;margin:13px 0 6px;text-wrap:pretty}
+.level-story .story-toggle,.level-story .story-lightbox button{background:rgba(20,23,26,.88);color:white;cursor:pointer;border:1px solid #ffffff85;border-radius:0;min-height:36px;font:600 14px/1 'Segoe UI',sans-serif;padding:0 13px}
+.level-story .story-toggle{position:absolute;top:10px;right:10px;white-space:pre}
+.level-story .story-toggle:hover,.level-story .story-lightbox button:hover{background:#ffcf34;color:#1d2125}
+.level-story button:focus-visible{outline:3px solid #0968aa;outline-offset:3px}
+.level-story .story-lightbox{width:fit-content;max-width:96vw;max-height:96dvh;margin:auto;border:0;padding:0;background:#15171a;color:white;overscroll-behavior:contain}
+.level-story .story-lightbox::backdrop{background:rgba(12,13,16,.91)}
+.level-story .story-full{display:block;margin:auto;width:auto;height:auto;max-width:96vw;max-height:calc(96dvh - 92px);object-fit:contain}
+.level-story .story-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px}
+.level-story .story-description{margin:0;white-space:pre-wrap;font:400 15px/1.4 'Segoe UI',sans-serif;text-align:center}
+.level-story .story-lightbox button{width:40px;height:40px;flex:none;padding:0;font-size:22px}
+.level-story .story-close{position:absolute;top:10px;right:10px}
+/* Marupoyo project page only. */
+.project-examples + .devlog{display:flex;width:fit-content;margin:30px auto 0;align-items:center;gap:12px;min-height:48px;font-weight:800;font-size:23px;line-height:1.15;letter-spacing:-.04em}
+.devlog-label{position:relative;isolation:isolate}
+.devlog-label::after{content:'';position:absolute;inset:auto -3px -1px;height:.35em;background:var(--accent);z-index:-1;clip-path:polygon(0 13%,100% 0,98% 90%,2% 100%);transition:height .15s ease-out}
+.devlog:is(:hover,:focus-visible) .devlog-label::after{height:1.1em}
+.devlog .ink-arrow{transform:rotate(-42deg)}
+.devlog .ink-arrow svg{width:30px;height:15px}
+.devlog .ink-arrow path{transform-origin:50% 50%;transform:rotate(5.1173deg)}
+.project-examples video.story-shot{pointer-events:none}
 
-  <nav>
-    <a class="nav-logo" href="index.html"><span>Samuel Díaz Reyes</span><small>Technical Level Designer</small></a>
-    <div class="nav-links">
-      <a data-nav="projects" href="index.html">Projects</a>
-      <a data-nav="about" href="about.html">About</a>
-      <a data-nav="resume" href="resume.html">Resume</a>
-    </div>
-    <button class="lang-toggle" onclick="toggleLang()">ES</button>
-  </nav>
+#project .project-page > :is(.project-article,.level-story,.project-end){position:relative;border-top-color:transparent}
+#project .project-page > :is(.project-article,.level-story,.project-end)::before{
+ content:'';position:absolute;pointer-events:none;left:6%;right:6%;top:-.5px;transform:translateY(-50%);height:clamp(5.25px,.615vw,9px);
+ background:var(--ink-separator)
+}
+#project .project-page > :is(.level-story.project-examples,.project-end)::before{transform:translateY(-50%) scaleX(-1)}
+.level-story.project-examples .story-shot{aspect-ratio:auto;object-fit:contain}
+.level-story.project-examples .story-zoom{background:transparent}
+.level-story.project-examples .story-caption{font-weight:750;margin:15px 0 8px}
+@container(min-width:651px){
+ .level-story.project-examples .story-row{grid-template-columns:minmax(0,1.5364fr) minmax(0,1.77778fr)}
+ .level-story.project-examples :is(.story-body,figcaption){padding-inline:0}
+}
+@container(max-width:650px){
+ .level-story .story-row,.level-story .story-intro{grid-template-columns:100%;gap:0}
+ .level-story .story-example+.story-example::before{content:'';display:block;width:76%;border-top:1px solid #cacac3;margin:22px auto}
+ .level-story .story-intro>p,.level-story .story-body,.level-story figcaption{padding-inline:5px}
+ .level-story .story-intro p+p{margin-top:12px}
+ .level-story .story-heading{font-size:clamp(18px,5cqw,22px);margin-bottom:14px}
+ .level-story .story-heading::after{width:67%}
+ .level-story .story-toggle{min-height:40px}
+}
+.case-head{container-type:inline-size;margin-top:24px}
+.case-meta{font-size:14px;font-weight:650;color:#565754}
+.case-meta:has(.case-credit){display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap}
+.case-credit{display:inline-flex;gap:6px;align-items:baseline}
+.case-credit small{font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.case-head .project-title{margin:6px 0 23px;flex-wrap:wrap}
+.case-head .project-title:has(> .trailer){
+ display:grid;grid-template-columns:minmax(0,max-content) max-content;justify-content:start;align-items:center;gap:14px
+}
+.project-title:has(> .trailer) h2{min-width:0;overflow-wrap:anywhere}
+.project-title .trailer{white-space:nowrap}
+@container(max-width:740px){
+ .case-head .project-title:has(> .trailer){gap:9px}
+ .case-head .project-title:has(> .trailer) h2{font-size:clamp(20px,7.3cqw,33px)}
+}
+@container(max-width:280px){
+ .case-head .project-title:has(> .trailer){grid-template-columns:minmax(0,1fr);justify-items:start}
+}
+.case-head .project-title h2{font-size:clamp(28px,4.35cqw,44px);line-height:1.08}
+.case-cols{display:grid;grid-template-columns:58% minmax(0,1fr);column-gap:3.5%;align-items:start}
+.case-visual{min-width:0}
+/* On Fire uses a portrait playfield, including the centre of its landscape trailer. */
+.case-head:has(.fire-gallery) :is(.project-title,.case-cols){
+ --fire-width:min(100%,clamp(276px,33cqw,324px))
+}
+.case-head:has(.fire-gallery) .project-title{display:flex;width:100%;gap:10px}
+.fire-source .ink-arrow{transform:rotate(-42deg)}
+.fire-source .ink-arrow svg{width:17px}
+@container(max-width:624px){
+ .case-head:has(.fire-gallery) .project-title h2{flex-basis:100%}
+ .case-head:has(.fire-gallery) .trailer{padding-inline:7px;gap:4px}
+}
+.case-head:has(.fire-gallery) .case-cols{grid-template-columns:var(--fire-width) minmax(0,1fr);column-gap:clamp(28px,5cqw,56px)}
+.case-head .showcase.fire-gallery{grid-template-columns:minmax(0,1fr) 18%;gap:14px;width:var(--fire-width);align-items:stretch}
+.fire-gallery .screen{box-sizing:content-box;width:calc(100% - 4px);aspect-ratio:383/680;background-size:cover!important;align-self:start}
+.fire-gallery .screen>video{object-fit:cover;object-position:center}
+.case-head .fire-gallery .previews{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+.case-head .fire-gallery .preview{aspect-ratio:auto;min-height:0;min-width:0}
+.fire-gallery .step.prev{left:5px}
+.fire-gallery .step.next{right:5px}
+@container(min-width:625px) and (max-width:740px){
+ .case-head:has(.fire-gallery) .case-cols{display:grid}
+ .case-head:has(.fire-gallery) .case-side{display:grid}
+ .case-head:has(.fire-gallery) .case-role{margin:0 0 3px -4px}
+}
+@container(max-width:624px){
+ .case-head:has(.fire-gallery) :is(.project-title,.case-cols){--fire-width:min(100%,310px)}
+ .case-head:has(.fire-gallery) .project-title,.case-head:has(.fire-gallery) .case-visual{width:var(--fire-width);margin-inline:auto}
+ .case-head:has(.fire-gallery) .case-role{align-self:center}
+ .case-head .showcase.fire-gallery{width:100%;gap:12px}
+}
+.case-head .showcase{grid-template-columns:100%;gap:15px}
+.case-head .previews{flex-direction:row;gap:10px}
+.case-head .preview{max-height:none;flex:0 0 min(18%,102px);aspect-ratio:16/9;border-radius:0}
+.case-head .preview:hover{transform:none;outline:3px solid #ffdf71}
+.case-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.case-tags span{font-size:13px;font-weight:650;color:#494944;border:1px solid #bcbcb1;border-radius:0;padding:3px 8px}
+.case-side{display:grid;gap:14px;min-width:0}
+.case-role{font-weight:800;letter-spacing:-.03em;font-size:clamp(16px,2.1cqw,21px);line-height:1.2;width:fit-content;max-width:100%;padding:12px 21px 14px;background:url("media/role.svg") center/100% 100% no-repeat;text-align:center;transform:rotate(-.6deg);margin:0 0 3px -4px}
+.case-tags span::first-letter,.case-point h3::first-letter{text-transform:uppercase}
+.case-point+.case-point{position:relative;padding-top:15px}
+.case-point+.case-point::before{content:'';position:absolute;inset:-2px 40% auto 0;height:5px;pointer-events:none;background:var(--ink);opacity:.75;clip-path:polygon(0 51%,1% 31%,8% 34%,9% 40%,31% 42%,45% 36%,48% 26%,70% 27%,87% 20%,98% 27%,100% 43%,98% 59%,81% 55%,83% 61%,54% 66%,38% 79%,16% 73%,3% 70%)}
+.case-point+.case-point+.case-point::before{clip-path:polygon(0 40%,2% 24%,11% 22%,12% 29%,33% 25%,48% 32%,64% 41%,85% 40%,97% 33%,100% 52%,98% 64%,90% 62%,73% 80%,46% 71%,42% 65%,20% 67%,5% 58%,1% 61%)}
+.case-point h3{font-size:clamp(18px,2cqw,20px);margin-bottom:5px;font-weight:900;letter-spacing:-.04em}
+.case-point p{font-size:clamp(15px,1.66cqw,17px)}
+.case-head+.project-article{margin:36px 0 0;max-width:none;padding-top:30px;border-top:1px solid #bdbdb3}
 
-  <header class="page-header">
-    <h1>Work</h1>
-    <div class="home-intro"></div>
-    <p class="location"></p>
-    <div class="action-links home-actions">
-      <a href="resume.html" data-action="resume">View resume</a>
-      <a href="about.html#contact-title" data-action="contact">Contact</a>
-    </div>
-  </header>
+.case-head+.project-article p{max-width:67ch;margin-inline:auto;line-height:1.65}
+.case-head .previews:has(:nth-child(4)) .preview{flex:0 1 102px;min-width:0}
+@container(max-width:480px){
+ .case-head .previews:has(:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:740px){
+ .case-head .project-title{margin-bottom:13px;gap:10px}
+ .case-head .project-title h2{font-size:clamp(25px,7.3cqw,33px)}
+ .case-meta{font-size:12px}
+ .case-cols{display:flex;flex-direction:column;gap:18px}
+ .case-side{display:contents}
+ .case-role{order:-1;margin:0 0 -7px -3px}
+ .case-visual,.case-point{width:100%}
+ .case-tags{margin-top:13px}
+ .case-head .preview{flex-basis:min(26%,96px);min-height:40px}
+ .case-head .trailer{font-size:13px;padding:5px 10px}
+}
 
-  <main>
-    <div id="projects-grid" class="projects-grid">
-      <div class="loading">Loading…</div>
-    </div>
-  </main>
+.profile-heading,.entry-title,.contact-links{display:flex;align-items:center;gap:14px}
+.profile-bar,.profile-swap{display:flex;align-items:center;gap:14px}
+.profile-bar .tools{margin-left:auto}
+.profile-bar #pause{display:none}
+.profile-swap{font-weight:750;font-size:15px;gap:7px;padding:4px 0 4px 14px;border-left:1px solid #c4c2b9}
+.contact-links a:hover,.profile-swap:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:3px}
+.profile-heading{margin:24px 0 20px;flex-wrap:wrap}
+.profile-heading h2{margin-right:auto}
+.profile-heading h2,.contact-heading{outline:0}
+.profile h3{display:table;position:relative;font-size:clamp(22px,2.1vw,30px);margin:28px 0 15px;isolation:isolate}
+.profile h3:after{content:'';position:absolute;inset:auto -3px 1px;height:.31em;background:var(--accent);transform:rotate(-1.5deg);z-index:-1}
+.about-copy.copy{display:grid;max-width:76ch;gap:17px}
+.about-copy.copy p{margin:0}
+.about-contact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.about-contact .contact-heading{margin-top:0}
+.danger-button{display:grid;justify-items:center;gap:4px;width:clamp(128px,13vw,164px);flex:none;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+.danger-button:focus-visible{outline:none}
+.danger-button:focus-visible svg{filter:drop-shadow(0 0 3px #0968aa)}
+.danger-button svg{display:block;width:100%;overflow:visible}
+.warning{display:inline-block;font:normal 1000 clamp(14px,1.35vw,19px)/1.08 Impact,'Arial Black',sans-serif;letter-spacing:-.03em;white-space:nowrap;position:relative;color:#191b20}
+.warning:after{content:'';position:absolute;bottom:-6px;left:-3px;right:-3px;height:6px;clip-path:polygon(0 21%,53% 10%,97% 0,100% 58%,65% 53%,5% 91%);background:#ed302e}
+.falling-name{position:fixed;margin:0;z-index:10;pointer-events:none;user-select:none}
+@media(max-width:880px){
+ body.in-project:has(.danger-button) aside{display:block;padding:5px 0 16px}
+ body.in-project:has(.danger-button) aside>:not(.brand){display:none}
+ .profile-bar{gap:9px}
+ .profile-swap{padding-left:9px;font-size:13px}
+}
+body:has(.danger-button){overflow-x:clip}
+.danger-button .warning{opacity:0;pointer-events:none}
+@media(hover:hover){.danger-button:hover .warning{opacity:1}}
+.danger-button:active .plunger{transform:translateY(12px)}
+.abilities{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:8px;margin:0}
+.abilities li{font-size:14px;font-weight:650;background:white;border:1.5px solid var(--ink);border-radius:0;padding:5px 11px;box-shadow:0 2px var(--ink)}
+.contact-links{flex-wrap:wrap;gap:9px 24px;font-weight:650}
+.role-line{font-size:18px;font-weight:600;margin-top:-13px}
+.resume-section{margin-top:27px;border-top:1px solid #cac8bf}
+.resume-section h3{margin-top:20px}
+.entry+.entry{margin-top:24px}
+.entry-title{justify-content:space-between;align-items:baseline;line-height:1.25}
+.entry-title h4{margin:0;font-size:clamp(18px,1.58vw,22px);font-weight:780;letter-spacing:-.025em}
+.date{font-size:14px;color:#565954;flex:none;font-variant-numeric:tabular-nums}
+.company{font-weight:650;margin-top:3px}
+.entry p{margin-top:6px;max-width:78ch;line-height:1.5}
+.credits{display:grid;gap:12px;margin:16px 0 30px}
+.credit{display:grid;grid-template-columns:58px 1fr auto;align-items:start;gap:15px;border:2px solid var(--ink);box-shadow:0 3px var(--ink);background:white;border-radius:0;padding:15px 18px;font-size:15px;transition:transform .13s,box-shadow .13s}
+.credit img{width:58px;height:58px;object-fit:cover;border-radius:0}
+.credit strong{font-size:17px;line-height:1.2}
+.credit p{margin:3px 0 0;color:#3b3e40}
+.credit .go{align-self:center}
+.credit:is(:hover,:focus-visible){transform:translate(-2px,-2px);box-shadow:3px 5px var(--ink)}
+@media(max-width:640px),(min-width:881px) and (max-width:994px){
+ .about-contact{flex-wrap:wrap}
+ .danger-button{margin-left:auto}
+ .profile-heading{gap:8px}
+ .profile-heading h2{font-size:clamp(24px,7vw,32px)}
+ .profile-heading .trailer{padding:6px 8px}
+ .entry-title{flex-direction:column;gap:4px}
+ .credit{padding:12px;gap:10px;grid-template-columns:38px 1fr;position:relative}
+ .credit img{width:38px;height:38px}
+ .credit .go{position:absolute;top:14px;right:10px}
+ .credit strong{display:block;min-height:38px;padding-right:39px}
+ .credit p{margin-left:-48px;margin-top:16px}
+ .date{font-size:13px}
+}
+body.in-project main>section{display:none}
+.project-tools,.switcher,.back,.project-end,.next-game,.project-title,.preview-row{display:flex;align-items:center}
+.project-tools,.project-end{justify-content:space-between;gap:14px}
+.back,.next-game{font-weight:750;gap:10px;font-size:15px}
+.back,.next-game{min-height:40px}
+:is(.back,.next-game,.profile-swap) .ink-arrow{flex:none;transition:transform .14s ease-out}
+:is(.back,.next-game,.profile-swap) .ink-arrow svg{width:38px;height:19px}
+.back:hover .ink-arrow{transform:translateX(-3px)}
+:is(.next-game,.profile-swap):hover .ink-arrow{transform:translateX(3px)}
+.switcher{gap:9px}
+.switcher a{display:block;width:40px;height:40px;border:2px solid var(--ink);border-radius:0;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.switcher a:hover{transform:translateY(-3px) rotate(-4deg)}
+.switcher a:not([aria-current]):hover{box-shadow:0 0 0 3px #ffe58f}
+.switcher [aria-current]{box-shadow:0 0 0 3px var(--accent);transform:rotate(4deg)}
+.switcher img,.preview img{display:block;width:100%;height:100%;object-fit:cover}
+.project-title{margin:23px 0 17px;gap:15px;justify-content:space-between}
+.project-title h2{outline:none;text-wrap:balance}
+.study-title{flex-wrap:wrap}
+.study-title .role{font-size:15px}
+.trailer{display:inline-flex;flex:none;align-items:center;gap:8px;font-size:14px;font-weight:750;background:var(--accent);padding:7px 13px;border:2px solid var(--ink);border-radius:0;box-shadow:0 2px var(--ink)}
+.trailer:hover{transform:translateY(-2px);box-shadow:0 4px var(--ink)}
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) 16%;gap:15px}
+.screen,.preview,.triptych{border:2px solid var(--ink);border-radius:0;overflow:hidden;background:var(--ink);position:relative}
+.screen,.triptych{width:100%;aspect-ratio:16/9;box-shadow:0 3px var(--ink);touch-action:pan-y pinch-zoom}
+.screen>img,.screen>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.screen .step{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border-radius:0;opacity:0;transition:opacity .12s}
+.step .go{width:100%;height:100%}
+.step .ink-arrow svg{width:22px;height:11px}
+.step.next .ink-ring{transform:scaleX(-1) rotate(-8deg)}
+.step.prev{left:12px}.step.next{right:12px}
+.screen:hover .step,.screen:focus-within .step{opacity:1}
+.screen .step:is(:hover,:focus-visible) .ink-ring{fill:var(--accent)}
+.previews{display:flex;flex-direction:column;gap:10px;min-height:0;position:relative}
+.preview{display:block;width:100%;flex:1;min-height:0;max-height:34%;border-radius:0;transition:transform .13s}
+.preview img{position:absolute;inset:0}
+.preview:hover{transform:translateX(-3px)}
+.preview[aria-pressed=true]{box-shadow:0 0 0 3px var(--accent)}
+.preview span{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:0;background:#15171cce;color:white;width:27px;height:27px;padding-left:2px;font-size:12px}
+.preview[aria-pressed=true] span{background:var(--accent);color:var(--ink)}
+.triptych{display:flex;gap:3px;justify-content:center}
+.triptych img{width:33%;object-fit:contain;min-width:0}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,28%);gap:clamp(22px,3vw,52px);margin-top:27px}
+.copy{max-width:65ch;font-size:clamp(16px,1.26vw,19px);line-height:1.55}
+.copy p+p{margin-top:14px}
+.facts{margin:0;align-self:start;line-height:1.36;font-size:14px;padding-left:18px;border-left:2px solid #d5d3c7}
+.facts dt{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#64635d}
+.facts dd{margin:2px 0 0;font-weight:600}
+.facts dd+dt{margin-top:11px}
+.project-end{margin-top:26px;padding-top:20px;border-top:1px solid #c8c8c2}
+.next-game{max-width:70%;text-align:right}
+@media(prefers-reduced-motion:no-preference){
+ .project-page{animation:enter .15s ease-out}
+ @keyframes enter{from{transform:translateY(6px);opacity:.7}to{transform:none;opacity:1}}
+}
+@media(max-width:880px){
+ .in-project aside{display:none}
+ .project-title{margin-top:19px}
+}
+@media(max-width:640px),(min-width:881px) and (max-width:990px){
+ .showcase{grid-template-columns:1fr;gap:13px}
+ .previews{flex-direction:row;gap:8px}
+ .preview{max-height:none;aspect-ratio:1.7;border-radius:0}
+ .preview:hover{transform:none}
+ .preview span{width:20px;height:20px;font-size:9px}
+ .project-title h2{font-size:clamp(24px,6.6vw,32px)}
+ .notes{display:block;margin-top:18px}
+ .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding:14px 0 0;border-left:none;border-top:1px solid #c8c8c2;margin-top:18px}
+ .facts dd+dt,.facts dd{margin:0}
+ .facts dt{padding-top:2px}
+ .trailer{font-size:12px;padding:6px 9px}
+}
+@media(max-width:570px){
+ .project-tools{display:grid;grid-template-columns:1fr auto;row-gap:15px}
+ .switcher{grid-row:2;grid-column:1/-1;justify-content:center;gap:14px}
+ .project-title{margin:18px 0 13px;gap:9px}
+ .project-tools .tools button{padding-inline:7px;font-size:12px}
+ .back,.next-game{font-size:13px;gap:7px}
+ :is(.back,.next-game,.profile-swap) .ink-arrow svg{width:32px;height:16px}
+ .screen .step{width:34px;height:34px}
+ .step .ink-arrow svg{width:19px;height:9.5px}
+ .preview{aspect-ratio:1.3}
+ .previews{gap:6px}
+ .next-game{max-width:60%}
+}
+/* Same example grid, adjusted to the original aspect ratios. */
+@container(min-width:651px){
+ .level-story.project-examples.grinch-design .story-row{grid-template-columns:minmax(0,16fr) minmax(0,15fr)}
+ .level-story.project-examples.grinch-zones .story-row{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+ /* Match the square map height, including the inline poster set by prepareClip. */
+ .level-story.grinch-zones .story-shot[data-photo="bridge"]{aspect-ratio:58/42;object-fit:cover}
+ .level-story.grinch-zones .story-zoom:has(> [data-photo="bridge"]){background-size:cover!important}
+}
+.level-story.grinch-design .story-example:nth-child(2) .story-shot{aspect-ratio:5/3;object-fit:contain}
+.level-story.project-examples.grinch-zones .story-caption{margin:7px 0 8px}
+.level-story .grinch-note{display:block;color:#494944;font-weight:400;font-size:14.4px;margin:0 0 12px;line-height:1.48;letter-spacing:normal}
+.level-story .grinch-movie video.story-full{width:min(96vw,1280px);max-height:calc(96dvh - 128px)}
+html:has(.grinch-movie[open]){overflow:hidden}
+.level-story.grinch-design .grinch-views{position:absolute;top:10px;right:10px;display:flex;gap:2px;padding:3px;background:rgba(22,25,29,.94);isolation:isolate}
+.grinch-views::after{
+ content:"";position:absolute;inset:-2px -2px -4px;pointer-events:none;
+ border:8px solid transparent;border-image-source:var(--ink-frame);border-image-slice:12;
+ filter:brightness(0) invert(96%);opacity:.94
+}
+.story-example:nth-child(even) .grinch-views::after{transform:scaleX(-1)}
+.grinch-views button{min-width:36px;min-height:34px;padding:0 11px;font:700 14px/1 'Segoe UI',sans-serif;color:white}
+.grinch-views button:hover{background:#ffffff2e}
+.grinch-views button[aria-pressed=true]{position:relative;isolation:isolate;background:transparent;color:var(--ink)}
+.grinch-views button[aria-pressed=true]::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:var(--accent);
+ clip-path:polygon(0 1%,37% 2%,72% 0,100% 1%,99% 44%,100% 99%,70% 98%,28% 100%,0 99%,1% 55%)
+}
+.level-story .grinch-views button:focus-visible{outline:2px solid white;outline-offset:0}
+@media(pointer:coarse){
+ .grinch-views button{min-height:42px;min-width:42px}
+}
+@container(max-width:740px){
+ .case-head .grinch-title .trailer{background:var(--paper);box-shadow:none;white-space:nowrap;min-height:36px;padding:5px clamp(6px,2.5cqw,10px);font-size:clamp(12px,3.7cqw,13px)}
+ .case-head .grinch-title .trailer:is(:hover,:focus-visible){background:var(--accent)}
+}
 
-  <footer><p></p></footer>
+:root{--ink-separator:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1380 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 14 7 87 7 85 9 151 10Q345 11 487 9L595 7 680 7 721 4 844 5 1020 5 1175 3 1299 3 1308 1 1345 2 1357 0 1380 7 1372 9 1283 11 1306 12 1035 13 998 14 707 14 605 15 529 17 490 19 246 20 101 19 82 17 10 16 11 14Z'/%3E%3C/svg%3E")}
+@media(min-width:881px){
+ #menu{position:relative;grid-template-rows:repeat(6,auto)}
+ #menu::after{
+  content:"";position:absolute;grid-row:4/7;top:10px;left:24px;
+  width:calc(3lh + 12px);height:4px;background:var(--ink-separator);
+  transform-origin:top left;transform:rotate(92deg);pointer-events:none;z-index:1
+ }
+}
 
-  <script src="data/content.js?v=51"></script>
-  <script src="data/projects.js?v=51"></script>
-  <script src="assets/js/main.js?v=51"></script>
-  <script src="assets/js/projects.js?v=51"></script>
-</body>
-</html>
+
+.case-point p+p{margin-top:.7em}
+.itch-more{margin-top:32px;padding-top:28px;max-width:none}
+.itch-more .case-point{max-width:67ch;margin-inline:auto}
+.itch-more .case-point h3{margin:0 0 12px;font-size:clamp(21px,2.1vw,26px);letter-spacing:-.035em;text-wrap:balance}
+.itch-more .case-point p{font-size:clamp(16px,1.26vw,19px);line-height:1.55}
+.itch-more .case-point+.case-point{margin-top:24px;padding-top:24px}
+.itch-more .case-point+.case-point::before{right:60%}
+.itch-more .itch-source{display:flex;width:fit-content;align-items:center;gap:7px;min-height:44px;margin:14px auto 0;font-weight:750}
+.itch-source:hover,.itch-source:focus-visible{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px}
+.itch-source .ink-arrow{transform:rotate(-42deg)}
+</style><link rel="icon" href="favicon.ico"></head>
+<body><div class="shell">
+<aside><div class="brand"><h1>Samuel<br><span>Díaz Reyes</span></h1><div class="job" id="job"></div></div>
+<nav id="menu"></nav><div class="bio-note" data-look="3"><div class="bio" id="bio"></div><div class="location" id="loc"></div></div></aside>
+<main><article id="project" hidden></article><section id="games"><div class="head"><h2 id="games-title"></h2><div class="tools"><button id="pause"></button><button id="language"></button></div></div><div id="cards" class="grid"></div></section>
+<section id="lab"><div class="head"><h2 id="lab-title"></h2><a class="all" id="itch" href="https://klapa.itch.io/" target="_blank" rel="noopener"></a></div><div id="studies" class="grid"></div></section>
+<section id="other"><div class="head"><h2 id="more-title"></h2></div><div id="side"></div></section>
+<footer id="foot"></footer></main></div>
+<script>
+const {c,projects,images,itch,video,pdf,projectVideos,projectPreviews,studyMedia,projectHeaders,levelArticles,marupoyoExamples,home,thumbs,mechanics}={"c":{"site":{"name":"Samuel Díaz Reyes","tagline":{"en":"Technical Level Designer","es":"Diseñador técnico de niveles"}},"nav":{"projects":{"en":"Projects","es":"Proyectos"},"about":{"en":"About","es":"Sobre mí"},"resume":{"en":"Resume","es":"CV"}},"actions":{"project":{"en":"View project","es":"Ver proyecto"},"resume":{"en":"View resume","es":"Ver CV"},"contact":{"en":"Contact","es":"Contacto"}},"home":{"summary":{"en":"Explore my levels, puzzles and gameplay systems in Unity and Unreal Engine.","es":"Descubre mis niveles, puzles y sistemas de juego en Unity y Unreal Engine."},"title":{"en":"Work","es":"Trabajo"},"intro":{"en":["Hi, I'm Samuel.","I'm a Technical Level Designer with 5+ years in game development, designing levels, building gameplay mechanics and prototypes, and creating tools in Unity and Unreal Engine.","I also spend a probably unreasonable amount of time making sure things feel nice to play."],"es":["¡Hola! Soy Samuel.","Soy Technical Level Designer con más de cinco años trabajando en videojuegos. Tengo experiencia en diseño de niveles, implementación de mecánicas, creación de prototipos y diseño de herramientas en Unity y Unreal Engine.","Y probablemente le dedico más tiempo del que debería al UX."]}},"categories":{"professional":{"en":"Professional","es":"Profesional"},"independent":{"en":"Other Projects","es":"Otros proyectos"},"gamejams":{"en":"Game Jams & Student Work","es":"Game Jams y proyectos académicos"}},"about":{"title":{"en":"About","es":"Sobre mí"},"summary":{"en":"How I use playtesting to refine levels and teach new mechanics.","es":"Cómo uso las pruebas de juego para pulir niveles y enseñar nuevas mecánicas."},"skillsLabel":{"en":"Skills","es":"Competencias"},"contactLabel":{"en":"Contact","es":"Contacto"},"bio":[{"en":"I'm Samuel Díaz Reyes, a Technical Level Designer from Las Palmas de Gran Canaria. I work in Unity and Unreal, designing levels and building the mechanics and interactions that go into them.","es":"Soy Samuel Díaz Reyes, diseñador técnico de niveles de Las Palmas de Gran Canaria. Trabajo con Unity y Unreal, donde diseño los niveles e implemento sus mecánicas e interacciones."},{"en":"At No Brakes Games, I moved from QA into technical level design. That experience still shapes how I approach playtesting. When someone gets stuck on a puzzle, I want to know whether they're working out the solution or still trying to figure out what they can interact with.","es":"En No Brakes Games pasé de QA al diseño técnico de niveles. Esa experiencia sigue influyendo en cómo planteo las pruebas de juego. Cuando alguien se atasca en un puzle, me interesa saber si le está dando vueltas a la solución o si todavía intenta averiguar con qué puede interactuar."},{"en":"As Lead Designer at Casual Brothers, I coordinated the team’s work and assigned tasks. On Bluey: The Videogame, I worked directly with the client to decide what each update would include, then designed new levels, areas and mechanics for three content updates.","es":"Como Lead Designer en Casual Brothers, coordiné el trabajo del equipo y repartí las tareas. En Bluey: The Videogame acordaba directamente con el cliente qué incluir en cada actualización. Diseñé niveles, zonas y mecánicas para tres actualizaciones de contenido."}],"skills":{"en":["Level Design","Level Scripting","Puzzle Design","Prototyping","Unity","Unreal Engine","QA","Production"],"es":["Diseño de niveles","Scripting de niveles","Diseño de puzles","Prototipado","Unity","Unreal Engine","QA","Producción"]},"contact":{"email":"sadire.95@gmail.com","linkedin":"https://www.linkedin.com/in/samuel-diazreyes"}},"resume":{"title":{"en":"Resume","es":"Currículum"},"summary":{"en":"My experience in level design, gameplay scripting, QA and production.","es":"Mi experiencia en diseño de niveles, scripting de gameplay, QA y producción."},"download":{"en":"Download PDF","es":"Descargar PDF en inglés"},"pdf":"resume.pdf","sections":[{"title":{"en":"Experience","es":"Experiencia"},"items":[{"title":"Lead Designer","subtitle":"Casual Brothers Ltd","date":{"en":"Feb 2025 – Sep 2026","es":"feb 2025 – sept 2026"},"description":{"en":"Designed and implemented levels in Unity and Unreal Engine. Defined core gameplay loops, wrote game design documents (GDDs), assigned tasks and coordinated work across disciplines.","es":"Diseñé e implementé niveles en Unity y Unreal Engine. Definí los bucles de juego principales, redacté documentos de diseño (GDD), repartí tareas y coordiné el trabajo entre disciplinas."},"credits":[{"id":"marupoyo","en":"Designed the tutorial, core interactions and gameplay systems for this tilt-controlled platformer. Built and refined the opening levels through playtests with the development team and the target audience.","es":"Diseñé el tutorial, las interacciones y los sistemas principales de este juego de plataformas en el que se inclina el escenario. Creé y ajusté los primeros niveles a partir de pruebas con el equipo de desarrollo y el público objetivo."},{"id":"grinch-2","en":"Designed several levels from scratch and took over level design for the first two areas. Redesigned existing layouts, shortened routes and adjusted sightlines to improve navigation and game feel. Implemented toy mechanics and secret areas with hidden rewards. Optimised level performance on Nintendo Switch.","es":"Diseñé varios niveles desde cero y asumí el diseño de niveles de las dos primeras zonas. En los niveles existentes, rediseñé los recorridos y ajusté las líneas de visión para mejorar la orientación y la fluidez del movimiento. Implementé las mecánicas de los juguetes y zonas secretas con recompensas ocultas. También optimicé el rendimiento en Nintendo Switch."},{"id":"bluey-videogame","en":"Led production on the remaster and served as the client’s primary point of contact for scope and priorities. Designed new levels, areas and gameplay mechanics for three content updates and unreleased DLC.","es":"Dirigí la producción de la remasterización y fui el contacto principal del cliente para acordar el alcance y las prioridades de cada actualización. Diseñé nuevos niveles, zonas y mecánicas para tres actualizaciones de contenido y para una serie de DLC."}]},{"title":{"en":"Technical Level Designer & QA Tester","es":"Diseñador técnico de niveles y tester de QA"},"subtitle":"No Brakes Games","date":{"en":"May 2021 – Feb 2025","es":"may 2021 – feb 2025"},"description":{"en":"Moved from QA into technical level design, building puzzles and implementing interaction systems in Unity. Refined level layouts through prototyping and playtesting.","es":"Pasé de QA al diseño técnico de niveles. Diseñé puzles, implementé sistemas de interacción en Unity y ajusté los recorridos a partir de prototipos y pruebas de juego."},"credits":[{"id":"fall-flat-2","en":"Designed “motifs”, small puzzle areas that formed part of the final level. Prototyped mechanics in test levels, evaluated design tools and wrote feature requests for the programming team.","es":"Diseñé «motifs», pequeñas zonas de puzles que formaban parte del nivel final. Creé prototipos de mecánicas en niveles de prueba, evalué herramientas de diseño y propuse mejoras al equipo de programación."}]},{"title":{"en":"Independent projects","es":"Proyectos independientes"},"subtitle":"itch.io","date":{"en":"May 2021 – Feb 2023","es":"may 2021 – feb 2023"},"description":{"en":"Developed, tested and published three game prototypes.","es":"Desarrollé, probé y publiqué tres prototipos de videojuegos."}}]},{"title":{"en":"Education","es":"Formación"},"items":[{"title":"Universal Arts School","subtitle":"","date":"2020 – 2021","description":{"en":"Dual Master in Game Design & Programming.","es":"Doble Máster en Diseño y Programación de Videojuegos."}},{"title":"Universidad de La Laguna","subtitle":"","date":"2017 – 2020","description":{"en":"B.A. in Conservation & Restoration.","es":"Grado en Conservación y Restauración."}},{"title":{"en":"Hokku Games · Student project","es":"Hokku Games · Proyecto académico"},"subtitle":{"en":"Game Designer","es":"Diseñador de videojuegos"},"date":{"en":"Oct 2019 – Jul 2020","es":"oct 2019 – jul 2020"},"description":{"en":"Designed levels and contributed to gameplay and tools for an endless runner on Android.","es":"Diseñé niveles y colaboré en las mecánicas y las herramientas de un endless runner para Android."}}]},{"title":{"en":"Skills","es":"Aptitudes"},"items":[{"title":"","subtitle":"","date":"","description":{"en":"Level design · Systems design · Level scripting · Puzzle design · Game design documents (GDDs) · Prototyping · Team coordination · Task delegation · Unity · Unreal Engine · Blueprints · C# · C++ · QA","es":"Diseño de niveles · Diseño de sistemas · Scripting de niveles · Diseño de puzles · Documentos de diseño (GDD) · Prototipado · Coordinación de equipos · Reparto de tareas · Unity · Unreal Engine · Blueprints · C# · C++ · QA"}}]},{"title":{"en":"Languages","es":"Idiomas"},"items":[{"title":{"en":"Spanish","es":"Español"},"subtitle":"","date":"","description":{"en":"Native","es":"Nativo"}},{"title":{"en":"English","es":"Inglés"},"subtitle":"","date":"","description":{"en":"C1","es":"C1"}}]},{"title":{"en":"Volunteering","es":"Voluntariado"},"items":[{"title":"ACADEVI","subtitle":{"en":"Canary Islands Video Game Developers Association","es":"Asociación Canaria de Desarrolladores de Videojuegos"},"date":{"en":"Sep 2024 – Present","es":"sept 2024 – actualidad"},"description":{"en":"Vice President","es":"Vicepresidente"}}]}]},"footer":{"text":{"en":"© 2026 Samuel Díaz Reyes","es":"© 2026 Samuel Díaz Reyes"}}},"projects":[{"id":"grinch-2","contribution":{"en":"I designed levels from scratch and reworked routes in the first two areas.","es":"Diseñé niveles desde cero y rediseñé recorridos en las dos primeras zonas."},"dir":"projects/grinch-2/","category":"professional","hidden":false,"title":{"en":"The Grinch 2: Saving Christmas","es":"The Grinch 2: Saving Christmas"},"tagline":{"en":"Level & Technical Design","es":"Diseño técnico y de niveles"},"tags":["Level Design","Technical Design"],"thumbnail":"projects/grinch-2/thumb.avif","hero":"https://www.youtube.com/watch?v=a3DI5VfL3TA","heroType":"youtube","data":[{"label":{"en":"Role","es":"Rol"},"value":"Level & Technical Designer"},{"label":{"en":"Studio","es":"Estudio"},"value":"Casual Brothers LTD"},{"label":{"en":"Year","es":"Año"},"value":"2026"},{"label":{"en":"Platform","es":"Plataforma"},"value":"Multiplatform"}],"intro":{"en":"I took over level design for the first two areas of The Grinch 2. I designed several levels from scratch and reworked existing ones to make it easier to find the way through them.\n\nWhen players ignored the signs, I used trees to frame the route ahead. I also shortened the return trips through familiar areas and optimised the levels for Nintendo Switch.","es":"Me encargué del diseño de niveles de las dos primeras zonas de The Grinch 2. Diseñé varios niveles desde cero y replanteé los recorridos de los que ya existían para que fuera más fácil orientarse.\n\nAl ver que los jugadores pasaban de largo ante las señales, utilicé los árboles para enmarcar el camino. También acorté los trayectos de vuelta por zonas ya conocidas y optimicé los niveles para Nintendo Switch."},"detail":null,"gallery":["projects/grinch-2/gallery-1.jpg","projects/grinch-2/gallery-2.jpg","projects/grinch-2/gallery-3.jpg"]},{"id":"marupoyo","contribution":{"en":"I designed the tutorial and opening levels, and built gameplay mechanics and tools.","es":"Diseñé el tutorial y los primeros niveles, y desarrollé mecánicas y herramientas."},"dir":"projects/marupoyo/","category":"professional","hidden":false,"title":{"en":"Marupoyo","es":"Marupoyo"},"tagline":{"en":"Level & Systems Design","es":"Diseño de niveles y sistemas"},"roleEs":"Diseñador y Lead Level Designer","tags":["Game Design","Level Design","Tutorial Design","Playtesting"],"thumbnail":"projects/marupoyo/thumb.jpg","hero":"projects/marupoyo/hero.jpg","heroType":"image","data":[{"label":{"en":"Role","es":"Rol"},"value":"Designer & Lead Level Designer"},{"label":{"en":"Developer","es":"Desarrollador"},"value":"Casual Brothers"},{"label":{"en":"Genre","es":"Género"},"value":"Tilt platformer"},{"label":{"en":"Year","es":"Año"},"value":"2026"},{"label":{"en":"Platform","es":"Plataforma"},"value":"Nintendo Switch, Nintendo Switch 2, Xbox One, Xbox Series X|S, PlayStation 5, PC"}],"intro":{"en":"Marupoyo is a little chick who was born so round that he can't walk, only roll. You don't control him directly. You tilt the world and use gravity and momentum to roll him through mazes full of obstacles.\n\nI led level design for the opening worlds. Playtests with children shaped how I introduced each control in the tutorial. I also implemented the bouncing mushrooms and the boxes that move as you tilt the world.","es":"Marupoyo es un pollito que nació tan redondo que no puede caminar, solo rodar. No lo controlas a él directamente: inclinas el mundo y usas la gravedad y la inercia para hacerlo rodar por laberintos llenos de obstáculos.\n\nDirigí el diseño de niveles de los primeros mundos. Las pruebas con niños me ayudaron a decidir cómo introducir cada control en el tutorial. También implementé las setas rebotadoras y las cajas que se desplazan al inclinar el escenario."},"detail":null,"gallery":["projects/marupoyo/gallery-1.jpg","projects/marupoyo/gallery-2.jpg","projects/marupoyo/gallery-3.jpg"]},{"id":"fall-flat-2","contribution":{"en":"I built test levels to prototype mechanics and evaluate the team’s design tools.","es":"Creé niveles de prueba para prototipar mecánicas y evaluar las herramientas de diseño."},"dir":"projects/fall-flat-2/","category":"professional","hidden":false,"title":{"en":"Human: Fall Flat 2","es":"Human: Fall Flat 2"},"tagline":{"en":"Technical & Level Design, QA","es":"Diseño técnico, de niveles y QA"},"tags":["Technical Design","Level Design","QA","Physics"],"thumbnail":"projects/fall-flat-2/thumb.jpg","hero":"https://www.youtube.com/watch?v=Iw118oOrKzQ","heroType":"youtube","data":[{"label":{"en":"Role","es":"Rol"},"value":"Technical & Level Designer, QA"},{"label":{"en":"Developer","es":"Desarrollador"},"value":"No Brakes Games"},{"label":{"en":"Publisher","es":"Editor"},"value":"Devolver Digital"},{"label":{"en":"Platform","es":"Plataforma"},"value":"PC, PS5, Xbox, Switch 2"},{"label":{"en":"Year","es":"Año"},"value":"2025"}],"intro":{"en":"In this project I worked as a middle point between design and programming. As a technical designer my main focus was to prototype and iterate mechanics and gameplay moments. I also worked on level implementation and testing what worked and what didn't.","es":"En este proyecto trabajé a medio camino entre diseño y programación. Como technical designer mi foco principal era prototipar e iterar mecánicas y gameplay moments. También trabajé en la implementación de niveles y en probar qué funcionaba y qué no."},"detail":{"text":{"en":"I wrote feature requests for the code team and built sample zones for the different tools, exploring their limits and how they could fit into the game.\n\nI was also part of the level design process, helping shape the levels early on alongside the designers.\n\nThe role also included QA responsibilities. In that department I took care of manual testing, finding and tracking bugs and keeping the builds stable.","es":"Escribía propuestas de nuevas funciones para el equipo de programación y montaba zonas de prueba para ver hasta dónde llegaba cada herramienta y cómo podíamos usarla en el juego.\n\nDesde las primeras fases, trabajé con los diseñadores para dar forma a los niveles.\n\nEl rol incluía además responsabilidades de QA. En ese departamento me encargaba del testeo manual, encontrando y registrando bugs y manteniendo las builds estables."},"image":"","imageAlt":"Human: Fall Flat 2"},"gallery":["projects/fall-flat-2/gallery-1.jpg","projects/fall-flat-2/gallery-2.jpg","projects/fall-flat-2/gallery-3.jpg"]},{"id":"bluey-videogame","contribution":{"en":"I led production on the remaster and designed new levels and mechanics for three content updates.","es":"Dirigí la producción de la remasterización y diseñé niveles y mecánicas para tres actualizaciones de contenido."},"dir":"projects/bluey-videogame/","category":"professional","hidden":false,"title":{"en":"Bluey: The Videogame","es":"Bluey: The Videogame"},"tagline":{"en":"Production and Design","es":"Producción y diseño"},"tags":["Production","Game Design"],"thumbnail":"projects/bluey-videogame/thumb.jpg","hero":"https://www.youtube.com/watch?v=7jmbNh6H9Pk","heroType":"youtube","data":[{"label":{"en":"Role","es":"Rol"},"value":"Production / Design"},{"label":{"en":"Studio","es":"Estudio"},"value":"Casual Brothers LTD"},{"label":{"en":"Year","es":"Año"},"value":"2024-2025"},{"label":{"en":"Platform","es":"Plataforma"},"value":"Multiplatform"}],"intro":{"en":"On Bluey my role involved design and production tasks. I took the lead on the remaster of the original game, where we focused on fixing bugs, stabilising the builds and making the game feel right.","es":"En Bluey mi rol implicaba diseño y tareas de producción. Dirigí la remasterización del juego original. Nos centramos en corregir errores, estabilizar las builds y pulir la respuesta del juego."},"detail":{"text":{"en":"In parallel I directed and designed a series of free updates. Beyond improving the game feel, they added new content: new costumes, characters, explorable areas and a quest system to extend the play experience.\n\nFor each update, the client and I decided what to include and what to prioritise.","es":"En paralelo dirigí y diseñé una serie de actualizaciones gratuitas. Más allá de mejorar el feel del juego, añadieron contenido nuevo: nuevos costumes, personajes, áreas explorables y un sistema de quests para alargar la experiencia de juego.\n\nPara cada actualización trabajé con el cliente decidiendo qué contenido debía incluir y cómo priorizarlo."},"image":"","imageAlt":"Bluey: The Videogame"},"gallery":["projects/bluey-videogame/gallery-1.jpg","projects/bluey-videogame/gallery-2.jpg","projects/bluey-videogame/gallery-3.jpg"]},{"id":"on-fire","contribution":{"en":"I built a level editor to test new layouts for this endless runner.","es":"Creé un editor de niveles para probar recorridos en este juego de carrera infinita."},"dir":"projects/on-fire/","category":"independent","hidden":false,"title":{"en":"On Fire!","es":"On Fire!"},"tagline":{"en":"Design & Programming","es":"Diseño y programación"},"tags":["Game Design","Programming"],"thumbnail":"projects/on-fire/gallery-1.png","hero":"https://www.youtube.com/watch?v=ge73QVRGVBY","heroType":"youtube","data":[{"label":{"en":"Role","es":"Rol"},"value":"Designer & Programmer"},{"label":{"en":"Year","es":"Año"},"value":"2018-2019"}],"intro":{"en":"On Fire! is an infinite runner I designed and programmed with a university colleague. I started by figuring out what the game should feel like to play, then built everything around that.","es":"On Fire! es un endless runner que diseñé y programé con un compañero de la universidad. Lo primero fue decidir qué quería que sintieras al jugar. A partir de ahí construí el resto."},"detail":{"text":{"en":"Once I had the design figured out, building levels by hand was a pain. So I made a simple editor to generate levels and try out ideas. It saved the levels as binary files and rebuilt them on the fly, which made testing changes much, much faster.","es":"Con el diseño claro, me faltaban herramientas. Hacer los niveles a mano era un suplicio. Creé un editor de niveles sencillo que me permitía probar ideas y generar niveles rápidamente. Los guardaba en archivos binarios y los reconstruía al vuelo. Así podía probar cambios mucho, mucho más rápido."},"image":"","imageAlt":"On Fire!"},"gallery":["projects/on-fire/gallery-1.png","projects/on-fire/gallery-2.png","projects/on-fire/gallery-3.png"]},{"id":"itch-gamejams","contribution":{"en":"","es":""},"dir":"projects/itch-gamejams/","category":"independent","hidden":false,"external":"https://klapa.itch.io/","title":{"en":"Game Jams & Student Projects","es":"Game Jams y proyectos académicos"},"tagline":{"en":"View on itch.io","es":"Ver en itch.io"},"tags":[],"thumbnail":"projects/itch-gamejams/thumb.png","hero":"projects/itch-gamejams/hero.jpg","heroType":"image","data":[],"intro":null,"detail":null,"gallery":["projects/itch-gamejams/gallery-1.jpg","projects/itch-gamejams/gallery-2.jpg","projects/itch-gamejams/gallery-3.jpg"]}],"images":{"grinch-2":{"cover":"media/grinch-2-cover.webp","frames":["media/grinch-2-frames-0.jpg","media/grinch-2-frames-1.jpg","media/grinch-2-frames-2.jpg"]},"marupoyo":{"cover":"media/marupoyo-cover.webp","frames":["media/marupoyo-frames-0.jpg","media/marupoyo-frames-1.jpg","media/marupoyo-frames-2.jpg"]},"fall-flat-2":{"cover":"media/fall-flat-2-cover.webp","frames":["media/fall-flat-2-frames-0.jpg","media/fall-flat-2-frames-1.jpg","media/fall-flat-2-frames-2.jpg"]},"bluey-videogame":{"cover":"media/bluey-videogame-cover.webp","frames":["media/bluey-videogame-frames-0.jpg","media/bluey-videogame-frames-1.jpg","media/bluey-videogame-frames-2.jpg"]},"on-fire":{"cover":"media/on-fire-cover.webp","frames":["media/on-fire-cover.png","media/on-fire-frames-1.png","media/on-fire-frames-2.png"]},"itch-gamejams":{"cover":"media/itch-gamejams-cover.png","frames":["media/itch-gamejams-cover.png"]}},"itch":{"down-the-abyss":{"pics":["https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjcucG5n/original/70PuSC.png","https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjUucG5n/original/q6GmZB.png","https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjgucG5n/original/hZKHli.png","https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjYucG5n/original/r8bIRb.png"],"imgs":["https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjcucG5n/347x500/MfLtRG.png","https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjUucG5n/347x500/4v3c0%2F.png","https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjgucG5n/347x500/cTfs2c.png","https://img.itch.zone/aW1hZ2UvODg3NTM2LzUwMDQ5MjYucG5n/347x500/qaX7YA.png"],"title":"Down the Abyss"},"art-restoration-viewer":{"pics":["https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTQucG5n/original/85Yw1b.png","https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTYucG5n/original/Gs9CoL.png","https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTcucG5n/original/wIhTqM.png","https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTgucG5n/original/Odx8dQ.png"],"imgs":["https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTQucG5n/347x500/HDtCcB.png","https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTYucG5n/347x500/D2XU9r.png","https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTcucG5n/347x500/ltl6QY.png","https://img.itch.zone/aW1hZ2UvNzY0NzI2LzQyNzgzMTgucG5n/347x500/TEljIq.png"],"title":"Art viewer"},"darkspace":{"pics":["https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI4NzYucG5n/original/cr6uKf.png","https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI4NzkucG5n/original/lbOkfD.png","https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI4ODEucG5n/original/NgFljg.png","https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI5MDUuanBn/original/DiyB6j.jpg"],"imgs":["https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI4NzYucG5n/347x500/HBDvqy.png","https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI4NzkucG5n/347x500/FBDclZ.png","https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI4ODEucG5n/347x500/k1VfJt.png","https://img.itch.zone/aW1hZ2UvNjY3MjAxLzM2MTI5MDUuanBn/347x500/K9nHxt.jpg"],"title":"Darkspace"},"oniria-lost-world":{"pics":["https://img.itch.zone/aW1hZ2UvOTAzODA3LzUxMDMxMzQucG5n/original/PcfNP2.png"],"imgs":["https://img.itch.zone/aW1hZ2UvOTAzODA3LzUxMDMxMzQucG5n/347x500/V9PMBa.png"],"title":"Oniria: Lost World"},"onfire":{"pics":["https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzIucG5n/original/HJtlpT.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzUucG5n/original/snuVkn.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4ODAucG5n/original/KiKcvm.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzYucG5n/original/m%2BPnD3.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzgucG5n/original/jhpoHN.png"],"imgs":["https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzIucG5n/347x500/oj%2FPgJ.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzUucG5n/347x500/7264dp.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4ODAucG5n/347x500/wadkAR.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzYucG5n/347x500/fTMPBg.png","https://img.itch.zone/aW1hZ2UvNTUxMjE4LzI4ODI4NzgucG5n/347x500/rAfUsn.png"],"title":"OnFire!"}},"video":"media/marupoyo-mushrooms.mp4","marupoyoExamples":{"short":true,"blocks":[{"type":"text","key":"tutorial-4-p0"},{"type":"text","key":"tutorial-4-p1"},{"type":"photos","items":[{"ref":"tutorial-4","width":1266,"height":824,"label":"tutorial-4-title","caption":"tutorial-4-caption","alt":"tutorial-4-alt"}]},{"type":"text","key":"linear-mover-p1"},{"type":"text","key":"linear-mover-p2"},{"type":"photos","items":[{"ref":"linear-mover","width":1106,"height":843,"label":"linear-mover-title","caption":"linear-mover-caption","alt":"linear-mover-alt"}]}],"fields":{"tutorial-4-p0":{"en":"One thing kept coming up in playtests. Kids would tilt the level as far as it would go and hold it there, or shake the controller hard. Marupoyo would pick up so much momentum that they could barely steer him around a corner.","es":"En los playtests se repetía una cosa. Los niños inclinaban el escenario a tope y lo dejaban así, o sacudían el mando con fuerza. Como resultado, Marupoyo cogía tanta inercia que apenas podían tomar una curva."},"tutorial-4-p1":{"en":"You can get away with that for the first three levels, but it makes the rest of the game impossible or overly frustrating to play. To fix this, on Level 4 I left the outside of the bends open. Take a corner too fast and you’ll roll straight off the edge. Ease up on the tilt and you can use the inside walls to guide you around.","es":"En los tres primeros niveles te puedes salir con la tuya, pero jugar así el resto del juego se vuelve imposible o demasiado frustrante. Para solucionarlo, en el nivel 4 dejé abierto el exterior de las curvas. Si entras demasiado rápido, sales rodando por el borde. Si aflojas un poco, puedes apoyarte en las paredes interiores para tomar la curva."},"tutorial-4-title":{"en":"Teaching tilt controls","es":"Enseñar los controles"},"tutorial-4-caption":{"en":"Level 4 · Slowing down before a turn","es":"Nivel 4 · Reducir la velocidad antes de girar"},"tutorial-4-alt":{"en":"A winding path with walls along the inside of the bends.","es":"Un camino con curvas y paredes en el interior."},"linear-mover-p1":{"en":"Early on, we tried scripting how each object moved. It was a mess. So I took a more systemic approach to level design and built small components that set up the physics instead.","es":"Al principio intentamos controlar por código cómo se movía cada objeto. Fue un desastre. Así que opté por un enfoque más sistémico a la hora de diseñar los niveles y creé pequeños componentes que configuraban las físicas."},"linear-mover-p2":{"en":"That opened up a lot of possibilities. I could combine behaviours and let the physics solver do its thing. Want a box to slide between two points? Give it a Linear Mover. Want Marupoyo to bounce off it? Add a Bouncer. Want both? Add both. Or none. Or lava.","es":"Eso me abrió un abanico de posibilidades. Podía combinar comportamientos y dejar que el solver de físicas hiciera lo suyo. ¿Quieres que una caja se deslice entre dos puntos? Le añades un Linear Mover. ¿Que Marupoyo rebote al tocarla? Un Bouncer. ¿Las dos cosas? Pues los dos. O ninguno. O lava."},"linear-mover-title":{"en":"A physics world","es":"Un mundo de físicas"},"linear-mover-caption":{"en":"Linear Mover · The two endpoints define how far the box can slide. Linear Mover sets up the Configurable Joint at runtime.","es":"Linear Mover · Los dos extremos delimitan el recorrido de la caja. Linear Mover configura el Configurable Joint en tiempo de ejecución."},"linear-mover-alt":{"en":"A box in the Unity Scene view with a line connecting the two ends of its track.","es":"Una caja en la vista de escena de Unity con una línea que une los dos extremos del carril."}},"photos":{"tutorial-4":"media/photos-tutorial-4.jpg","linear-mover":"media/photos-linear-mover.png"},"summary":{"point-2":{"en":"I also implemented the core physics systems and interactions.","es":"También implementé los sistemas principales de físicas y las interacciones."},"intro":{"en":"Marupoyo is a little chick who was born so round that he can't walk, only roll. You don't control him directly. You tilt the world and use gravity and momentum to roll him through mazes full of obstacles and dangers.","es":"Marupoyo es un pollito que nació tan redondo que no puede caminar, solo rodar. No lo controlas a él directamente: inclinas el mundo y usas la gravedad y la inercia para hacerlo rodar por laberintos llenos de obstáculos y peligros."}},"videoAlt":{"es":"Cajas deslizantes en el laberinto del desierto.","en":"Sliding boxes in the desert maze."}},"levelArticles":{"grinch-2":{"blocks":[{"type":"text","key":"level-1-1"},{"type":"text","key":"level-1-2"},{"type":"heading","key":"level-2-title"},{"type":"text","key":"level-2-1"},{"type":"text","key":"level-2-2"},{"type":"photos","items":[{"ref":"guide-1","width":1339,"height":814,"label":"guide-1-tag","caption":null,"alt":"guide-1-alt"}]},{"type":"text","key":"level-2-4"},{"type":"photos","items":[{"ref":"framing-1","width":1273,"height":790,"label":null,"caption":null,"alt":"framing-1-alt"},{"ref":"framing-2","width":1232,"height":823,"label":null,"caption":null,"alt":"framing-2-alt"}]},{"type":"heading","key":"level-3-title"},{"type":"text","key":"level-3-1"},{"type":"photos","items":[{"ref":"toys-1","width":1600,"height":988,"label":null,"caption":null,"alt":"toys-1-alt"}]},{"type":"text","key":"level-3-3"},{"type":"text","key":"level-3-4"},{"type":"photos","items":[{"ref":"toys-2","width":1406,"height":746,"label":null,"caption":null,"alt":"toys-2-alt"}]},{"type":"heading","key":"level-4-title"},{"type":"text","key":"level-4-1"},{"type":"photos","items":[{"ref":"hidden-1","width":1292,"height":775,"label":null,"caption":null,"alt":"hidden-1-alt"}]},{"type":"text","key":"level-4-3"},{"type":"text","key":"level-4-4"},{"type":"photos","items":[{"ref":"hidden-3","width":1394,"height":1108,"label":null,"caption":"hidden-3-caption","alt":"hidden-3-alt"},{"ref":"hidden-2","width":1458,"height":1166,"label":null,"caption":"hidden-2-caption","alt":"hidden-2-alt"}]}],"fields":{"level-1-1":{"label":"Párrafo","en":"When I joined the project, I took over level design for the first two big areas of the game. I designed several levels from scratch and made some of the existing ones quite a bit shorter.","es":"Cuando entré en el proyecto me hice cargo del diseño de niveles de las dos primeras zonas del juego. Diseñé varios niveles desde cero y acorté bastante algunos de los que ya existían."},"level-1-2":{"label":"Párrafo","en":"One thing I learnt working on Human: Fall Flat is that walking back and forth can be a pain. It’s even worse when you’re not sure where you’re supposed to be going.","es":"Si algo aprendí trabajando en Human: Fall Flat es que ir y volver por el mismo camino puede ser un suplicio. Y si encima no tienes claro adónde vas, peor."},"level-2-title":{"label":"Título del apartado","en":"What if players ignore the signs?","es":"¿Y si los jugadores pasan de los carteles?"},"level-2-1":{"label":"Párrafo","en":"We tried putting up signs at first, but as we soon found out, players love ignoring them.","es":"Al principio probamos a poner carteles, pero enseguida descubrimos que a los jugadores les encanta ignorarlos."},"level-2-2":{"label":"Párrafo","en":"So we started using the scenery instead. In Level 6, I placed the trees on either side of the path I wanted players to take.","es":"Así que recurrimos al propio escenario. En el nivel 6, por ejemplo, coloqué los árboles a ambos lados del camino que quería que siguiera el jugador."},"guide-1-tag":{"label":"Etiqueta 1","en":"Level 6, opening area","es":"Inicio del nivel 6"},"guide-1-alt":{"label":"Texto alternativo 1","en":"Two glowing trees frame the route through the cave.","es":"Dos árboles luminosos enmarcan el camino por la cueva."},"level-2-4":{"label":"Párrafo","en":"Sometimes it was a matter of what you couldn’t see. If there was already plenty going on in one area, we’d hide the next one until you were a little further along.","es":"Otras veces era cuestión de lo que no se veía. Si ya había bastante que hacer en una zona, ocultábamos la siguiente hasta que hubieras avanzado un poco más."},"framing-1-alt":{"label":"Texto alternativo 2","en":"The path through the cave seen from above.","es":"El recorrido por la cueva visto desde arriba."},"framing-2-alt":{"label":"Texto alternativo 3","en":"At ground level the rocks block the view of the next area.","es":"A ras de suelo, las rocas tapan la siguiente zona."},"level-3-title":{"label":"Título del apartado","en":"The ice skates","es":"Los patines de hielo"},"level-3-1":{"label":"Párrafo","en":"I quite like what happens with the ice skates. The very same stretch of ice that’s a pain to cross on foot suddenly feels great once you put them on.","es":"Me gusta mucho lo que pasa con los patines. El mismo tramo de hielo que es un suplicio cruzar a pie da gusto recorrerlo en cuanto te los pones."},"toys-1-alt":{"label":"Texto alternativo 4","en":"The Grinch on the frozen floor of the cave.","es":"El Grinch sobre el suelo helado de la cueva."},"level-3-3":{"label":"Párrafo","en":"Of course, you could always pick up the skates and carry on walking. This was the first toy you got in the game and there was a long stretch of ice ahead.","es":"Claro que siempre podías recoger los patines y seguir andando. Era el primer juguete que conseguías en el juego y todavía te quedaba un buen trecho de hielo por delante."},"level-3-4":{"label":"Párrafo","en":"That’s what the gap is there for. The only way across is to use the boost on the skates.","es":"De ahí el hueco que se ve en la imagen. La única forma de llegar al otro lado es usar el impulso de los patines."},"toys-2-alt":{"label":"Texto alternativo 5","en":"The jump across the gap requires the skate boost.","es":"El salto requiere el impulso de los patines."},"level-4-title":{"label":"Título del apartado","en":"Hidden areas","es":"Zonas ocultas"},"level-4-1":{"label":"Párrafo","en":"In the larger areas I hid a few rewards for people who like to go exploring. The tricky bit was deciding how much of a secret to give away.","es":"En las zonas más grandes escondí algunas recompensas para quien se animara a explorar. Lo difícil era decidir cuánto enseñar."},"hidden-1-alt":{"label":"Texto alternativo 6","en":"A frozen pond at the foot of the mountain.","es":"Un estanque helado al pie de la montaña."},"level-4-3":{"label":"Párrafo","en":"Here, for example, I wanted you to see the coins behind the rocks. I left gaps between the stalactites so you could just make them out.","es":"Aquí, por ejemplo, me interesaba que se vieran las monedas que hay detrás de las rocas. Dejé huecos entre las estalactitas para que se pudieran entrever."},"level-4-4":{"label":"Párrafo","en":"My hope was that, while looking for a way in, you’d spot the coins all the way up on the mountain and start looking for a way up there too. That’s where the lever was.","es":"La idea era que, buscando por dónde entrar, te fijaras en las monedas que hay en lo alto de la montaña y te diera por buscar cómo subir. Ahí estaba la palanca."},"hidden-3-caption":{"label":"Pie de foto 7","en":"The view through the rocks.","es":"Lo que se ve entre las rocas."},"hidden-3-alt":{"label":"Texto alternativo 7","en":"The view through the rocks.","es":"Lo que se ve entre las rocas."},"hidden-2-caption":{"label":"Pie de foto 8","en":"The lever is up on the ledge.","es":"La palanca está arriba, en la cornisa."},"hidden-2-alt":{"label":"Texto alternativo 8","en":"The lever is up on the ledge.","es":"La palanca está arriba, en la cornisa."}},"photos":{"guide-1":"media/grinch-2-guide-1.jpg","framing-1":"media/grinch-2-framing-1.jpg","framing-2":"media/grinch-2-framing-2.jpg","toys-1":"media/grinch-2-toys-1.jpg","toys-2":"media/grinch-2-toys-2.jpg","hidden-1":"media/grinch-2-hidden-1.jpg","hidden-3":"media/grinch-2-hidden-3.jpg","hidden-2":"media/grinch-2-hidden-2.jpg"}}},"projectHeaders":{"grinch-2":{"title":{"es":"The Grinch 2: Saving Christmas","en":"The Grinch 2: Saving Christmas"},"data-2":{"es":"Casual Brothers LTD","en":"Casual Brothers LTD"},"data-3":{"es":"2026","en":"2026"},"data-4":{"es":"Multiplataforma","en":"Multiplatform"},"role":{"es":"Diseño técnico y de niveles","en":"Level & Technical Designer"},"design-label":{"es":"Diseño de niveles y exploración","en":"Level design and exploration"},"design":{"es":"Creación de niveles y rediseño de recorridos en las dos primeras zonas, con recompensas ocultas en áreas secretas.","en":"Designed new levels and reworked routes in the first two areas, hiding rewards in secret locations."},"mechanics-label":{"es":"Mecánicas de juguetes","en":"Toy mechanics"},"mechanics":{"es":"Diseño, implementación y prototipado de las mecánicas de los juguetes","en":"Designed, implemented and prototyped toy mechanics"},"performance-label":{"es":"Rendimiento","en":"Performance"},"performance":{"es":"Preparación de los niveles para Nintendo Switch","en":"Prepared levels for Nintendo Switch"},"tags":{"es":"Diseño de niveles, Diseño técnico","en":"Level Design, Technical Design"},"tools":{"es":"","en":""}}},"projectVideos":{"down-the-abyss":[{"poster":"media/down-the-abyss-0-poster.webp","data":"media/down-the-abyss.mp4"}],"darkspace":[{"poster":"media/darkspace-0-poster.webp","data":"media/darkspace.mp4"}],"on-fire":[{"poster":"media/on-fire-0-poster.webp","data":"media/on-fire.mp4"}],"art-restoration-viewer":[{"poster":"media/art-restoration-viewer-0-poster.webp","data":"media/art-viewer.mp4"}],"fall-flat-2":[{"poster":"media/fall-flat-2-0-poster.jpg","data":"media/fall-flat-2.mp4"}],"oniria-lost-world":[{"poster":"media/oniria-lost-world-0-poster.jpg","data":"media/oniria.mp4"}]},"projectPreviews":{"on-fire":{"poster":"media/on-fire-poster.jpg","data":"media/on-fire-preview.mp4"}},"studyMedia":{"down-the-abyss":{"preview":{"poster":"media/down-the-abyss-preview-poster.jpg","data":"media/down-the-abyss-preview.mp4"},"frames":["media/down-the-abyss-frames-0.jpg","media/down-the-abyss-frames-1.jpg","media/down-the-abyss-frames-2.jpg"]},"darkspace":{"preview":{"poster":"media/darkspace-preview-poster.jpg","data":"media/darkspace-preview.mp4"},"frames":["media/darkspace-frames-0.jpg","media/darkspace-frames-1.jpg","media/darkspace-frames-2.jpg"]},"art-restoration-viewer":{"preview":{"poster":"media/art-restoration-viewer-preview-poster.jpg","data":"media/art-viewer-preview.mp4"},"frames":["media/art-restoration-viewer-frames-0.jpg","media/art-restoration-viewer-frames-1.jpg","media/art-restoration-viewer-frames-2.jpg"]},"oniria-lost-world":{"preview":{"poster":"media/oniria-lost-world-preview-poster.jpg","data":"media/oniria-preview.mp4"},"frames":["media/oniria-lost-world-frames-0.jpg","media/oniria-lost-world-frames-1.jpg","media/oniria-lost-world-frames-2.jpg"]}},"pdf":"media/resume.pdf","mechanics":[{"poster":"media/marupoyo-mushrooms-poster.jpg","data":null},{"poster":"media/marupoyo-boxes-poster.jpg","data":"media/marupoyo-boxes.mp4"},{"poster":"media/marupoyo-platform-poster.jpg","data":"media/marupoyo-platform.mp4"}],"home":{"grinch-2":{"frames":["media/grinch-2-card-0.webp","media/grinch-2-card-1.webp","media/grinch-2-card-2.webp"],"icon":"media/grinch-2-cover.webp"},"marupoyo":{"frames":[],"icon":"media/marupoyo-cover.webp","movie":{"data":"media/marupoyo-mushrooms.mp4","poster":"media/marupoyo-card.webp"}},"fall-flat-2":{"frames":[],"icon":"media/fall-flat-2-cover.webp","movie":{"poster":"media/fall-flat-2-0-poster.jpg","data":"media/fall-flat-2.mp4"}},"bluey-videogame":{"frames":["media/bluey-videogame-card-0.webp","media/bluey-videogame-card-1.webp","media/bluey-videogame-card-2.webp"],"icon":"media/bluey-videogame-cover.webp"},"on-fire":{"frames":[],"icon":null,"movie":{"poster":"media/on-fire-poster.jpg","data":"media/on-fire-preview.mp4"}},"down-the-abyss":{"frames":[],"movie":{"poster":"media/down-the-abyss-preview-poster.jpg","data":"media/down-the-abyss-preview.mp4"}},"darkspace":{"frames":[],"movie":{"poster":"media/darkspace-preview-poster.jpg","data":"media/darkspace-preview.mp4"}},"art-restoration-viewer":{"frames":[],"movie":{"poster":"media/art-restoration-viewer-preview-poster.jpg","data":"media/art-viewer-preview.mp4"}},"oniria-lost-world":{"frames":[],"movie":{"poster":"media/oniria-lost-world-preview-poster.jpg","data":"media/oniria-preview.mp4"}}},"thumbs":{"media/grinch-2-frames-0.jpg":"media/grinch-2-thumb-0.webp","media/grinch-2-frames-1.jpg":"media/grinch-2-thumb-1.webp","media/grinch-2-frames-2.jpg":"media/grinch-2-thumb-2.webp","media/marupoyo-frames-0.jpg":"media/marupoyo-thumb-0.webp","media/marupoyo-frames-1.jpg":"media/marupoyo-thumb-1.webp","media/marupoyo-frames-2.jpg":"media/marupoyo-thumb-2.webp","media/fall-flat-2-frames-0.jpg":"media/fall-flat-2-thumb-0.webp","media/fall-flat-2-frames-1.jpg":"media/fall-flat-2-thumb-1.webp","media/fall-flat-2-frames-2.jpg":"media/fall-flat-2-thumb-2.webp","media/bluey-videogame-frames-0.jpg":"media/bluey-videogame-thumb-0.webp","media/bluey-videogame-frames-1.jpg":"media/bluey-videogame-thumb-1.webp","media/bluey-videogame-frames-2.jpg":"media/bluey-videogame-thumb-2.webp","media/on-fire-cover.png":"media/on-fire-thumb-0.webp","media/on-fire-frames-1.png":"media/on-fire-thumb-1.webp","media/on-fire-frames-2.png":"media/on-fire-thumb-2.webp","media/down-the-abyss-frames-0.jpg":"media/down-the-abyss-thumb-0.webp","media/down-the-abyss-frames-1.jpg":"media/down-the-abyss-thumb-1.webp","media/down-the-abyss-frames-2.jpg":"media/down-the-abyss-thumb-2.webp","media/darkspace-frames-0.jpg":"media/darkspace-thumb-0.webp","media/darkspace-frames-1.jpg":"media/darkspace-thumb-1.webp","media/darkspace-frames-2.jpg":"media/darkspace-thumb-2.webp","media/art-restoration-viewer-frames-0.jpg":"media/art-restoration-viewer-thumb-0.webp","media/art-restoration-viewer-frames-1.jpg":"media/art-restoration-viewer-thumb-1.webp","media/art-restoration-viewer-frames-2.jpg":"media/art-restoration-viewer-thumb-2.webp","media/oniria-lost-world-frames-0.jpg":"media/oniria-lost-world-thumb-0.webp","media/oniria-lost-world-frames-1.jpg":"media/oniria-lost-world-thumb-1.webp","media/oniria-lost-world-frames-2.jpg":"media/oniria-lost-world-thumb-2.webp"}};
+const $=id=>document.getElementById(id);
+const remote='https://aimadak.com/';
+let es=location.search==='?lang=es',playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,groups=[],active=null;
+const t=v=>v[es?'es':'en'];
+const lab=[
+ ['oniria-lost-world','Global Game Jam · Gameplay & programming','Global Game Jam · Gameplay y programación'],
+ ['darkspace','Non-Euclidean maze · Unreal Engine','Laberinto no euclidiano · Unreal Engine'],
+ ['down-the-abyss','Boomerang puzzles · Prototype','Puzles con bumerán · Prototipo'],
+ ['art-restoration-viewer','Art conservation · 3D viewer','Conservación de obras de arte · Visor 3D']
+];
+const studies=lab.filter(([id])=>studyMedia?.[id]).map(([id,en,es])=>({
+ id,category:'lab',title:{en:itch[id].title,es:itch[id].title},tagline:{en,es},hero:'https://klapa.itch.io/'+id
+}));
+const itchCases={"oniria-lost-world":{"meta":{"es":"Global Game Jam · Windows · HTML5","en":"Global Game Jam · Windows · HTML5"},"role":{"es":"Gameplay y programación","en":"Gameplay & programming"},"tags":{"es":"Plataformas 2D, Splines, Unity","en":"2D platformer, Splines, Unity"},"area":{"es":"¿Adónde lleva esa pared?","en":"Where does that wall go?"},"body":{"es":"Estás en una pesadilla de tu hermano pequeño, buscando sus objetos favoritos. Sigues la curva del suelo y, sin darte cuenta, estás subiendo por una pared. Ahora te pica la curiosidad por ver adónde lleva.","en":"You’re in your little brother’s nightmare, looking for his favourite things. You follow a curve in the floor and before you know it, you’re walking up a wall. Now you want to see where it leads."},"area2":{"es":"¿Dónde está abajo?","en":"Which way is down?"},"body2":{"es":"Me encargué de la programación y el gameplay durante la jam. Usé splines para calcular la normal de la superficie bajo los pies del personaje y orienté la gravedad del mundo en sentido contrario. Así, al seguir una curva, también cambiaba lo que el juego entendía por «abajo».","en":"I handled gameplay and programming during the jam. I used splines to get the surface normal at the character’s feet, then set the world’s gravity to pull in the opposite direction. As the surface curved, “down” changed with it."}},"darkspace":{"meta":{"es":"Prototipo · Windows","en":"Prototype · Windows"},"role":{"es":"Diseño y programación","en":"Design & programming"},"tags":{"es":"Geometría no euclídea, Portales, Unreal Engine","en":"Non-Euclidean geometry, Portals, Unreal Engine"},"area":{"es":"El primer «puzle»","en":"The first “puzzle”"},"body":{"es":"Un marco de puerta. Nada delante, nada detrás. Le das una vuelta completa y, al volver a mirar por el hueco, la mesa del otro lado ya no es la misma.","en":"A doorframe. Nothing in front of it, nothing behind it. You walk all the way around it, look through it again and… that’s a different table."},"area2":{"es":"¿Y ahora de qué te fías?","en":"So what can you trust?"},"body2":{"es":"Quería que empezaras a dudar de cosas que dabas por hechas. Hasta de lo que podías hacer y lo que no. Para simular esos espacios no euclídeos, desarrollé un sistema de portales que te teletransporta y ajusta la rotación de la cámara al cruzar.","en":"I wanted you to start second-guessing things you took for granted, right down to what you could and couldn’t do. To fake those non-Euclidean spaces, I built a portal system that teleports you and adjusts the camera’s rotation as you cross."}},"down-the-abyss":{"meta":{"es":"Prototipo · Windows","en":"Prototype · Windows"},"role":{"es":"Diseño y programación","en":"Design & programming"},"tags":{"es":"Puzles, Plataformas 2D, Pixel art","en":"Puzzles, 2D platformer, Pixel art"},"area":{"es":"Esto iba a ser un RPG de acción","en":"This was supposed to be an action RPG"},"body":{"es":"Tenía tres semanas para hacer un juego. Hasta había escrito un GDD. El juego se iba a llamar One More Time (sí, estaba inspirado).\n\nLa idea era que la barra de vida fuera también el temporizador. Si matabas a un enemigo, ganabas tiempo. Si te daba él, lo perdías.\n\nYa podías moverte y saltar. Hasta tenía un enemigo que te detectaba. Me puse con el combate y resulta que el pack de sprites no traía una animación de ataque. Bueno, podía hacer una en Aseprite…\n\nUn momento. ¿Eso es un bumerán?","en":"I had three weeks to make a game. I’d even written a GDD for it. It was called One More Time (yep, I was inspired).\n\nYour health bar doubled as a timer. Kill an enemy and you’d buy yourself a few more seconds. Get hit and you’d lose some.\n\nI had movement, jumping and an enemy that could spot you. Then I realised the sprite pack had no attack animation. I could always make one in Aseprite…\n\nHang on. Is that a boomerang?"},"area2":{"es":"Para el prototipo me valía","en":"Good enough for a prototype"},"body2":{"es":"Si lo pillabas a la vuelta, podías volver a lanzarlo al instante. Pensé en pasar del cuerpo a cuerpo al combate a distancia. Pero lanzárselo a los enemigos no tenía mucha gracia.\n\n¿Y si ponía un botón en el techo? ¿O detrás de una pared? Ahí sí que me divertía con el bumerán.\n\nAl montar los mapas me di cuenta de que todo estaba ahí para el jugador. El mundo se me hacía vacío. Añadí unos cuantos personajes con los que interactuar y, de repente, parecía que allí vivía alguien.\n\nY así, por no hacer una animación de ataque, acabé haciendo un juego de puzles.","en":"Catch it on the way back and you could throw it again immediately. Ranged combat it is, then. Except hitting enemies with it wasn’t much fun.\n\nWhat if I put a button on the ceiling? Or tucked one behind a wall? Now I was having fun with the boomerang.\n\nAs I built the maps, I realised everything was there for the player. The world felt empty. I added a few characters you could interact with and suddenly it felt like someone lived there.\n\nAnd that’s how I ended up making a puzzle game instead of an attack animation."}},"art-restoration-viewer":{"meta":{"es":"Universidad de La Laguna · Windows","en":"University of La Laguna · Windows"},"role":{"es":"Fotogrametría y desarrollo del visor","en":"Photogrammetry & viewer development"},"tags":{"es":"Conservación de obras de arte, Visor 3D, Iluminación en tiempo real","en":"Art conservation, 3D viewer, Real-time lighting"},"area":{"es":"La escultura, capa a capa","en":"Layer by layer"},"body":{"es":"Para mi TFG de Conservación y Restauración quise estudiar el estado de una escultura en 3D. Primero hice la fotogrametría de la pieza. Después desarrollé un visor que permite separar sus distintas capas. Fui anotando los detalles que encontré y vinculé cada nota al punto exacto del modelo.","en":"For my final project in Conservation and Restoration, I wanted to examine the condition of a sculpture in 3D. I used photogrammetry to create the model, then built a viewer that lets you separate the sculpture’s layers. I pinned my notes to the model so you can see exactly which detail each one refers to."},"area2":{"es":"Luz rasante","en":"Raking light"},"body2":{"es":"A veces, para ver mejor un daño, basta con mover la luz. En restauración usamos mucho la luz rasante. Al iluminar la superficie casi en paralelo, hasta los pequeños desniveles proyectan sombras. Añadí al visor una luz que puedes ajustar en tiempo real para conseguir el mismo efecto.","en":"Sometimes it’s easier to spot damage just by moving the light. In conservation, we use a technique called raking light. Shine a light across the surface at a low angle and even tiny changes in depth cast shadows. I added a light you can adjust in real time to get the same effect in the viewer."}},"on-fire":{"meta":{"es":"2018-2019","en":"2018-2019"},"role":{"es":"Diseño y programación","en":"Designer & Programmer"},"tags":{"es":"Diseño del juego, Programación","en":"Game Design, Programming"},"area":{"es":"A por el gato","en":"Rescuing the cat"},"body":{"es":"Timmy es bombero y tiene que llegar arriba para rescatar a un gato. Por el camino esquivas obstáculos y recoges monedas para desbloquear trajes y mejoras.","en":"Timmy’s a firefighter with a cat to rescue at the top. On the way up, you dodge obstacles and collect coins to unlock outfits and upgrades."},"area2":{"es":"De móvil a PC","en":"From mobile to PC"},"body2":{"es":"El juego salió en Google Play en 2019. La versión de itch.io es una adaptación para PC.","en":"The game came out on Google Play in 2019. The version on itch.io is a PC adaptation."}}};
+const playOnItch=()=>es?'▶  Jugar en itch.io':'▶  Play on itch.io';
+function el(tag,css='',text=''){const e=document.createElement(tag);e.className=css;e.textContent=text;return e}
+function inkArrow(direction,ring=true){
+ const mark=el('span','ink-arrow '+(direction==='left'?'left':'right'));
+ mark.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"><path d="M29.5 7.1C26.8 5.9 21.3 6.5 16.9 6.8S7.5 7.9 2.7 9.5M8.2 3.2Q4.7 5.7 2.7 9.5Q5.3 11.6 9.3 12.7"/></svg>';
+ if(!ring)return mark;
+ const wrap=el('span',direction==='external'?'go external':'go');
+ wrap.innerHTML='<svg class="ink-ring" aria-hidden="true" viewBox="0 0 42 42" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M15.2 4.1C7.2 7.1 2.4 13.7 2.5 22.3C2.4 28 6.7 33.6 11.6 36.1C15.5 38.3 20.5 38.1 25 37.9C32.4 37.6 39.8 33.5 39.5 25C39.4 19.1 36.8 14.6 33.3 11C30 7.8 25.5 6.1 21.3 5.7"/></svg>';
+ wrap.append(mark);return wrap
+}
+// A play promise can resolve before the first frame reaches the compositor.
+// Keep the independent still underneath, including after a page restoration.
+function showStill(v){
+ v.classList.remove('started');
+ if(v.nextFrame!=null){v.cancelVideoFrameCallback(v.nextFrame);v.nextFrame=null}
+}
+function suspendClip(v){
+ showStill(v);
+ v.still=0;v.lastCheck=null;
+ if(!v.paused)v.pause()
+}
+function confirmFrame(v){
+ if(v.paused||v.nextFrame!=null||v.classList.contains('started'))return;
+ const show=()=>{
+  v.nextFrame=null;
+  if(v.isConnected&&!document.hidden&&!v.paused&&!v.seeking&&v.readyState>=2)v.classList.add('started')
+ };
+ if(v.requestVideoFrameCallback)v.nextFrame=v.requestVideoFrameCallback(show);
+ else if(v.currentTime!==v.resumePoint)show()
+}
+function prepareClip(v){
+ if(v.hasAttribute('poster'))return;
+ v.poster=v.dataset.still;
+ if(!v.closest('.media'))v.parentElement.style.background='center / contain no-repeat url("'+v.poster+'")';
+ v.onplaying=()=>confirmFrame(v);
+ v.ontimeupdate=()=>confirmFrame(v);
+ v.onpause=()=>{if(v.paused&&playing)showStill(v)};
+ v.onwaiting=v.onemptied=v.onabort=v.onerror=()=>showStill(v);
+ v.onstalled=()=>{if(v.readyState<3)showStill(v)}
+}
+function playClip(v,visible,check=false){
+ if(!visible){suspendClip(v);return}
+ prepareClip(v);
+ if(!playing){if(!v.paused)v.pause();return}
+ if(!v.hasAttribute('src')){v.preload='auto';v.src=v.dataset.clip}
+ if(v.error)return;
+ if(check&&v.readyState>=2&&!v.paused){
+  v.still=v.currentTime===v.lastCheck?(v.still||0)+1:0;v.lastCheck=v.currentTime;
+  if(v.still>=2)showStill(v);
+  if(v.still>=5&&v.readyState>=3){
+   v.still=0;v.load()
+  }
+ }
+ if(v.seeking)return;
+ if(v.ended||(v.still&&v.duration-v.currentTime<.15)){v.currentTime=0;v.still=0}
+ if(v.paused){
+  if(v.blocked&&check)return;
+  v.blocked=false;v.resumePoint=v.currentTime;
+  v.play().catch(err=>{if(v.paused){showStill(v);v.blocked=err.name==='NotAllowedError'}})
+ }else if(v.readyState>=2)confirmFrame(v)
+}
+function watchClips(selector,refresh){
+ const clips=()=>document.querySelectorAll(selector);
+ const suspend=()=>{for(const v of clips())suspendClip(v)};
+ const restore=()=>{
+  for(const v of clips()){
+   v.blocked=false;
+   if(!v.paused){showStill(v);v.resumePoint=v.currentTime;confirmFrame(v)}
+  }
+  refresh()
+ };
+ window.addEventListener('pagehide',suspend);
+ document.addEventListener('freeze',suspend);
+ window.addEventListener('pageshow',restore);
+ window.addEventListener('focus',restore);
+ document.addEventListener('resume',restore);
+ window.addEventListener('blur',()=>{for(const v of clips())showStill(v)});
+ setInterval(()=>{if(playing&&!document.hidden)refresh(true)},350)
+}
+
+/* Avoid speculative loads for hidden route content. Mark up lightweight posters
+   before connecting the media. Clips only receive a URL while visible. */
+let readyToLoad=false;
+function inView(node){
+ if(!node.isConnected||document.hidden)return false;
+ const r=node.getBoundingClientRect();
+ return r.height>0&&r.width>0&&r.bottom>0&&r.top<innerHeight
+}
+function pic(url,style,defer=false){
+ const image=el('img',style);
+ image.alt='';image.decoding='async';image.referrerPolicy='no-referrer';
+ if(defer)image.dataset.pending=url;else image.src=url;
+ return image
+}
+function updateMedia(check=false){
+ if(!readyToLoad||document.hidden||document.querySelector('.grinch-movie[open]')){
+  for(const v of document.querySelectorAll('video[data-clip]'))suspendClip(v);
+  return
+ }
+ if(!active){
+  for(const tile of document.querySelectorAll('.card.waiting')){
+   const media=tile.querySelector('.media');
+   if(!inView(media))continue;
+   tile.classList.remove('waiting');
+   for(const image of tile.querySelectorAll('img[data-pending]')){
+    if(image.classList.contains('frame')&&!image.classList.contains('on'))image.fetchPriority='low';
+    image.src=image.dataset.pending;delete image.dataset.pending
+   }
+  }
+ }
+ for(const v of document.querySelectorAll('video[data-clip]'))playClip(v,inView(v.closest('.media')||v),check===true)
+}
+function moviePlayer(data,poster,style){
+ const v=el('video',style);v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;
+ v.preload='none';v.dataset.clip=data;v.dataset.still=poster;
+ v.onended=()=>updateMedia(true);
+ return v
+}
+window.addEventListener('resize',updateMedia,{passive:true});
+watchClips('video[data-clip]',updateMedia);
+
+function card(where,href,title,role,copy,frames,icon,movie){
+ const a=el('a','card waiting');a.href=href;if(!href.startsWith('#')){a.target='_blank';a.rel='noopener'}
+ const media=el('div','media');media.dataset.title=title;
+ if(where==='side'&&!movie){for(const f of frames)media.append(pic(f,''))}
+ else if(movie){
+  media.append(pic(movie.poster,'frame on cover-still',true),moviePlayer(movie.data,movie.poster,'frame on'))
+ }else{
+  const pictures=frames.map((f,i)=>pic(f,'frame'+(i?'':' on'),true));media.append(...pictures)
+  if(frames.length>1){
+   const ticks=el('div','ticks');const dots=frames.map((_,i)=>el('i',i?'':'on'));ticks.append(...dots);media.append(ticks)
+   let i=0;const next=()=>{const j=pictures.findIndex((_,k)=>k>i&&pictures[k].naturalWidth>0);const idx=j<0?pictures.findIndex(p=>p.naturalWidth>0):j;if(idx<0)return;for(const list of [pictures,dots]){list[i].classList.remove('on');list[idx].classList.add('on')}i=idx}
+   groups.push({a,next});a.addEventListener('pointerenter',ev=>{if(playing&&ev.pointerType==='mouse')next()})
+  }
+ }
+ if(!href.startsWith('#')&&href.endsWith('/oniria-lost-world'))media.append(el('span','playtag',playOnItch()));
+ const meta=el('div','meta'),line=el('div','titleline'),info=el('div','info');
+ if(icon)line.append(pic(icon,'icon',true));info.append(el('h3','',title),el('div','role',role));line.append(info,inkArrow(href.startsWith('#')?'right':'external'));meta.append(line);if(copy)meta.append(el('p','',copy));a.append(media,meta);$(where).append(a)
+}
+function sync(){
+ $('pause').textContent=playing?(es?'Ⅱ  Pausar':'Ⅱ  Pause'):(es?'▶  Reproducir':'▶  Play');
+ updateMedia()
+}
+function current(){
+ if(active){highlightMenu(groupOf(active));return}
+ const page=document.scrollingElement;
+ const tops=['games','lab','other'].map(id=>[id,$(id).getBoundingClientRect().top]);
+ highlightMenu(sectionAt(tops,innerHeight,page.scrollHeight-page.clientHeight,page.scrollTop,location.hash))
+}
+function sectionAt(tops,height,maxScroll,scroll,hash){
+ // Several anchors can share the last reachable scroll position.
+ if(maxScroll-scroll<=2){
+  const requested=tops.find(([id,top])=>hash==='#'+id&&top>=0);
+  if(requested)return requested[0];
+  return maxScroll<=2?'games':'other'
+ }
+ return tops.findLast(([,top])=>top<=height*.38)?.[0]||'games'
+}
+function render(){
+ document.documentElement.lang=es?'es':'en';$('language').textContent=es?'EN':'ES';$('job').textContent=t(c.site.tagline);
+ const exp=es?'Exploraciones':'Explorations';
+ for(const id of ['menu','bio','cards','studies','side'])$(id).replaceChildren();groups=[];
+ for(const [href,title] of [['#games',t(c.nav.projects)],['#lab',exp],['#other',t(c.categories.independent)],[pdf?'#about':remote+'about.html',t(c.nav.about)],[pdf?'#resume':remote+'resume.html',t(c.nav.resume)],[pdf?'#contact':remote+'about.html#contact-title',t(c.actions.contact)]]){
+ const section=['#games','#lab','#other'].includes(href);
+ const a=el('a',section?'':'page-link',title);a.href=href;if(!href.startsWith('#')){a.target='_blank';a.rel='noopener'}$('menu').append(a)}
+ for(const p of t(c.home.intro))$('bio').append(el('p','',p));
+ $('loc').textContent=es?'Las Palmas de Gran Canaria, España · Disponibilidad para traslado · Unity / Unreal Engine':'Las Palmas de Gran Canaria, Spain · Open to relocation · Unity / Unreal Engine';
+ $('games-title').textContent=t(c.home.title);$('lab-title').textContent=exp;$('more-title').textContent=t(c.categories.independent);$('itch').textContent=t(projects.at(-1).title);$('foot').textContent=t(c.footer.text)
+ for(const p of projects.filter(p=>!p.external)){
+  const m=home[p.id],movie=m.movie;
+  card(p.category==='professional'?'cards':'side',mechanics?gameURL(p):remote+'project.html?id='+p.id,t(p.title),t(p.tagline),t(p.contribution),m.frames,m.icon,movie)
+ }
+ for(const [slug,en,sp] of lab){
+  const item=itch[slug],study=studies.find(p=>p.id===slug);
+  card('studies',study?gameURL(study):'https://klapa.itch.io/'+slug,item.title,es?sp:en,'',home[slug].frames,null,home[slug].movie)
+ }
+ sync();current()
+}
+$('pause').onclick=()=>{playing=!playing;sync()};$('language').onclick=()=>{es=!es;render()};
+let turn=0;setInterval(()=>{if(active||!playing||document.hidden)return;const visible=groups.filter(g=>{const b=g.a.getBoundingClientRect();return b.top<innerHeight-30&&b.bottom>50&&!g.a.matches(':hover,:focus')});if(visible.length)visible[turn++%visible.length].next()},1800);
+function renderLevelStory(article,read,make,editable=false,language=document.documentElement.lang){
+ const wrap=make('div','level-story'),intro=make('div','story-intro')
+ const tr=(es,en)=>language==='es'?es:en
+ const photos=article.blocks.flatMap(block=>block.items||[])
+ function copy(tag,style,id){
+  const value=read(id),element=make(tag,style,value)
+  if(editable)element.dataset.text=id
+  element.hidden=!value
+  return element
+ }
+ function control(style,label,text,action){
+  const button=make('button',style,text)
+  button.type='button';button.setAttribute('aria-label',label);button.onclick=action
+  return button
+ }
+ function enlarge(index){
+  const dialog=make('dialog','story-lightbox'),image=make('img','story-full')
+  const description=make('p','story-description')
+  dialog.setAttribute('aria-label',tr('Capturas del nivel','Level screenshots'))
+  description.setAttribute('aria-live','polite')
+  function show(step){
+   index=(index+step+photos.length)%photos.length
+   const item=photos[index]
+   const prior=dialog.querySelector('video')
+   if(prior){prior.pause();prior.remove()}
+   image.hidden=!!item.clip
+   if(item.clip){
+    const movie=make('video','story-full')
+    movie.src=item.clip;movie.poster=article.photos[item.ref]
+    movie.loop=true;movie.controls=true;movie.playsInline=true;movie.muted=true
+    movie.setAttribute('aria-label',read(item.alt))
+    image.after(movie)
+    if(playing)movie.play().catch(()=>{})
+   }else{image.src=article.photos[item.ref];image.alt=read(item.alt)}
+   description.textContent=(index+1)+' / '+photos.length+'   '+read(item.caption||item.alt)
+  }
+  const close=control('story-close',tr('Cerrar','Close'),'×',()=>dialog.close())
+  const bar=make('div','story-actions')
+  bar.append(control('',tr('Anterior','Previous'),'←',()=>show(-1)),description,control('',tr('Siguiente','Next'),'→',()=>show(1)))
+  dialog.append(close,image,bar)
+  const movieGroup=photos.some(p=>p.clip)
+  if(movieGroup){
+   dialog.classList.add('grinch-movie')
+   dialog.setAttribute('aria-label',tr('Vídeos del nivel','Level videos'))
+  }
+  dialog.onclose=()=>{dialog.querySelector('video')?.pause();dialog.remove();if(movieGroup)sync()}
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+  dialog.onkeydown=e=>{
+   e.stopPropagation()
+   if(e.target.tagName!=='VIDEO'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();show(e.key==='ArrowRight'?1:-1)}
+  }
+  wrap.append(dialog);dialog.showModal();if(movieGroup)sync();show(0)
+ }
+ function example(items,paragraphs){
+  const entry=make('div','story-example'+(items.length>1?' story-pair':''))
+  const slides=items.map(item=>{
+   const index=photos.indexOf(item)
+   const figure=make('figure','story-figure'),img=make('img','story-shot')
+   const zoom=control('story-zoom',tr('Ampliar captura ','Enlarge screenshot ')+(index+1),'',()=>enlarge(index))
+   img.dataset.photo=item.ref;img.alt=read(item.alt);img.width=item.width;img.height=item.height
+   img.loading='lazy';img.decoding='async';if(!item.clip&&item.ref!=='linear-mover')img.src=article.photos[item.ref]
+   if(item.clip){
+    const movie=moviePlayer(item.clip,article.photos[item.ref],'story-shot')
+    movie.width=item.width;movie.height=item.height;movie.setAttribute('aria-label',read(item.alt))
+    movie.dataset.photo=item.ref;zoom.setAttribute('aria-label',tr('Ampliar vídeo','Enlarge video')+' · '+read(item.label))
+    zoom.append(movie)
+   }else zoom.append(img)
+   const title=item.label||item.caption
+   figure.append(zoom,copy('figcaption',title?'story-caption':'story-description-title',title||item.alt))
+   if(item.subtitle)figure.lastElementChild.prepend(make('span','grinch-note',item.subtitle))
+   return figure
+  })
+  const media=make('div','story-media')
+  media.append(...slides)
+  if(items.length>1&&items.some(item=>item.state)){
+   const group=make('div','grinch-views')
+   group.setAttribute('role','group')
+   group.setAttribute('aria-label',read(items[0].label))
+   const buttons=items.map((item,i)=>{
+    const text=items.length===2?item.state:String(i+1)
+    const detail=items.length===2?read(item.alt):item.state||read(item.alt)
+    const button=control('',text+' · '+detail,text,()=>select(i))
+    button.title=detail
+    return button
+   })
+   function select(index){
+    slides.forEach((slide,i)=>{
+     slide.hidden=i!==index
+     buttons[i].setAttribute('aria-pressed',String(i===index))
+    })
+   }
+   group.append(...buttons)
+   select(0);media.append(group)
+  }else if(items.length>1){
+   let current=0
+   media.setAttribute('aria-live','polite')
+   const toggle=control('story-toggle',tr('Cambiar vista','Switch view'),'',()=>{
+    current=(current+1)%items.length;update()
+   })
+   function update(){
+    slides.forEach((slide,i)=>slide.hidden=i!==current)
+    const stage=items[current].state
+    toggle.textContent=(stage?stage+' · ':'')+(current+1)+' / '+items.length+'  →'
+    toggle.setAttribute('aria-label',tr('Cambiar vista','Switch view')+' · '+toggle.textContent)
+   }
+   update();media.append(toggle)
+  }
+  const body=make('div','story-body')
+  body.append(...paragraphs)
+  entry.append(media,body)
+  return entry
+ }
+ // The original article stores each explanation immediately before its image group.
+ let row=null,pending=[]
+ if(article.short){
+  wrap.classList.add('project-examples')
+  row=make('div','story-row')
+  wrap.append(row)
+ }else wrap.append(intro)
+ for(const block of article.blocks){
+  if(block.type==='heading'){
+   const section=make('section','story-section')
+   row=make('div','story-row')
+   section.append(copy('h3','story-heading',block.key),row)
+   wrap.append(section)
+  }else if(block.type==='text'){
+   const p=copy('p','story-paragraph',block.key)
+   if(row)pending.push(p)
+   else intro.append(p)
+  }else if(block.type==='photos'){
+   row.append(example(block.items,pending))
+   pending=[]
+  }
+ }
+ return wrap
+}
+
+const profileAt=hash=>['#about','#resume','#contact'].includes(hash)?{profile:hash.slice(1)}:null;
+const localized=value=>typeof value==='string'?value:t(value);
+function linkTo(href,caption,style=''){
+ const a=el('a',style,caption);a.href=href;
+ if(href.startsWith('https:')){a.target='_blank';a.rel='noopener'}
+ return a
+}
+function registerPress(times,now){
+ while(times.length&&now-times[0]>1600)times.shift();
+ times.push(now);
+ return times.length>=5
+}
+function dropName(name,signal){
+ // Keep the original in the layout. The falling copy can leave the scrolling sidebar.
+ name.style.transform='none';
+ const rect=name.getBoundingClientRect();
+ name.style.removeProperty('transform');
+ const copy=name.cloneNode(true);
+ copy.className='falling-name';copy.setAttribute('aria-hidden','true');
+ Object.assign(copy.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px'});
+ document.body.append(copy);
+ name.style.opacity='0';
+ const distance=Math.max(0,innerHeight-rect.top)+rect.width+rect.height;
+ const fall=copy.animate([
+  {offset:0,transform:'translateY(0) rotate(-3deg)'},
+  {offset:.09,transform:'translateY(-3px) rotate(-6deg)',easing:'ease-in'},
+  {offset:.27,transform:'translateY(2px) rotate(17deg)',easing:'ease-out'},
+  {offset:.38,transform:'translateY(3px) rotate(11deg)',easing:'cubic-bezier(.45,0,.8,.55)'},
+  {offset:1,transform:'translateY('+distance+'px) rotate(72deg)'}
+ ],{duration:940,fill:'forwards'});
+ const restore=name.animate([{opacity:0},{opacity:1}],{delay:2350,duration:190});
+ function cleanup(){
+  fall.cancel();restore.cancel();copy.remove();name.style.removeProperty('opacity');
+  signal.removeEventListener('abort',cleanup)
+ }
+ signal.addEventListener('abort',cleanup,{once:true});
+ restore.onfinish=cleanup
+}
+function comicButton(){
+ const button=el('button','danger-button');button.type='button';
+ button.innerHTML=`<svg viewBox="54 0 256 157" aria-hidden="true" fill="none" stroke="#1d2125" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <clipPath id="red-wall"><path d="M-62 -22V4a62 22 0 0 0 124 0v-26Z"/></clipPath>
+  <clipPath id="button-travel"><rect class="plunger" x="-66" y="-22" width="132" height="56"/></clipPath>
+ </defs>
+ <g transform="translate(181 92) rotate(-6)">
+  <ellipse cx="9" cy="24" rx="91" ry="33" fill="#c9c7bc" stroke="none"/>
+  <path d="M-85 0v17a85 34 0 0 0 170 0V0Z" fill="#565b6a"/>
+  <path d="M15 34Q57 29 83 5v12Q77 43 15 48Z" fill="#363946" stroke="none"/>
+  <path d="M-76 17v6m12 1v6m13-1v6m14-3v5m14-2v4" stroke="#adb4bf" stroke-width="4.5"/>
+  <ellipse rx="85" ry="34" fill="#e9e9eb"/>
+  <ellipse cx="5" cy="4" rx="68" ry="26.5" fill="#989ba5" stroke="none"/>
+  <path d="M-76 -1h5M72 0h5" stroke-width="3"/>
+  <g clip-path="url(#button-travel)">
+   <g clip-path="url(#red-wall)" stroke="none">
+    <rect x="-62" y="-22" width="124" height="51" fill="#bf1225"/>
+    <path d="M-62 -22h18v50h-18Z" fill="#ff3932"/>
+    <path d="M22 -22H63V29H16Q31 12 22-22Z" fill="#8e1022"/>
+   </g>
+   <path d="M-62 -22V4a62 22 0 0 0 124 0v-26"/>
+  </g>
+  <g class="plunger">
+   <ellipse cy="-22" rx="62" ry="26" fill="#ff3635"/>
+   <path d="M-45 -26Q-37 -35 -9 -38" stroke="white" stroke-width="7"/>
+   <path d="M2 -38h3" stroke="white" stroke-width="6"/>
+  </g>
+ </g></svg>`;
+ const label=el('span','warning','DO NOT PRESS');label.lang='en';button.append(label);
+ const presses=[];
+ let shake,tremor,drop;
+ function reset(){
+  shake?.cancel();tremor?.cancel();drop?.abort();drop=null;presses.length=0
+ }
+ button.resetEffect=reset;
+ button.onclick=()=>{
+  shake?.cancel();tremor?.cancel();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){reset();return}
+  const name=document.querySelector('.brand h1');
+  if(!name.style.opacity){
+   if(registerPress(presses,performance.now())){
+    presses.length=0;drop=new AbortController();dropName(name,drop.signal)
+   }else{
+    const strength=1+.22*(presses.length-1);
+    const frames=Array.from({length:21},(_,i)=>{
+     const kick=i===0?0:(i%2?1:-1)*strength*(1-i/20);
+     return {transform:'translateX('+kick*2+'px) rotate('+(-3+kick*1.6)+'deg)'}
+    });
+    tremor=name.animate(frames,{duration:620})
+   }
+  }
+  const offsets=[[0,0],[-6,2],[5,-3],[-4,-1],[4,2],[-3,1],[2,-1],[-1,0],[0,0]];
+  shake=button.closest('.shell').animate(
+   offsets.map(([x,y])=>({transform:'translate('+x+'px,'+y+'px)'})),
+   {duration:230,easing:'linear'}
+  )
+ };
+ return button
+}
+function aboutPage(){
+ const a=c.about,wrap=el('div','about-page'),bio=el('div','about-copy copy');
+ const paragraphs=a.bio.map(p=>el('p','',t(p)));
+ bio.append(...paragraphs);
+ const skills=el('ul','abilities');for(const skill of t(a.skills))skills.append(el('li','',skill));
+ const contacts=el('div','contact-links');
+ contacts.append(linkTo('mailto:'+a.contact.email,a.contact.email+' ↗'),linkTo(a.contact.linkedin,'LinkedIn ↗'));
+ const heading=el('h3','contact-heading',t(a.contactLabel));heading.tabIndex=-1;
+ const row=el('div','about-contact'),links=el('div');
+ links.append(heading,contacts);row.append(links,comicButton());
+ wrap.append(bio,el('h3','',t(a.skillsLabel)),skills,row);
+ return wrap
+}
+function resumePage(){
+ const wrap=el('div','resume-page');
+ wrap.append(el('p','role-line',t(c.site.tagline)));
+ for(const section of c.resume.sections){
+  const block=el('div','resume-section');block.append(el('h3','',t(section.title)));
+  for(const item of section.items){
+   const entry=el('div','entry');
+   if(item.title){
+    const row=el('div','entry-title');row.append(el('h4','',localized(item.title)));
+    if(item.date)row.append(el('span','date',localized(item.date)));
+    entry.append(row)
+   }
+   if(item.subtitle)entry.append(el('div','company',localized(item.subtitle)));
+   if(item.description)entry.append(el('p','',t(item.description)));
+   if(item.credits){
+    const credits=el('div','credits');
+    for(const credit of item.credits){
+     const g=games.find(game=>game.id===credit.id);if(!g)continue;
+     const a=linkTo(gameURL(g),'','credit'),body=el('div');
+     body.append(el('strong','',t(g.title)),el('p','',t(credit)));
+     a.append(pic(images[g.id].cover,''),body,inkArrow('right'));credits.append(a)
+    }
+    entry.append(credits)
+   }
+   block.append(entry)
+  }
+  wrap.append(block)
+ }
+ return wrap
+}
+function profileBar(cv){
+ const bar=el('div','profile-bar'),back=backLink();
+ const swap=linkTo(cv?'#about':'#resume',t(cv?c.nav.about:c.nav.resume),'profile-swap');
+ swap.append(inkArrow('right',false));
+ bar.append(back,swap,controls);
+ return bar
+}
+function openProfile(p,keep=false){
+ const cv=p.profile==='resume',contact=p.profile==='contact';
+ const restore=cv&&active&&!active.profile&&returnPoint?.hash==='#resume'&&!keep;
+ stopMedia();active=p;advance=null;shown=0;
+ document.body.classList.add('in-project');detail.hidden=false;
+ const page=el('div','project-page profile'),header=el('div','profile-heading');
+ const title=el('h2','',t(cv?c.resume.title:c.about.title));title.tabIndex=-1;
+ header.append(title);
+ if(cv){
+  const dl=linkTo(pdf,'↓ '+t(c.resume.download),'trailer');dl.download=c.resume.pdf;header.append(dl)
+ }
+ page.append(profileBar(cv),header,cv?resumePage():aboutPage());
+ detail.replaceChildren(page);document.title=title.textContent+' · '+homeTitle;
+ if(restore){
+  window.scrollTo({top:returnPoint.y,behavior:'instant'});
+  detail.querySelector('.credit[href="'+gameURL(returnPoint.p)+'"]')?.focus({preventScroll:true})
+ }else if(contact){
+  const h=page.querySelector('.contact-heading');h.scrollIntoView({block:'center',behavior:'instant'});h.focus({preventScroll:true})
+ }else if(!keep){
+  window.scrollTo({top:0,behavior:'instant'});title.focus({preventScroll:true})
+ }
+ current();sync()
+}
+
+
+// Profile only. Read the original text again on each language change.
+function caseContent(p){
+ const paragraphs=block=>block?t(block).split(/\r?\n\s*\n/):[];
+ const intro=paragraphs(p.intro),detail=paragraphs(p.detail?.text);
+ const header=projectHeaders[p.id];
+ if(header){
+  const read=id=>t(header[id]);
+  return {
+   meta:['data-2','data-3','data-4'].map(read),
+   role:read('role'),tags:['tags','tools'].flatMap(key=>read(key).split(',').map(s=>s.trim()).filter(Boolean)),
+   points:['design','mechanics','performance'].map(key=>[read(key+'-label'),read(key)]),
+   article:[...intro,...detail]
+  }
+ }
+ if(p.category==='lab')return itchContent(p);
+ const facts=Object.fromEntries(p.data.map(f=>[f.label.en,f.value]));
+ const role=es?(p.roleEs??t(p.tagline)):facts.Role;
+ const tagNames={'Level Design':'Diseño de niveles','Technical Design':'Diseño técnico',
+  'Game Design':'diseño del juego','Tutorial Design':'tutorial','Playtesting':'pruebas',
+  'Production':'Producción','Programming':'Programación'};
+ const tags=p.tags.map(name=>es&&tagNames[name]||name);
+ switch(p.id){
+  case 'marupoyo':{
+   const [levels,tutorial,systems]=intro[1].split(/(?<=\.)\s+/);
+   return {meta:[facts.Developer,facts.Year,facts.Platform],role,tags:[...tags,facts.Genre],
+    points:[[tags[1],levels],[tags[2],tutorial],[es?'Diseño de sistemas':'Systems design',systems]],
+    article:[intro[0]]}
+  }
+  case 'fall-flat-2':{
+   const credit=key=>({label:t(p.data.find(f=>f.label.en===key).label),value:facts[key]});
+   return {credits:[credit('Developer'),credit('Publisher')],meta:[facts.Year,facts.Platform],role,tags,
+    points:detail.map((body,i)=>[tags[i],body]),article:intro}
+  }
+  case 'bluey-videogame':
+   return {meta:[facts.Studio,facts.Year,es?'Multiplataforma':facts.Platform],role,tags,
+    points:[[tags[1],t(p.contribution)],[tags[0],detail[1]]],article:[...intro,detail[0]]}
+  case 'on-fire':
+   return {meta:[facts.Year],role,tags,
+    points:[[tags[0],intro[0]],[tags[1],t(p.contribution)]],article:detail,extra:itchContent(p).points}
+ }
+}
+
+
+function itchContent(p){
+ const entry=itchCases[p.id]
+ const points=[[t(entry.area),t(entry.body)],[t(entry.area2),t(entry.body2)]]
+ const long=p.id==='down-the-abyss'
+ return {role:t(entry.role),meta:[t(entry.meta)],tags:t(entry.tags).split(', '),
+  points:long?points.slice(0,1):points,article:[],extra:long?points.slice(1):[]}
+}
+function casePoint([label,body]){
+ const row=el('div','case-point')
+ row.append(el('h3','',label))
+ for(const para of body.split(/\n\n/))row.append(el('p','',para))
+ return row
+}
+function itchMore(p,points){
+ const section=el('section','copy project-article itch-more')
+ for(const point of points)section.append(casePoint(point))
+ if(p.id!=='down-the-abyss')return section
+ const link=el('a','itch-source','DevLog')
+ link.href=p.hero+'/devlog/216732/down-the-abyss-from-action-rpg-to-puzzle'
+ link.target='_blank';link.rel='noopener'
+ link.append(inkArrow('right',false));section.append(link)
+ return section
+}
+const games=projects.filter(p=>!p.external),detail=$('project'),controls=$('pause').parentNode,homeTitle=document.title;
+let returnPoint=null,shown=0,advance=null,lastSlide=0;
+const gameURL=p=>'#project/'+p.id;
+const gameCard=p=>document.querySelector('.card[href="'+gameURL(p)+'"]');
+const groupOf=p=>p.profile||(p.category==='lab'?'lab':p.category==='professional'?'games':'other');
+const projectAt=hash=>games.find(p=>gameURL(p)===hash)||studies.find(p=>gameURL(p)===hash);
+const nextGame=p=>games[(games.indexOf(p)+1)%games.length];
+function highlightMenu(id){
+ for(const a of $('menu').children){
+  const selected=a.hash==='#'+id;
+  a.classList.toggle('active',selected);
+  if(selected)a.setAttribute('aria-current',a.classList.contains('page-link')?'page':'location');
+  else a.removeAttribute('aria-current')
+ }
+}
+function backLink(){
+ const a=el('a','back'),fromCV=returnPoint?.hash==='#resume'&&!active.profile,study=active.category==='lab';
+ a.href=fromCV?'#resume':study?'#lab':'#games';
+ a.append(inkArrow('left',false),el('span','',fromCV?t(c.nav.resume):study?$('lab-title').textContent:t(c.home.title)));
+ a.onclick=e=>{
+  if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.button)return;
+  e.preventDefault();
+  if(fromCV||returnPoint&&!active.profile)history.back();else location.hash=a.hash
+ };
+ return a
+}
+function picker(p){
+ const strip=el('div','switcher');
+ for(const g of games){
+  const a=el('a');a.href=gameURL(g);a.title=t(g.title);a.setAttribute('aria-label',a.title);
+  if(g===p)a.setAttribute('aria-current','page');
+  a.append(pic(images[g.id].cover,''));strip.append(a)
+ }
+ return strip
+}
+const galleryVideos={
+ ...projectVideos,
+ marupoyo:mechanics.map(m=>({poster:m.poster,data:m.data||video}))
+};
+function slides(p){
+ const items=(studyMedia?.[p.id]||images[p.id]).frames.map(poster=>({poster}));
+ return [...(galleryVideos[p.id]||[]),...items]
+}
+function stopMedia(){
+ for(const v of detail.querySelectorAll('video')){
+  v.pause()
+ }
+}
+function galleryStep(previous){
+ const button=el('button',previous?'step prev':'step next');
+ button.setAttribute('aria-label',previous?(es?'Anterior':'Previous'):(es?'Siguiente':'Next'));
+ button.append(inkArrow(previous?'left':'right'));
+ return button
+}
+function gallery(p,start){
+ if(p.id==='on-fire'&&!galleryVideos[p.id]){
+  const group=el('div','triptych');images[p.id].frames.forEach(f=>group.append(pic(f,'')));return group
+ }
+ const list=slides(p),wrap=el('div','showcase'),screen=el('div','screen'),strip=el('div','previews');
+ if(p.id==='on-fire')wrap.classList.add('fire-gallery');
+ const prev=galleryStep(true),next=galleryStep(false);
+ const previews=list.map(({poster,data},i)=>{
+  const b=el('button','preview');b.setAttribute('aria-label',(data?(es?'Vídeo ':'Video '):(es?'Imagen ':'Image '))+(i+1)+' / '+list.length);
+  b.append(pic(thumbs[poster]||poster,''));if(data)b.append(el('span','','▶'));
+  b.onclick=()=>show(i);strip.append(b);return b
+ });
+ let media;
+ function show(index){
+  shown=(index+list.length)%list.length;lastSlide=performance.now();
+  const item=list[shown];
+  if(media){media.pause?.();media.remove()}
+  screen.style.backgroundImage=''
+  media=item.data?moviePlayer(item.data,item.poster,''):pic(item.poster,'');
+  screen.prepend(media);
+  previews.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shown)));
+  if(screen.isConnected)sync()
+ }
+ advance=delta=>show(shown+delta);
+ prev.onclick=()=>advance(-1);next.onclick=()=>advance(1);
+ let touch=null;
+ screen.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+ screen.addEventListener('touchend',e=>{
+  if(!touch)return;
+  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+  if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))advance(dx<0?1:-1);
+  touch=null
+ },{passive:true});
+ screen.append(prev,next);wrap.append(screen,strip);show(start);return wrap
+}
+function notes(p,article){
+ if(article){
+  const copy=el('div','copy project-article');
+  for(const para of article)copy.append(el('p','',para));
+  return copy
+ }
+ const box=el('div','notes'),copy=el('div','copy'),facts=el('dl','facts');
+ for(const block of [p.intro,p.detail?.text])if(block&&t(block)){
+  for(const para of t(block).split(/\r?\n\s*\n/))copy.append(el('p','',para))
+ }
+ for(const field of p.data)facts.append(el('dt','',t(field.label)),el('dd','',field.value));
+ box.append(copy,facts);return box
+}
+function projectSummary(fields,header,showcase){
+ const wrap=el('div','case-head');
+ if(fields.meta.length){
+  const meta=el('div','case-meta');
+  for(const credit of fields.credits||[]){
+   const pair=el('span','case-credit');
+   pair.append(el('small','',credit.label),el('span','',credit.value));meta.append(pair)
+  }
+  meta.append(el('span','',fields.meta.join(' · ')));wrap.append(meta)
+ }
+ const cols=el('div','case-cols'),visual=el('div','case-visual'),tags=el('div','case-tags'),side=el('div','case-side');
+ for(const name of fields.tags)tags.append(el('span','',name));
+ visual.append(showcase,tags);
+ side.append(el('div','case-role',fields.role));
+ for(const point of fields.points)side.append(casePoint(point));
+ cols.append(visual,side);wrap.append(header,cols);return wrap
+}
+const grinchCase={"es":{"intro":"Me hice cargo del diseño de niveles de las dos primeras zonas del juego, Cuevas y Mount Crumpit. Diseñé varios niveles desde cero y volví sobre otros para mejorar el flujo del nivel. ","rows":[{"short":true,"blocks":[{"type":"text","key":"p8-0"},{"type":"photos","items":[{"ref":"pond-a","width":1200,"height":675,"label":"title3","alt":"pond-a-alt","state":"Antes"},{"ref":"pond-b","width":1200,"height":675,"label":"title3","alt":"pond-b-alt","state":"Después"}]},{"type":"text","key":"p22-0"},{"type":"text","key":"p22-1"},{"type":"photos","items":[{"ref":"guide-1","width":1339,"height":814,"label":"title21","alt":"guide-1-alt"},{"ref":"trees-a","width":1200,"height":720,"label":"title21","alt":"trees-a-alt","state":"Antes · Reconstrucción"},{"ref":"trees-b","width":1200,"height":720,"label":"title21","alt":"trees-b-alt","state":"Después · Misma cámara"}]}],"fields":{"title3":"Diseño e iteración de niveles","p8-0":"Un problema que encontramos era la abundancia de espacio vacío. Había muchas áreas en las que no había gran cosa que hacer, y castigaban al jugador innecesariamente por explorar. En este ejemplo, había una esquina en un lago helado en la que había un enemigo, pero nada que hacer.  Coloqué una fila de regalos sobre el hielo que conduce hasta unos cristales. Detrás escondí una bola de Navidad. Desde la entrada puedes ver el primer regalo, indicando que hay algo. Para ver la bola tienes que acercarte.","pond-a-alt":"La esquina del estanque antes de añadir la recompensa.","pond-b-alt":"Una fila de regalos lleva a los cristales de hielo.","title21":"Lineas de visión y como guiar al jugador","p22-0":"Al principio probamos a poner carteles, pero enseguida descubrimos que a los jugadores les encanta ignorarlos.","p22-1":"Así que recurrimos al propio escenario. En el nivel 6, por ejemplo, coloqué los árboles a ambos lados del camino que quería que siguiera el jugador.","guide-1-alt":"Dos árboles iluminados enmarcan la subida por la cueva.","trees-a-alt":"En la primera versión, la copa tapa parte del camino.","trees-b-alt":"Desde el mismo punto se ve la ruta entre los dos árboles."},"photos":{"pond-a":"grinch/pond-a.webp","pond-b":"grinch/pond-b.webp","guide-1":"media/grinch-2-guide-1.jpg","trees-a":"grinch/trees-a.webp","trees-b":"grinch/trees-b.webp"}},{"short":true,"blocks":[{"type":"text","key":"p11-0"},{"type":"photos","items":[{"ref":"areas","width":800,"height":800,"label":"title10","alt":"areas-alt","clip":"grinch/areas.mp4","subtitle":"Cómo cambian las zonas activas al avanzar"}]},{"type":"text","key":"p15-0"},{"type":"photos","items":[{"ref":"bridge","width":736,"height":414,"label":"title13","alt":"bridge-alt","clip":"grinch/bridge.mp4","subtitle":"Recorrido de cámara en Unity · 8 s"}]}],"fields":{"title10":"Optimización por áreas","p11-0":"El juego era especialmente demandante para Nintendo Switch, así que se hizo necesaria la organización por zonas, pudiendo ocluirlas, liberando recursos. El siguiente desafio era claro: Activar y desactivar areas sin que el jugador pueda notarlo. ","areas-alt":"Vista cenital de las siete zonas de la cueva. El color muestra cuáles están activas durante el recorrido.","title13":"Lo que se ve al salir del corredor","p15-0":"Una zona podía estar activa y seguir oculta tras las rocas. En las salas, donde solía haber un puzzle o un desafío, me interesaba que el jugador se centrara en resolverlo. En los corredores bajaba el ritmo. Ahí podía dejar alguna recompensa y dar una pista de lo que venía después.","bridge-alt":"La cámara cruza el puente y gira hacia los regalos que marcan la subida."},"photos":{"areas":"grinch/areas-poster.webp","bridge":"grinch/bridge-poster.webp"}}]},"en":{"intro":"I took over level design for the first two areas of the game, the Caves and Mount Crumpit. I designed several levels from scratch and revisited others to improve the flow.","rows":[{"short":true,"blocks":[{"type":"text","key":"p8-0"},{"type":"photos","items":[{"ref":"pond-a","width":1200,"height":675,"label":"title3","alt":"pond-a-alt","state":"Before"},{"ref":"pond-b","width":1200,"height":675,"label":"title3","alt":"pond-b-alt","state":"After"}]},{"type":"text","key":"p22-0"},{"type":"text","key":"p22-1"},{"type":"photos","items":[{"ref":"guide-1","width":1339,"height":814,"label":"title21","alt":"guide-1-alt"},{"ref":"trees-a","width":1200,"height":720,"label":"title21","alt":"trees-a-alt","state":"Before · Reconstruction"},{"ref":"trees-b","width":1200,"height":720,"label":"title21","alt":"trees-b-alt","state":"After · Same camera"}]}],"fields":{"title3":"Level design and iteration","p8-0":"One problem we kept running into was empty space. There were plenty of places with very little to do, so exploring could feel like a punishment. In this corner of a frozen lake, for example, there was an enemy and little else. I laid out a trail of presents across the ice leading to some crystals. Behind them I hid a Christmas bauble. You can see the first present from the entrance, so you know there’s something there. To see the bauble, you have to get closer.","pond-a-alt":"The corner of the pond before the reward was added.","pond-b-alt":"A trail of presents leads to the ice crystals.","title21":"Sightlines and guiding the player","p22-0":"We tried putting up signs at first, but as we soon found out, players love ignoring them.","p22-1":"So we started using the scenery instead. In Level 6, I placed the trees on either side of the path I wanted players to take.","guide-1-alt":"Two glowing trees frame the climb through the cave.","trees-a-alt":"In the first version, the canopy obscures part of the path.","trees-b-alt":"From the same position, the route is visible between the two trees."},"photos":{"pond-a":"grinch/pond-a.webp","pond-b":"grinch/pond-b.webp","guide-1":"media/grinch-2-guide-1.jpg","trees-a":"grinch/trees-a.webp","trees-b":"grinch/trees-b.webp"}},{"short":true,"blocks":[{"type":"text","key":"p11-0"},{"type":"photos","items":[{"ref":"areas","width":800,"height":800,"label":"title10","alt":"areas-alt","clip":"grinch/areas.mp4","subtitle":"How the active areas change as you move"}]},{"type":"text","key":"p15-0"},{"type":"photos","items":[{"ref":"bridge","width":736,"height":414,"label":"title13","alt":"bridge-alt","clip":"grinch/bridge.mp4","subtitle":"Camera walkthrough in Unity · 8 s"}]}],"fields":{"title10":"Optimising by area","p11-0":"The game was particularly demanding on Nintendo Switch, so we split the levels into areas we could hide to free up resources. The next challenge was to switch areas on and off without the player noticing.","areas-alt":"Overhead view of all seven cave areas. Colour shows which areas are active along the route.","title13":"The view as you leave the corridor","p15-0":"An area could be active and still be hidden behind the rocks. Rooms usually had a puzzle or a challenge, and I wanted players to focus on solving it. In the corridors I slowed the pace down. I could leave a reward there and offer a glimpse of what was coming next.","bridge-alt":"The camera crosses the bridge and turns towards the presents marking the climb."},"photos":{"areas":"grinch/areas-poster.webp","bridge":"grinch/bridge-poster.webp"}}]}};
+function grinchProject(page,p){
+ const article=t(grinchCase);
+ page.append(notes(p,[article.intro]));
+ article.rows.forEach((row,i)=>{
+  const examples=renderLevelStory(row,key=>row.fields[key],el);
+  examples.classList.add(i?'grinch-zones':'grinch-design');
+  page.append(examples)
+ })
+}
+function devlogLink(slug){
+ const log=el('a','devlog');
+ log.append(el('span','devlog-label','DevLog'),inkArrow('right',false));
+ log.href=slug+'-DevLog-'+(es?'ES':'EN')+'.html';
+ log.target='_blank';log.rel='noopener';
+ return log
+}
+function openGame(p,start=0,keep=false){
+ stopMedia();active=p;advance=null;shown=0;
+ const study=p.category==='lab';
+
+ document.body.classList.add('in-project');detail.hidden=false;
+ const top=el('div','project-tools');top.append(backLink());if(!study)top.append(picker(p));top.append(controls);
+ const page=el('div','project-page'),header=el('div','project-title'),title=el('h2','',t(p.title));
+ if(p.id==='grinch-2')header.classList.add('grinch-title');
+ title.tabIndex=-1;header.append(title);
+ if(study||p.heroType==='youtube'){
+  const trailer=el('a','trailer',study?(p.id==='art-restoration-viewer'?(es?'Ver en itch.io ↗':'View on itch.io ↗'):playOnItch()):'▶ YouTube ↗');trailer.href=p.hero;trailer.target='_blank';trailer.rel='noopener';header.append(trailer)
+ }
+ if(p.id==='on-fire'){
+  const source=el('a','trailer fire-source',es?'Ver en itch.io':'View on itch.io')
+  source.href='https://klapa.itch.io/onfire';source.target='_blank';source.rel='noopener'
+  source.append(inkArrow('right',false));header.append(source)
+ }
+ const fields=projectHeaders&&caseContent(p),showcase=gallery(p,start);
+ if(p.id==='marupoyo'&&marupoyoExamples){
+  fields.points[2][1]=t(marupoyoExamples.summary['point-2']);
+  fields.article[0]=t(marupoyoExamples.summary.intro)
+ }
+ if(fields){
+  const trailer=header.querySelector('.trailer');
+  if(trailer&&projectHeaders[p.id])trailer.textContent=es?'▶ Ver tráiler ↗':'▶ Watch trailer ↗';
+  page.append(projectSummary(fields,header,showcase))
+ }else page.append(header,showcase);
+ const story=levelArticles?.[p.id];
+ if(p.id==='grinch-2'){grinchProject(page,p);page.append(devlogLink('Grinch'))}
+ else if(story)page.append(renderLevelStory(story,id=>t(story.fields[id]),el));
+ else if(!fields||fields.article.length)page.append(notes(p,fields?.article));
+ if(fields?.extra?.length)page.append(itchMore(p,fields.extra));
+ if(p.id==='marupoyo'&&marupoyoExamples){
+  const examples=renderLevelStory(marupoyoExamples,id=>t(marupoyoExamples.fields[id]),el);
+  const still=examples.querySelector('[data-photo="linear-mover"]');
+  const box=mechanics[1],movie=moviePlayer(box.data,box.poster,'story-shot');
+  movie.width=960;movie.height=540;movie.setAttribute('aria-label',t(marupoyoExamples.videoAlt));
+  // The full-size Unity view and its approved description stay in the zoom dialog.
+  still.replaceWith(movie);
+  page.append(examples,devlogLink('Marupoyo'))
+ }
+ if(!study){
+  const end=el('div','project-end'),next=nextGame(p),link=el('a','next-game');
+  link.href=gameURL(next);link.append(el('span','',t(next.title)),inkArrow('right',false));end.append(backLink(),link);
+  page.append(end)
+ }
+ detail.replaceChildren(top,page);
+ document.title=t(p.title)+' · '+homeTitle;
+ if(!keep){window.scrollTo({top:0,behavior:'instant'});title.focus({preventScroll:true})}
+ current();sync()
+}
+function route(){
+ detail.querySelector('.danger-button')?.resetEffect();
+ if(pdf&&profileAt(location.hash)){openProfile(profileAt(location.hash));return}
+ const p=projectAt(location.hash);
+ if(p){
+  let start=0;
+  if(!active&&returnPoint?.p===p&&!galleryVideos[p.id]){
+   start=Math.max(0,Array.from(gameCard(p).querySelectorAll('.frame')).findIndex(f=>f.classList.contains('on')))
+  }
+  openGame(p,start);return
+ }
+ if(active){
+  stopMedia();active=null;advance=null;
+  $('games').querySelector('.head').append(controls);
+  detail.hidden=true;detail.replaceChildren();document.body.classList.remove('in-project');document.title=homeTitle;
+  if(returnPoint&&returnPoint.hash===location.hash){
+   window.scrollTo({top:returnPoint.y,behavior:'instant'});gameCard(returnPoint.p)?.focus({preventScroll:true})
+  }else{
+   const target=$(location.hash.slice(1))||$('games');
+   target.scrollIntoView({behavior:'instant'})
+  }
+  sync()
+ }
+ current()
+}
+history.scrollRestoration='manual';
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+ if(!active&&a.parentElement===$('menu')&&!a.classList.contains('page-link')){
+  highlightMenu(a.hash.slice(1));return
+ }
+ const p=projectAt(a.getAttribute('href'));if(!p)return;
+ e.preventDefault();
+ if(!active||active.profile){returnPoint={y:scrollY,p,hash:location.hash};location.hash=gameURL(p)}
+ else if(active!==p)location.replace(gameURL(p))
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',current);
+document.addEventListener('keydown',e=>{
+ if(!active||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(e.key==='Escape'){if(returnPoint&&!active.profile)history.back();else location.hash=active.category==='lab'?'#lab':'#games'}
+ else if(advance&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}
+});
+$('language').onclick=()=>{
+ detail.querySelector('.danger-button')?.resetEffect();
+ const p=active,i=shown;
+ if(p){stopMedia()}
+ es=!es;render();if(p){if(p.profile)openProfile(p,true);else openGame(p,i,true);$('language').focus({preventScroll:true})}
+};
+setInterval(()=>{
+ if(!advance||!playing||document.hidden||document.querySelector('.story-lightbox[open]')||galleryVideos[active.id]||performance.now()-lastSlide<3600)return;
+ const zone=detail.querySelector('.showcase'),bounds=zone.getBoundingClientRect();
+ if(bounds.bottom>0&&bounds.top<innerHeight&&!zone.matches(':hover,:focus-within'))advance(1)
+},250);
+
+
+window.addEventListener('scroll',()=>{current();sync()},{passive:true});document.addEventListener('visibilitychange',sync);render();
+if(mechanics)route();readyToLoad=true;sync();
+</script></body></html>
+
