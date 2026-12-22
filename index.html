@@ -166,14 +166,33 @@ footer{margin-top:46px;border-top:1px solid transparent;padding-top:16px;font-si
 .level-story .story-description{margin:0;white-space:pre-wrap;font:400 15px/1.4 'Segoe UI',sans-serif;text-align:center}
 .level-story .story-lightbox button{width:40px;height:40px;flex:none;padding:0;font-size:22px}
 .level-story .story-close{position:absolute;top:10px;right:10px}
-/* Marupoyo project page only. */
-.project-examples + .devlog{display:flex;width:fit-content;margin:30px auto 0;align-items:center;gap:12px;min-height:48px;font-weight:800;font-size:23px;line-height:1.15;letter-spacing:-.04em}
-.devlog-label{position:relative;isolation:isolate}
-.devlog-label::after{content:'';position:absolute;inset:auto -3px -1px;height:.35em;background:var(--accent);z-index:-1;clip-path:polygon(0 13%,100% 0,98% 90%,2% 100%);transition:height .15s ease-out}
-.devlog:is(:hover,:focus-visible) .devlog-label::after{height:1.1em}
-.devlog .ink-arrow{transform:rotate(-42deg)}
-.devlog .ink-arrow svg{width:30px;height:15px}
-.devlog .ink-arrow path{transform-origin:50% 50%;transform:rotate(5.1173deg)}
+/* Project DevLog links */
+.log-cover{container-type:inline-size;width:min(100%,660px);margin:38px auto 8px}
+.case-side .log-cover{margin:8px 0 4px}
+.log-card{
+ position:relative;display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;
+ gap:clamp(10px,2.7cqw,18px);background:white;min-height:clamp(94px,22cqw,142px);
+ padding-right:clamp(10px,3cqw,20px);outline-offset:7px
+}
+.log-card::after{content:'';pointer-events:none;position:absolute;inset:-5px -5px -8px;border:12px solid transparent;border-image:var(--ink-frame) 12}
+.log-shot{position:relative;align-self:stretch;overflow:hidden;background:var(--ink);clip-path:polygon(0 0,100% 0,96% 28%,95% 43%,90% 81%,89% 100%,0 100%)}
+.log-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(0 0,98% 0,94% 28%,93% 43%,88% 81%,87% 100%,0 100%)}
+.log-copy{display:grid;justify-items:start;gap:9px;padding-block:17px}
+.log-tag{font-size:clamp(14px,2.5cqw,16px);font-weight:850;line-height:1.2;letter-spacing:-.03em;transform:rotate(-2deg);isolation:isolate;padding:2px 7px}
+.log-tag::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--accent);clip-path:polygon(1% 8%,47% 4%,100% 0,97% 54%,100% 93%,55% 97%,0 100%,3% 56%)}
+.log-headline{font-size:clamp(17px,4.35cqw,27px);line-height:1.1;font-weight:850;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere}
+.log-card .go{width:clamp(30px,7cqw,46px);height:auto;aspect-ratio:1}
+.log-card .ink-arrow svg{width:clamp(17px,4cqw,26px);height:auto}
+.log-card:is(:hover,:focus-visible) .ink-ring{fill:var(--accent)}
+@container(max-width:440px){
+ .log-card{grid-template-columns:26% minmax(0,1fr) auto;gap:9px;padding-right:9px}
+ .log-copy{gap:6px;padding-block:11px}
+ .log-shot img{clip-path:polygon(0 0,96% 0,92% 28%,91% 43%,86% 81%,85% 100%,0 100%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .log-card .ink-arrow{transition:transform .18s ease-out}
+ .log-card:is(:hover,:focus-visible) .ink-arrow{transform:translate(2px,-2px) rotate(-42deg)}
+}
 .project-examples video.story-shot{pointer-events:none}
 
 #project .project-page > :is(.project-article,.level-story,.project-end){position:relative;border-top-color:transparent}
@@ -1199,11 +1218,20 @@ function grinchProject(page,p){
  })
 }
 function devlogLink(slug){
- const log=el('a','devlog');
- log.append(el('span','devlog-label','DevLog'),inkArrow('right',false));
+ const log=el('a','log-card');
  log.href=slug+'-DevLog-'+(es?'ES':'EN')+'.html';
  log.target='_blank';log.rel='noopener';
- return log
+ const grinch=slug==='Grinch';
+ const topic=grinch
+  ?t({en:'Skating, exploring and level design',es:'Patinaje, exploración y diseño de niveles'})
+  :t({en:'Teaching movement through level design and physics.',es:'Usando físicas y el diseño de niveles para enseñar a jugar'});
+ const cover=el('div','log-cover'),shot=el('span','log-shot'),img=el('img'),copy=el('span','log-copy');
+ img.alt='';img.loading='lazy';img.decoding='async';
+ img.src=grinch?'grinch/turn-b-poster.webp':'media/marupoyo-mushrooms-poster.jpg';
+ shot.append(img);
+ copy.append(el('span','log-tag','DevLog'),el('strong','log-headline',topic));
+ log.append(shot,copy,inkArrow('external'));cover.append(log);
+ return cover
 }
 function openGame(p,start=0,keep=false){
  stopMedia();active=p;advance=null;shown=0;
@@ -1230,7 +1258,10 @@ function openGame(p,start=0,keep=false){
  if(fields){
   const trailer=header.querySelector('.trailer');
   if(trailer&&projectHeaders[p.id])trailer.textContent=es?'▶ Ver tráiler ↗':'▶ Watch trailer ↗';
-  page.append(projectSummary(fields,header,showcase))
+  const summary=projectSummary(fields,header,showcase);
+  const logSlug=p.id==='grinch-2'?'Grinch':p.id==='marupoyo'&&marupoyoExamples?'Marupoyo':null;
+  if(logSlug)summary.querySelector('.case-side').append(devlogLink(logSlug));
+  page.append(summary)
  }else page.append(header,showcase);
  const story=levelArticles?.[p.id];
  if(p.id==='grinch-2'){grinchProject(page,p);page.append(devlogLink('Grinch'))}
